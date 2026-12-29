@@ -1,0 +1,8 @@
+<view class="tabs">
+  <button data-tab="all" bindtap="switchTab">全部</button>
+  <button data-tab="pending" bindtap="switchTab">待付款</button>
+  <button data-tab="done" bindtap="switchTab">已完成</button>
+</view>
+<view wx:if="{{loading}}">加载中...</view>
+<view wx:for="{{orders}}" wx:key="id">{{item.title}} {{item.statusText}} {{item.totalText}}</view>
+<view>共 {{stats.count}} 单，待付款 {{stats.pendingCount}} 单，总额 {{stats.totalAmount}}</view>

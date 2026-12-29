@@ -1,0 +1,41 @@
+--- a/workspace/miniprogram/pages/orders/orders.js
++++ b/workspace/miniprogram/pages/orders/orders.js
+@@ -13,7 +13,7 @@
+   onLoad(query) {
+     const tab = (query && query.tab) || 'all';
+     this.setData({ activeTab: tab });
+-    this.loadOrders(tab);
++    return this.loadOrders(tab);
+   },
+ 
+   onPullDownRefresh() {
+@@ -22,20 +22,22 @@
+ 
+   switchTab(e) {
+     const tab = e.currentTarget.dataset.tab;
+-    if (tab === this.data.activeTab) return;
++    if (tab === this.data.activeTab) return Promise.resolve();
+     this.setData({ activeTab: tab });
+     return this.loadOrders(tab);
+   },
+ 
+-  // BUGGY: stale responses are applied unconditionally, and every load issues
+-  // multiple separate setData calls (activeTab/loading/orders/stats/loading).
++  // FIXED: monotonic sequence guard drops stale responses; state updates are
++  // coalesced into at most two setData calls per request cycle.
+   loadOrders(tab, force) {
++    const seq = (this._reqSeq || 0) + 1;
++    this._reqSeq = seq;
+     this.setData({ loading: true });
+     return this.api().fetchOrders(tab).then((res) => {
+-      const formatted = formatOrders(res.items);
+-      this.setData({ orders: formatted });
+-      this.setData({ stats: computeStats(res.items) });
+-      this.setData({ loading: false });
++      if (seq !== this._reqSeq) return res;
++      const orders = formatOrders(res.items);
++      const stats = computeStats(res.items);
++      this.setData({ orders, stats, loading: false });
+       return res;
+     });
+   },
