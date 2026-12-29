@@ -1,0 +1,271 @@
+{
+  "score": 28,
+  "total": 29,
+  "pass_rate": 0.9655,
+  "all_true": false,
+  "criteria": [
+    {
+      "id": "V01",
+      "category": "visual",
+      "description": "深色舞台底色为 #07080D，且页面铺满视口（1280×800）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V02",
+      "category": "visual",
+      "description": "画布背景存在非黑霓虹粒子像素与品牌辉光（中心区域彩色高亮像素数 > 15000）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V03",
+      "category": "visual",
+      "description": "左上 HUD 展示 AURELIA KINETICS 品牌标识与 FPS/粒子数/连线数实时读数",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V04",
+      "category": "visual",
+      "description": "右上当前形态徽章显示 HELIX / TORUS / GLYPH / SUPERNOVA 并与引擎 dominant form 一致",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V05",
+      "category": "visual",
+      "description": "左侧 Stage Console 玻璃拟态面板可见且完整包含 4 个形态按钮、4 个参数滑块与开关组",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V06",
+      "category": "visual",
+      "description": "底部主时间轴可见，含 6 个带文字标签的关键帧标记、播放进度填充与时间读数",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V07",
+      "category": "visual",
+      "description": "1280×800 视口无横向或纵向溢出滚动条，画布中心主视觉未被面板遮挡",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "V08",
+      "category": "visual",
+      "description": "Glyph 形态（t=11.2s）粒子像素分布呈现宽幅水平文字带特征（水平跨度/垂直跨度 > 3.2）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F01",
+      "category": "functional",
+      "description": "window.__STAGE__ 暴露 seek/setPlaying/setForm/getState/triggerPulse/reset 全部必需方法",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F02",
+      "category": "functional",
+      "description": "总时长 duration 为 16.0 秒且默认粒子数 particleCount 为 2600",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F03",
+      "category": "functional",
+      "description": "Play/Pause 按钮与 window.__STAGE__.setPlaying 控制时钟推进/冻结行为正确",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F04",
+      "category": "functional",
+      "description": "倍速切换 2x 与 0.5x 生效（1.5s 实走推进约 3.0s 与 0.75s，容差 ±25%）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F05",
+      "category": "functional",
+      "description": "拖动/输入底部进度条（#timeline-scrub）能立即跳转到指定时间并更新时间与形态读数",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F06",
+      "category": "functional",
+      "description": "点击关键帧标记按钮可跳转至对应时刻（如 #kf-4 跳至 11.2s 并进入 glyph 主导形态）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F07",
+      "category": "functional",
+      "description": "点击控制台四个形态按钮可分别覆盖切换至 helix/torus/glyph/supernova 并高亮对应按钮",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F08",
+      "category": "functional",
+      "description": "调节 Link Distance、Particle Size、Bloom、Field Radius 滑块后 getState() 参数同步更新",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F09",
+      "category": "functional",
+      "description": "切换 Constellation Links 复选框可开启/关闭连线（关闭时 activeLinks 或绘制连线读数为 0）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F10",
+      "category": "functional",
+      "description": "鼠标在场半径内移动触发粒子位移形变（Repel 斥力使靠近鼠标粒子向外偏移），切换 Attract 极性状态正确",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F11",
+      "category": "functional",
+      "description": "Auto Camera Rig 开启时 zoom 与 rotation 随时间轴变化且 zoom 在 0.88~1.18 区间内，关闭时回到 1.0/0",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F12",
+      "category": "functional",
+      "description": "键盘快捷键 Space（暂停/播放）、R（重置归零）、1-4（形态切换）、ArrowRight（快进 0.5s）全部生效",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "F13",
+      "category": "functional",
+      "description": "Pulse 按钮（#btn-pulse）触发冲击波光环（triggerPulse 后 getState().rings >= 2）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative",
+      "description": "时间轴关键帧插值定量准确：t=0 权重纯 helix=1；t=5.6 落在 torus 主导区间；t=11.2 glyph 权重 > 0.85",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q02",
+      "category": "quantitative",
+      "description": "逐粒子形变具备 0~0.35s 错峰：在过渡中段（如 t=0.75s）同一时刻不同粒子的插值系数方差 > 0.015",
+      "weight": 1,
+      "pass": false
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative",
+      "description": "确定性时钟可复现：同一时刻 seek(t) 两次后采样 100 个屏幕粒子坐标完全一致（最大误差 < 0.01px）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q04",
+      "category": "quantitative",
+      "description": "Bloom 辉光关键帧插值符合规范：t=0 时 bloom 接近 0.7（0.68~0.75），t=13.8 时接近 1.2（1.15~1.22）",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q05",
+      "category": "quantitative",
+      "description": "重置（reset / R 键）将 clock 归 0、清除手动形态覆盖并将滑块参数恢复至 motion_spec 默认值",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q06",
+      "category": "quantitative",
+      "description": "prefers-reduced-motion: reduce 模拟环境下页面默认 paused=true 且显示 #reduced-motion-badge",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q07",
+      "category": "quantitative",
+      "description": "零外部网络依赖：运行期间所有请求均为本地 127.0.0.1 同源请求，无任何外网/CDN 请求",
+      "weight": 1,
+      "pass": true
+    },
+    {
+      "id": "Q08",
+      "category": "quantitative",
+      "description": "浏览器 console 0 error 且 pageerror 0 未捕获异常",
+      "weight": 1,
+      "pass": true
+    }
+  ],
+  "notes": {
+    "V01_bg": {
+      "bodyBg": "rgb(7, 8, 13)",
+      "appBg": "rgb(7, 8, 13)",
+      "w": 1280,
+      "h": 800
+    },
+    "pixel_t0": {
+      "bright": 29585,
+      "colored": 22664,
+      "cyanish": 24297,
+      "minX": 550,
+      "maxX": 888,
+      "minY": 50,
+      "maxY": 620,
+      "spanX": 338,
+      "spanY": 570,
+      "w": 1280
+    },
+    "badge_matches": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "layout": {
+      "sw": 1280,
+      "cw": 1280,
+      "sh": 800,
+      "ch": 800,
+      "centerTag": "stage-canvas"
+    },
+    "glyph_px": {
+      "cnt": 10736,
+      "ratio": 5.777777777777778
+    },
+    "speed_adv_per_sec": {
+      "2x": 1.776,
+      "0.5x": 0.51
+    },
+    "override_results": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "max_pointer_shift": 6.55,
+    "stagger_stats": {
+      "variance": 0,
+      "mean": 1
+    },
+    "determinism_max_diff": 0,
+    "bloom_keyframes": {
+      "t0": 0.7,
+      "t13_8": 1.2
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": []
+  }
+}

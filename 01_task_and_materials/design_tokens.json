@@ -1,0 +1,17 @@
+{
+  "background": "#07080D",
+  "gridLine": "rgba(0, 240, 255, 0.045)",
+  "scanline": "rgba(255, 255, 255, 0.022)",
+  "vignetteInner": "rgba(7, 8, 13, 0)",
+  "vignetteOuter": "rgba(2, 3, 7, 0.82)",
+  "panelBackground": "rgba(13, 17, 28, 0.78)",
+  "panelBlurPx": 16,
+  "panelBorder": "1px solid rgba(120, 160, 255, 0.18)",
+  "panelRadiusPx": 14,
+  "accentPrimary": "#00F0FF",
+  "accentSecondary": "#7B61FF",
+  "accentHot": "#FF2E93",
+  "accentWarm": "#FFB800",
+  "fontStack": "\"Segoe UI\", \"Inter\", \"Helvetica Neue\", Arial, sans-serif",
+  "monoFontStack": "\"Cascadia Mono\", \"Consolas\", \"Courier New\", monospace"
+}
