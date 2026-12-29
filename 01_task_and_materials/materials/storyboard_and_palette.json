@@ -1,0 +1,21 @@
+{
+  "duration_seconds": 12,
+  "fps": 12,
+  "keyframes": [
+    { "id": "awaken", "label": "起 · 雾醒", "time": 0.0, "note": "墨线初描，远山浮出宣纸" },
+    { "id": "stride", "label": "行 · 踏浪", "time": 3.0, "note": "异兽昂首腾跃，云气流转" },
+    { "id": "bloom", "label": "盛 · 点睛", "time": 6.0, "note": "朱砂点睛，金粉流萤大盛" },
+    { "id": "return", "label": "合 · 归卷", "time": 9.0, "note": "长风卷叶，墨色渐敛归寂" }
+  ],
+  "palettes": {
+    "ink": { "name": "水墨留白", "paper": "#f4efe3", "ink": "#1e2421", "accent": "#c8402d", "secondary": "#3f6b5a", "gold": "#c8a24a" },
+    "cinnabar": { "name": "朱砂丹心", "paper": "#f6eadb", "ink": "#2d1a16", "accent": "#b52b1e", "secondary": "#d97848", "gold": "#d4a443" },
+    "verdant": { "name": "青绿山水", "paper": "#edf0e6", "ink": "#182b26", "accent": "#2c6e63", "secondary": "#5b8c5a", "gold": "#c39b3b" },
+    "night": { "name": "金粉夜宴", "paper": "#1b2322", "ink": "#e8dec5", "accent": "#e0674b", "secondary": "#5a9e8f", "gold": "#f0c65c" }
+  },
+  "scenes": [
+    { "id": "baize", "name": "白泽踏浪", "subtitle": "昆仑神瑞 · 通万物之情", "seal": "白泽", "animal": "mythical_beast" },
+    { "id": "qingluan", "name": "青鸾衔枝", "subtitle": "西极灵禽 · 五色备举", "seal": "青鸾", "animal": "phoenix_bird" },
+    { "id": "zhulong", "name": "烛龙衔火", "subtitle": "钟山之神 · 视为昼瞑为夜", "seal": "烛龙", "animal": "serpent_dragon" }
+  ]
+}

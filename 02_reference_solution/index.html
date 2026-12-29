@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨灵山海 · InkScroll Studio — 手绘插画动画工坊</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal-logo" id="brandSeal">墨灵</div>
+      <div>
+        <h1>墨灵山海 <span class="latin">InkScroll Studio</span></h1>
+        <p class="subtitle">山海经手绘插画动画工坊 · 宣纸为幕 · 笔触生风</p>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <span class="badge-offline">● 纯 SVG · 离线原生</span>
+      <button id="btnClearInk" class="btn ghost" title="清除画布上的互动墨滴">墨韵留白</button>
+      <button id="btnExportJson" class="btn ghost">导出工程 JSON</button>
+      <button id="btnExportSvg" class="btn primary">导出动画 SVG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel left-rail">
+      <section class="block">
+        <h2>卷轴选段 <span class="tag">3 景</span></h2>
+        <div id="sceneList" class="scene-list"></div>
+      </section>
+      <section class="block">
+        <h2>图层拆解 <span class="hint">点击画布可拾取</span></h2>
+        <div id="layerList" class="layer-list"></div>
+        <button id="btnShowAllLayers" class="btn tiny full">全部显示图层</button>
+      </section>
+      <section class="block inspector-mini" id="pickedInfo">
+        <h2>拾取部位</h2>
+        <div class="picked-body" id="pickedBody">尚未拾取图层。点击画布中的异兽、远山或云雾查看矢量细节。</div>
+      </section>
+    </aside>
+
+    <section class="center-stage">
+      <div class="stage-toolbar">
+        <div class="scene-heading">
+          <span class="chapter-mark" id="chapterMark">卷一</span>
+          <strong id="sceneTitle">白泽踏浪</strong>
+          <span id="sceneSubtitle">昆仑神瑞 · 通万物之情</span>
+        </div>
+        <div class="stage-stats">
+          <span id="layerCountStat">6 图层</span> · <span id="pathCountStat">0 笔路径</span>
+        </div>
+      </div>
+
+      <div class="paper-frame" id="paperFrame">
+        <div class="scroll-roller left"></div>
+        <div class="scroll-roller right"></div>
+        <div id="svgHost" class="svg-host" title="点击画面晕开墨滴或拾取图层"></div>
+        <div class="paper-seal" id="paperSeal">白泽</div>
+        <div class="phase-caption" id="phaseCaption">起 · 雾醒 — 墨线初描</div>
+      </div>
+
+      <div class="timeline-panel">
+        <div class="transport">
+          <button id="btnPlay" class="btn play" aria-label="播放暂停">❚❚ 暂停</button>
+          <button id="btnStepBack" class="btn icon" title="后退 1/12 秒">◀</button>
+          <button id="btnStepFwd" class="btn icon" title="前进 1/12 秒">▶</button>
+          <div class="timecode"><span id="timeNow">00.00</span><span class="dim"> / 12.00 s</span></div>
+          <div class="speed-group" id="speedGroup">
+            <button data-speed="0.5" class="chip">0.5×</button>
+            <button data-speed="1" class="chip active">1×</button>
+            <button data-speed="1.5" class="chip">1.5×</button>
+            <button data-speed="2" class="chip">2×</button>
+          </div>
+          <label class="loop-toggle"><input type="checkbox" id="chkLoop" checked /> 循环</label>
+        </div>
+        <input type="range" id="timelineRange" min="0" max="12" step="0.01" value="0" class="range full-range" />
+        <div class="storyboard" id="storyboard"></div>
+      </div>
+    </section>
+
+    <aside class="panel right-inspector">
+      <section class="block">
+        <h2>传统色卡 <span class="tag">4 色</span></h2>
+        <div id="paletteList" class="palette-list"></div>
+      </section>
+      <section class="block">
+        <h2>笔触与手绘质感</h2>
+        <label class="control-row">
+          <span>手绘抖动强度 <b id="valJitter">14</b></span>
+          <input type="range" id="rngJitter" min="0" max="40" step="1" value="14" class="range" />
+        </label>
+        <label class="control-row">
+          <span>笔触描绘进度 <b id="valDraw">100</b>%</span>
+          <input type="range" id="rngDraw" min="10" max="100" step="1" value="100" class="range" />
+        </label>
+        <label class="switch-row">
+          <span>宣纸纤维肌理</span>
+          <input type="checkbox" id="chkPaperTex" checked />
+        </label>
+        <label class="switch-row">
+          <span>流萤与金粉粒子</span>
+          <input type="checkbox" id="chkParticles" checked />
+        </label>
+      </section>
+      <section class="block">
+        <h2>动态指标监测</h2>
+        <div class="metric-grid">
+          <div class="metric"><label>异兽呼吸起伏</label><strong id="mBreath">0.0 px</strong></div>
+          <div class="metric"><label>云气漂移相位</label><strong id="mCloud">0°</strong></div>
+          <div class="metric"><label>有效滤镜 scale</label><strong id="mScale">14</strong></div>
+          <div class="metric"><label>当前相位</label><strong id="mPhase">起</strong></div>
+        </div>
+        <button id="btnPulse" class="btn accent full">✦ 触发朱砂点睛爆发</button>
+      </section>
+      <section class="block notes-block">
+        <h2>工艺说明</h2>
+        <p>路径经确定性伪随机微扰生成手绘毛边，叠加 <code>feTurbulence</code> 与 <code>feDisplacementMap</code> 晕染滤镜；播放引擎以 requestAnimationFrame 驱动时间轴与 SVG transform。</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "problem_id": 11846,
+  "problem_code": "#02835",
+  "order_unique_tag": "CH-11846-SVG-HANDDRAWN-BAIZE",
+  "scenario": "手绘插画动画（SVG 与动画 · 专家）",
+  "product_name": "墨灵山海 · InkScroll Studio — 山海异兽手绘卷轴动画工坊",
+  "theme_colors": {
+    "ink": "#1e2421",
+    "vermilion": "#c8402d",
+    "mineral_green": "#3f6b5a",
+    "gold_leaf": "#c8a24a",
+    "rice_paper": "#f4efe3"
+  },
+  "layout_signature": "Top ink-brush masthead + left scene & layer rail + central textured Xuan-paper SVG stage with live timeline scrubber + right keyframe/style/export inspector",
+  "uniqueness_note": "Single-order original work built exclusively for ClawHunt #11846 (B1 Visual Coding SVG & Animation - Hand-drawn Illustration Animation). All SVG geometry, procedural ink paths, and animation timelines are original."
+}

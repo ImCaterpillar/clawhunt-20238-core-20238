@@ -1,81 +1,65 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
-
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+[SERVER] serving D:\clawhunt-work\build_11846b\repo\02_reference_solution on http://127.0.0.1:33579
+[PASS] play_pause_toggle
+[PASS] svg_layers_6
+[PASS] draw_paths_ge_20
+[INFO] initial vector elements: 227 个矢量图元
+[PASS] storyboard_seek_6s
+[PASS] palette_cinnabar_applied
+[PASS] scene_qingluan_loaded
+[PASS] layer_solo
+[PASS] layer_show_all
+[PASS] jitter_scale_34
+[INFO] dashoffset after draw=55%: 1080px
+[PASS] draw_progress_applied
+[INFO] picked text: 异兽主体（beast）
+矢量节点：20 个
+白泽/青鸾/烛龙矢量主体，包含角鬃、鳞羽与尾翼，随相位呼吸腾跃。
+[PASS] canvas_pick_layer
+[PASS] clear_ink_removes_drops
+[PASS] step_buttons_quarter_frame
+[PASS] speed_2x_active
+[PASS] loop_toggle_off
+[PASS] paper_tex_off
+[INFO] exported svg filename: inkscroll-zhulong-night.svg
+[PASS] export_svg_download
+[PASS] export_json_download
+[PASS] raf_playback_advances
+[PASS] console_errors_zero
+[PASS] page_errors_zero
+[LIVE_SUITE] ALL PASS
+--- score_rubric.py output ---
+Package root: D:\clawhunt-work\build_11846b\repo
+[True ] V01 - 主舞台为内联 SVG（含 viewBox 与多语义图层），非位图贴图。
+[True ] V02 - 提供 3 个山海异兽原创场景（白泽、青鸾、烛龙），且按钮可切换。
+[True ] V03 - 每个场景包含 6 个语义图层（天光、远山、异兽、草木、云雾、微粒）。
+[True ] V04 - 包含 feTurbulence 与 feDisplacementMap 手绘晕染滤镜定义。
+[True ] V05 - 包含不少于 20 条带 draw-path 类的笔触路径支持描边生长。
+[True ] V06 - 宣纸纹理滤镜层与朱红印章视觉元素存在且可辨识。
+[True ] V07 - 四套传统色卡（水墨留白/朱砂丹心/青绿山水/金粉夜宴）可切换并改变 SVG 配色。
+[True ] V08 - 切换青绿山水与金粉夜宴后页面配色变量及画布背景色发生变化。
+[True ] V09 - 整体为三栏专业工坊布局（左场景图层、中央卷轴舞台、右调色与笔触面板）。
+[True ] V10 - 关键帧相位说明标签在舞台底部实时呈现。
+[True ] F01 - 播放/暂停按钮可切换动画播放状态并同步更新按钮文字。
+[True ] F02 - 时间轴拖动或 seekTo 可将时间定位至指定秒数并刷新时间码。
+[True ] F03 - 0.5×、1×、1.5×、2× 四档倍速按钮可切换激活态。
+[True ] F04 - 步进按钮 ±1/12 秒精确定位（误差 < 0.001s）并暂停播放。
+[True ] F05 - 循环开关切换 state.loop 状态。
+[True ] F06 - 4 张关键帧分镜卡点击后跳转至 0/3/6/9 秒对应相位。
+[True ] F07 - 手绘抖动强度滑块实时改变 feDisplacementMap 的 scale 属性。
+[True ] F08 - 笔触描绘进度滑块实时改变 draw-path 的 stroke-dashoffset。
+[True ] F09 - 宣纸纤维肌理开关切换后 SVG 中纸纹 rect 增删。
+[True ] F10 - 图层「显」按钮可隐藏指定图层并更新可见图层计数。
+[True ] F11 - 图层「独」按钮 Solo 独显某图层，其余图层隐藏。
+[True ] F12 - 点击画布中的异兽/远山可拾取图层并在左下角显示该层节点数与说明。
+[True ] F13 - 点击画布产生墨滴扩散涟漪并添加持久墨点，墨韵留白按钮可清除。
+[True ] F14 - 朱砂点睛爆发按钮触发短时增强动画。
+[True ] F15 - 导出 SVG 按钮触发 .svg Blob 下载且导出内容包含 <style> 内嵌动画。
+[True ] F16 - 导出工程 JSON 按钮触发 .json 下载并包含当前 state 参数。
+[True ] Q01 - rubric.json 至少含 24 条带 id 与 description 的布尔判据。
+[True ] Q02 - 全部 HTML/CSS/JS 零外部 CDN 链接（无 http/https 外部资源引用）。
+[True ] Q03 - 每个场景矢量图元（path/circle/rect）数量 ≥ 80。
+[True ] Q04 - 动画时间轴周期为 12 秒且分镜时间点为 0/3/6/9 秒。
+[True ] Q05 - Playwright 实测全过程 console error 与 pageerror 均为 0。
+[True ] Q06 - evidence/ 下存有 ≥4 张 1280×800 且单张 >15KB 的真实截图及 clean_verify.log。
+TOTAL: 32/32
+[RUBRIC_EXIT_CODE] 0
