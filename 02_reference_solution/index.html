@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseAds 智投罗盘 · 跨渠道广告投放数据看板</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div><h1>PulseAds</h1><span>智投罗盘 · Ad Intelligence</span></div>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-nav="overview">📊 投放总览</button>
+      <button class="nav-item" data-nav="campaigns">🎯 计划管理</button>
+      <button class="nav-item" data-nav="alerts">🚨 异常预警 <span class="badge" id="alert-count">0</span></button>
+    </nav>
+    <div class="side-card">
+      <h4>预算健康度</h4>
+      <div class="health-ring" id="health-score">86</div>
+      <p id="health-desc">整体 ROAS 稳健，3 条计划需关注 CPA 超标。</p>
+    </div>
+    <div class="side-foot">数据周期：2026-12-01 ~ 12-30<br>本地合成数据 · 离线可运行</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="page-title">跨渠道广告投放驾驶舱</h2>
+        <p class="subtitle">巨量引擎 · 腾讯广告 · 小红书 · 百度营销 · 快手磁力 全域归因监测</p>
+      </div>
+      <div class="top-actions">
+        <button id="export-csv" class="btn ghost">⬇ 导出当前筛选 CSV</button>
+        <button id="open-sim" class="btn primary">⚡ 预算调配模拟器</button>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="全局筛选">
+      <label>渠道
+        <select id="channel-filter"><option value="all">全部渠道</option></select>
+      </label>
+      <label>投放目标
+        <select id="objective-filter"><option value="all">全部目标</option></select>
+      </label>
+      <label>计划状态
+        <select id="status-filter"><option value="all">全部状态</option></select>
+      </label>
+      <label>起始日
+        <select id="range-start"></select>
+      </label>
+      <label>结束日
+        <select id="range-end"></select>
+      </label>
+      <label class="search-wrap">关键词
+        <input id="search-input" type="search" placeholder="搜索计划名称 / ID...">
+      </label>
+      <button id="reset-filters" class="btn ghost small">重置筛选</button>
+    </section>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <article class="kpi-card accent-indigo"><div class="kpi-label">总消耗 (Spend)</div><div class="kpi-value" id="kpi-spend">—</div><div class="kpi-meta" id="kpi-spend-meta">—</div></article>
+      <article class="kpi-card accent-cyan"><div class="kpi-label">综合 ROAS</div><div class="kpi-value" id="kpi-roas">—</div><div class="kpi-meta" id="kpi-roas-meta">—</div></article>
+      <article class="kpi-card accent-emerald"><div class="kpi-label">转化量 (Conversions)</div><div class="kpi-value" id="kpi-conv">—</div><div class="kpi-meta" id="kpi-conv-meta">—</div></article>
+      <article class="kpi-card accent-rose"><div class="kpi-label">平均转化成本 (CPA)</div><div class="kpi-value" id="kpi-cpa">—</div><div class="kpi-meta" id="kpi-cpa-meta">—</div></article>
+    </section>
+
+    <section class="charts-row" id="overview-section">
+      <div class="panel trend-panel">
+        <div class="panel-head">
+          <div><h3>消耗与收入趋势</h3><span class="hint">悬停查看单日明细 · 切换指标查看占比</span></div>
+          <div class="seg" id="trend-metric">
+            <button class="active" data-metric="spend">消耗</button>
+            <button data-metric="revenue">收入</button>
+            <button data-metric="conversions">转化</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="trend-wrap">
+          <svg id="trend-svg" viewBox="0 0 760 250" role="img" aria-label="趋势图"></svg>
+          <div id="trend-tooltip" class="tooltip hidden"></div>
+        </div>
+      </div>
+      <div class="panel donut-panel">
+        <div class="panel-head"><div><h3>渠道消耗占比</h3><span class="hint">点击扇区联动筛选渠道</span></div></div>
+        <div class="donut-layout">
+          <svg id="donut-svg" viewBox="0 0 200 200" role="img" aria-label="渠道占比环图"></svg>
+          <ul id="channel-legend" class="legend"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel table-panel" id="campaigns-section">
+      <div class="panel-head">
+        <div><h3>广告计划明细 <span class="count-pill" id="row-count">0</span></h3><span class="hint">点击任意行查看创意素材表现 · 点击表头排序</span></div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">计划名称 / ID</th>
+              <th data-sort="channel">渠道</th>
+              <th data-sort="status">状态</th>
+              <th data-sort="spend">消耗 ↕</th>
+              <th data-sort="ctr">CTR ↕</th>
+              <th data-sort="conversions">转化 ↕</th>
+              <th data-sort="cpa">CPA ↕</th>
+              <th data-sort="roas">ROAS ↕</th>
+            </tr>
+          </thead>
+          <tbody id="campaign-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel alerts-panel hidden" id="alerts-section">
+      <div class="panel-head"><div><h3>智能异常诊断</h3><span class="hint">基于 CPA 超标幅度与消耗占比自动识别</span></div></div>
+      <ul id="alert-list" class="alert-list"></ul>
+    </section>
+  </main>
+</div>
+
+<!-- Budget simulator modal -->
+<div class="modal-backdrop hidden" id="sim-modal">
+  <div class="modal" id="sim-drawer" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>⚡ 跨渠道预算调配模拟器</h3><button id="close-sim" class="icon-btn">✕</button></div>
+    <p class="modal-desc">拖动预算分配权重，实时预览组合预期消耗与加权预期 ROAS。应用后模拟预算将直接作用于看板筛选汇总。</p>
+    <div id="sim-sliders" class="sim-sliders"></div>
+    <div class="sim-summary">
+      <div><span>模拟总日预算</span><strong id="sim-budget-total">—</strong></div>
+      <div><span>模拟加权 ROAS</span><strong id="sim-roas-preview">—</strong></div>
+      <div><span>较当前基准变化</span><strong id="sim-roas-delta">—</strong></div>
+    </div>
+    <div class="modal-actions">
+      <button id="sim-reset" class="btn ghost">恢复当前基准</button>
+      <button id="apply-sim" class="btn primary">应用模拟预算</button>
+    </div>
+  </div>
+</div>
+
+<!-- Campaign detail drawer -->
+<div class="drawer-backdrop hidden" id="detail-backdrop">
+  <aside class="drawer" id="detail-drawer" role="dialog" aria-modal="true">
+    <div class="drawer-head"><div><h3 id="detail-title">计划详情</h3><span id="detail-sub" class="hint"></span></div><button id="close-detail" class="icon-btn">✕</button></div>
+    <div id="detail-body"></div>
+  </aside>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

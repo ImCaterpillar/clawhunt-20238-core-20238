@@ -1,0 +1,15 @@
+{
+  "problem_id": "#10984",
+  "source_problem_ref": "#02167",
+  "order_title": "[客户代发] B1 Visual Coding 数据看板·广告投放·困难·#02167",
+  "scene": "广告投放",
+  "category": "B1 Visual Coding 数据看板",
+  "difficulty": "hard",
+  "product_name": "PulseAds 智投罗盘 · 跨渠道广告投放驾驶舱",
+  "unique_features": {
+    "theme_palette": "深空蓝底 (#0b1020) + 靛青渐变主色 (#6366f1) + 青色强调 (#06b6d4)",
+    "layout_signature": "左侧深色固定导航+预算健康度圆环卡，右侧顶部全局六联筛选栏 + 4 KPI 卡 + 左趋势右环图双栏 + 可排序计划明细表",
+    "signature_interactions": ["渠道环图点击联动筛选", "跨渠道预算调配模拟器滑块", "计划行点击打开创意素材对比抽屉", "智能异常预警诊断页签"]
+  },
+  "originality_statement": "本作品为订单 #10984 单题专属原创构建，不与任何其他 ClawHunt 订单复用产品名、主题色组合或专属交互脚本。"
+}

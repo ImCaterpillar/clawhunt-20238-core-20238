@@ -1,81 +1,39 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+PASS screenshot 01 overview
+PASS filter xiaohongshu rows=4
+PASS detail drawer creatives=3
+PASS budget simulator apply toast
+PASS alerts panel
+PASS revenue metric switch
+console_error_count=0
+pageerror_count=0
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+=== score_rubric.py output (exit=0) ===
+R01 True - 四大目录 01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license 及根目录 scenario_identity.json 齐全
+R02 True - scenario_identity.json 的 problem_id 为 #10984 且场景 scene 为广告投放
+R03 True - 参考成品仅使用原生 HTML/CSS/ES Module，代码中无 http(s) 外部 CDN 脚本或样式依赖
+R04 True - 页面在本地 HTTP 服务下加载完成且 window.__appReady === true
+R05 True - 深空蓝主题生效，body 背景色为深色系（rgb(11, 16, 32) 附近）且侧边栏固定宽度 236px
+R06 True - 首屏呈现 4 张 KPI 卡（总消耗、综合 ROAS、转化量、平均 CPA）且数值非占位符
+R07 True - 趋势图 SVG 内渲染出折线 polyline 与面积 polygon 以及至少 4 条网格线
+R08 True - 渠道环图渲染出 5 个可点击 SVG path 扇区及 5 行图例
+R09 True - 1280×800 视口下无横向页面级溢出（documentElement.scrollWidth <= 1280）
+R10 True - 默认状态下计划明细表展示全部 24 条广告计划（row-count=24）
+R11 True - 选择渠道筛选为「小红书」后，表格行数缩减为 4 且每行渠道均为小红书
+R12 True - 重置筛选后渠道恢复 all 且表格行数恢复 24
+R13 True - 按投放目标筛选「线索收集」后表格仅展示线索收集计划
+R14 True - 搜索框输入 AD-1003 后表格精确匹配对应计划
+R15 True - 修改起始日为 10、结束日为 20 后 KPI 消耗数值发生变化且标签显示区间 10 日 — 20 日
+R16 True - 趋势指标切换为「转化」后按钮 active 状态更新且折线重绘
+R17 True - 点击渠道环图某个扇区后全局渠道下拉框同步变为对应渠道并触发筛选
+R18 True - 点击表头 data-sort=cpa 后表格按 CPA 降序排列
+R19 True - 点击第一行计划后弹出详情抽屉 #detail-backdrop 可见且含 3 个创意素材卡
+R20 True - 按 Escape 键后详情抽屉关闭
+R21 True - 点击左侧「异常预警」导航后展示异常诊断列表且条目数不少于 3
+R22 True - 打开预算调配模拟器后 5 个渠道滑块全部渲染且显示模拟总日预算
+R23 True - 调整模拟器滑块后模拟总日预算文本实时更新，点击应用后关闭弹窗并出现 Toast
+R24 True - 点击导出 CSV 按钮触发浏览器下载且文件名含 .csv
+R25 True - 综合 ROAS KPI 数值在 1.0 至 8.0 合理业务区间内
+R26 True - 明细表随机 5 行 CPA 均为正数且大于 10 元
+R27 True -  campaign_daily_seed.csv 行数为 720 行数据（加表头共 721 行）
+R28 True - 整个核心交互流程中 console error 数量为 0 且 pageerror 数量为 0
+SCORE: 28/28 | console_errors=0
