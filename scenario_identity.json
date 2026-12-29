@@ -1,0 +1,21 @@
+{
+  "problem_id": "#12455",
+  "source_sub_problem_ref": "#03444",
+  "scenario": "音乐可视化",
+  "task_type": "B1 Visual Coding 代码生成视频",
+  "difficulty": "困难",
+  "product_name": "PulseForge · 脉冲锻造",
+  "theme_colors": [
+    "#8b5cf6",
+    "#22d3ee",
+    "#fb923c",
+    "#34d399"
+  ],
+  "layout_signature": "左侧16:9暗色发光Canvas主舞台+底部三轨道关键帧时间轴，右侧290px参数与频能监测检查器，顶部时间码/段落/节拍/和弦四芯片",
+  "unique_features": [
+    "144 BPM / 48 拍 / 20 秒四段式电子乐结构（隧道-超新星-地平线-利萨茹极光）",
+    "无状态纯函数粒子与 window.__renderAt(ms) 确定性逐帧渲染",
+    "附带离线算法合成 WAV、预计算 1200 帧 64 频段 JSON 与真实渲染 20s H.264+AAC MP4 成片",
+    "完整导演控制台：倍速、逐帧、循环、书签、配色与光效参数、localStorage 持久化"
+  ]
+}

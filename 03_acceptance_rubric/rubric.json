@@ -1,0 +1,204 @@
+{
+  "problem_id": 12455,
+  "scenario": "音乐可视化 · Visual Coding 代码生成视频（困难）",
+  "pass_threshold": 26,
+  "total": 28,
+  "criteria": [
+    {
+      "id": "rubric_01",
+      "category": "视觉",
+      "criterion": "四部分（01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license）与 README、LICENSE、scenario_identity.json 齐全",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_02",
+      "category": "视觉",
+      "criterion": "主舞台为 16:9 高分辨率 Canvas（1280×720），在 1280×800 视口下完整可见且无横向滚动溢出",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_03",
+      "category": "视觉",
+      "criterion": "四大段落 t=1500/4200/11200/16200ms 的画面像素内容显著不同，具备不同视觉母题（隧道、超新星、地平线、利萨茹极光）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_04",
+      "category": "视觉",
+      "criterion": "四套配色主题（nebula/inferno/glacier/aurora）切换后画面主色调发生可检测变化",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_05",
+      "category": "视觉",
+      "criterion": "段落标题排版与场景英文代号清晰绘制于舞台（截图/字体调用验证 showTypography 开关生效）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_06",
+      "category": "视觉",
+      "criterion": "时间轴包含段落色带、拍点刻度与 3 条关键帧轨道菱形标记（rulerCanvas 非空白绘制）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_07",
+      "category": "视觉",
+      "criterion": "evidence/ 内含 4~6 张 1280×800 真实截图且每张大于 20KB，覆盖至少 4 个不同段落",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_08",
+      "category": "视觉",
+      "criterion": "附带真实可解码的 20s、1280×720 MP4 成片（或源码+逐帧渲染证明）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_09",
+      "category": "功能",
+      "criterion": "提供 window.__renderAt(ms) 接口，返回且更新 window.__lastRenderInfo，支持任意毫秒精确截帧",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_10",
+      "category": "功能",
+      "criterion": "确定性渲染：交错渲染其它时间点后再渲染同一 ms，Canvas 输出像素完全一致（纯函数式时间轴）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_11",
+      "category": "功能",
+      "criterion": "播放/暂停按钮（#btnPlay）可切换 clock.playing 并推进时间码，再次点击成功暂停",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_12",
+      "category": "功能",
+      "criterion": "逐帧步进按钮（#btnNextFrame / #btnPrevFrame）按 1000/60ms 步长精确增减并暂停播放",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_13",
+      "category": "功能",
+      "criterion": "循环开关（#btnLoop）切换 loop 状态并更新 active 样式与 aria-pressed",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_14",
+      "category": "功能",
+      "criterion": "倍速选择器（#speedSelect）支持 0.25/0.5/1/1.5/2/4 倍速并写入 TransportClock.speed",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_15",
+      "category": "功能",
+      "criterion": "进度拖动（#seekSlider input 事件）与四个段落书签跳转按钮可跳转到对应段落（intro/drop1/break/drop2）",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_16",
+      "category": "功能",
+      "criterion": "自定义书签按钮 #btnAddBookmark 可添加书签并持久化到 localStorage 的 pulseforge_12455_state_v1",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_17",
+      "category": "功能",
+      "criterion": "参数调节（sensitivity、density、zoomAmt、bloom 滑块）实时写入 params 并触发重绘",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_18",
+      "category": "功能",
+      "criterion": "波形、径向频谱环、排版三个 checkbox 开关真实影响 renderFrame 绘制路径",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_19",
+      "category": "功能",
+      "criterion": "localStorage 持久化保存 params、speed、loop、bookmarks 且刷新页面后可恢复",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_20",
+      "category": "功能",
+      "criterion": "重置参数按钮 #btnResetParams 将灵敏度恢复 1.2、粒子恢复 900、Bloom 恢复 0.65",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_21",
+      "category": "功能",
+      "criterion": "快捷键 Space（播放/暂停）、左右方向键（逐帧）、L（循环）、数字 1-4（段落跳转）可用",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_22",
+      "category": "定量",
+      "criterion": "音乐数据严格为 144 BPM、20,000ms 总时长（48 拍）、64 频段、60fps 共 1200 帧预计算数据",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_23",
+      "category": "定量",
+      "criterion": "低频 bass 在底鼓拍点处（如 4000ms）显著高于拍间位置（如 4140ms），体现真实节拍包络响应",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_24",
+      "category": "定量",
+      "criterion": "手写源码（HTML/CSS/JS 不含 audio_data.js 数据文件）总行数 >=900 行且拆分为 >=5 个独立业务 JS 模块",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_25",
+      "category": "定量",
+      "criterion": "代码零外部 CDN/HTTP 外链脚本依赖，离线 HTTP server 加载成功且网络请求仅指向 127.0.0.1/localhost",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_26",
+      "category": "定量",
+      "criterion": "Playwright 实测全流程 0 console error、0 pageerror，且 clean_verify.log 与评分日志真实记录",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_27",
+      "category": "合规与唯一性",
+      "criterion": "scenario_identity.json 的 problem_id 为 #12455、场景为音乐可视化，verify_uniqueness.py 校验通过",
+      "type": "boolean",
+      "weight": 1
+    },
+    {
+      "id": "rubric_28",
+      "category": "合规与唯一性",
+      "criterion": "04_source_and_license/ 与根 LICENSE 包含 MIT 授权及覆盖 AI 训练、评测、改写加工的明确声明，不含敏感凭证",
+      "type": "boolean",
+      "weight": 1
+    }
+  ]
+}

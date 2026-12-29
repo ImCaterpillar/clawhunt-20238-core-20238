@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseForge · 脉冲锻造 — 音乐可视化与代码生成视频工作站</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>PULSEFORGE <span>脉冲锻造</span></h1>
+          <p>Deterministic Audio-Reactive Visual Engine · 144 BPM · Nebula Drop</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="stat-chip"><label>时间码 TC</label><strong id="timecode">00:00.000</strong></div>
+        <div class="stat-chip"><label>段落 SECTION</label><strong id="sectionLabel">序章 · 信号觉醒</strong></div>
+        <div class="stat-chip"><label>节拍 BEAT</label><strong id="beatLabel">1 / 48</strong></div>
+        <div class="stat-chip"><label>和弦 ROOT</label><strong id="chordLabel">Am</strong></div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-panel">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="stageCanvas" width="1280" height="720"></canvas>
+          <div class="hud-overlay">
+            <div class="hud-left">
+              <span class="live-dot" id="playStateDot"></span>
+              <span id="playStateText">READY / PAUSED</span>
+            </div>
+            <div class="hud-right">
+              <span id="hudMeta">ZOOM 1.00x · PARTICLES 900 · NEBULA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-panel">
+          <div class="timeline-ruler" id="timelineRuler">
+            <canvas id="rulerCanvas" width="1200" height="64"></canvas>
+            <div id="playhead" class="playhead" style="left:0%"></div>
+            <div id="bookmarkLayer" class="bookmark-layer"></div>
+            <input type="range" id="seekSlider" min="0" max="20000" step="10" value="0" aria-label="时间轴进度">
+          </div>
+          <div class="transport">
+            <div class="transport-group">
+              <button id="btnPlay" class="btn primary" title="播放/暂停 (Space)">▶ 播放</button>
+              <button id="btnStop" class="btn" title="回到开头">⏮</button>
+              <button id="btnPrevFrame" class="btn" title="上一帧 (←)">◀ 帧</button>
+              <button id="btnNextFrame" class="btn" title="下一帧 (→)">帧 ▶</button>
+              <button id="btnLoop" class="btn active" title="循环播放 (L)">🔁 循环</button>
+            </div>
+            <div class="transport-group">
+              <label class="inline-label">倍速
+                <select id="speedSelect">
+                  <option value="0.25">0.25x</option>
+                  <option value="0.5">0.5x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2.0x</option>
+                  <option value="4">4.0x</option>
+                </select>
+              </label>
+              <button id="btnAudio" class="btn" title="开启/关闭 WAV 节拍监听">🔇 音频监听关</button>
+            </div>
+            <div class="transport-group">
+              <button class="btn bookmark-jump" data-ms="0">序章 0s</button>
+              <button class="btn bookmark-jump" data-ms="4000">Drop1 4s</button>
+              <button class="btn bookmark-jump" data-ms="10000">间奏 10s</button>
+              <button class="btn bookmark-jump" data-ms="14000">Drop2 14s</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="panel-block">
+          <h2>视觉与渲染参数</h2>
+          <label class="field">配色主题 PALETTE
+            <select id="paletteSelect">
+              <option value="nebula">星云紫蓝 Nebula</option>
+              <option value="inferno">熔岩赤金 Inferno</option>
+              <option value="glacier">冰川青蓝 Glacier</option>
+              <option value="aurora">极光翡翠 Aurora</option>
+            </select>
+          </label>
+          <label class="field">频谱灵敏度 <output id="outSensitivity">1.20</output>
+            <input type="range" id="sensitivity" min="0.5" max="2.5" step="0.05" value="1.2">
+          </label>
+          <label class="field">粒子密度 <output id="outDensity">900</output>
+            <input type="range" id="density" min="100" max="1800" step="50" value="900">
+          </label>
+          <label class="field">镜头推拉强度 <output id="outZoomAmt">0.35</output>
+            <input type="range" id="zoomAmt" min="0" max="1" step="0.05" value="0.35">
+          </label>
+          <label class="field">光晕强度 Bloom <output id="outBloom">0.65</output>
+            <input type="range" id="bloom" min="0" max="1" step="0.05" value="0.65">
+          </label>
+          <div class="toggle-row">
+            <label><input type="checkbox" id="showWaveform" checked> 底部波形</label>
+            <label><input type="checkbox" id="showRing" checked> 径向频谱环</label>
+            <label><input type="checkbox" id="showTypography" checked> 段落排版</label>
+          </div>
+          <div class="button-row">
+            <button id="btnResetParams" class="btn small">重置参数</button>
+            <button id="btnSnapshot" class="btn small">导出当前帧 PNG</button>
+            <button id="btnAddBookmark" class="btn small">+ 当前处书签</button>
+          </div>
+          <div id="customBookmarks" class="custom-bookmarks"></div>
+        </div>
+
+        <div class="panel-block meters">
+          <h2>实时频能监测</h2>
+          <div class="meter-row"><span>低频 BASS</span><div class="meter"><i id="meterBass"></i></div><b id="valBass">0%</b></div>
+          <div class="meter-row"><span>中频 MID</span><div class="meter"><i id="meterMid"></i></div><b id="valMid">0%</b></div>
+          <div class="meter-row"><span>高频 TREB</span><div class="meter"><i id="meterTreb"></i></div><b id="valTreb">0%</b></div>
+          <div class="kbd-help">快捷键：Space 播放/暂停 · ←/→ 逐帧 · L 循环 · 1-4 段落跳转</div>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">PulseForge Studio · 100% 离线原生 Canvas/SVG 渲染 · window.__renderAt(ms) 确定性帧渲染接口已就绪</footer>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

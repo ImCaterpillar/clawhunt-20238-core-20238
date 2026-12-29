@@ -1,0 +1,17 @@
+Determinism check hash1=2347830:drop1 hash2=2347830:drop1 match=True
+Screenshot 01_intro_tunnel_1500ms.png at 1500ms section=intro size=589007 bytes
+Screenshot 02_drop1_supernova_4200ms.png at 4200ms section=drop1 size=756992 bytes
+Screenshot 03_break_horizon_11200ms.png at 11200ms section=break size=642213 bytes
+Screenshot 04_drop2_finale_16200ms.png at 16200ms section=drop2 size=722464 bytes
+Play advanced ms=16671.3, pause toggled=True
+Frame step next=1016.67 prev=1000.00
+Loop toggle -> False
+Speed set -> 2
+Bookmark jump 10000 -> section=break
+Params modified: palette=glacier sens=2.1 density=1600
+Screenshot 05 size=746543
+localStorage persisted length=246
+Reset params sensitivity=1.2 density=900
+Screenshot 06 size=574921
+Console errors: 0 []
+Page errors: 0 []
