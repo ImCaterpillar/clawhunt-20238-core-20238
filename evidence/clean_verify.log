@@ -1,81 +1,72 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+Page loaded: http://127.0.0.1:1223/index.html, canvas=1280x720
+[ASSERT PASS] window.__renderAt(2530) renders exact nebula frame paused
+[ASSERT PASS] Play advances timeline (timeMs=3241.1)
+[ASSERT PASS] Pause freezes timeline timeMs
+[ASSERT PASS] Step +1 frame advances 16.667ms (delta=16.6667)
+[ASSERT PASS] Progress slider drag/input seeks to 7600.0152ms
+[ASSERT PASS] Chapter button/scene switch reaches Pulse Core (chapter=core)
+[ASSERT PASS] Playback rate 2x applied to config
+[ASSERT PASS] Preset aurora live-updates renderer primary color (#2ef2b3)
+[ASSERT PASS] Velocity Grid chapter rendered
+[ASSERT PASS] Density/gain/text parameters take effect live
+[ASSERT PASS] Horizon Finale chapter active at 20650ms
+[ASSERT PASS] localStorage restores config after reload ({'title': 'AURORA PULSE', 'density': 1.8, 'preset': 'aurora'})
+[ASSERT PASS] Custom bookmark added (count=5)
+[ASSERT PASS] Bookmark click jumps to bookmarked timestamp
+[ASSERT PASS] Reset restores default title
+[ASSERT PASS] Exported parameters JSON download (neon_horizon_params.json)
+[ASSERT PASS] Exported canvas PNG download (1001705 bytes)
+[ASSERT PASS] Deterministic MediaRecorder WebM export succeeded (5887812 bytes)
+PNG size check: 01_nebula_awakening_2530ms.png = 475230 bytes
+PNG size check: 02_pulse_core_8650ms.png = 432861 bytes
+PNG size check: 03_velocity_grid_aurora_14600ms.png = 519406 bytes
+PNG size check: 04_horizon_finale_custom_title_20650ms.png = 452510 bytes
+PNG size check: 05_horizon_finale_solar_preset_21000ms.png = 439515 bytes
+PNG size check: 06_post_export_neon_velocity_13150ms.png = 509687 bytes
+PNG size check: exported_canvas_sample.png = 1001705 bytes
+[ASSERT PASS] console_errors=0 ([])
+[ASSERT PASS] page_errors=0 ([])
+console_errors=0
+page_errors=0
+ALL_BROWSER_TESTS_PASS
+[ASSERT PASS] Exactly 6 evidence PNGs each >20KB
+console_errors=0
+page_errors=0
+ALL_BROWSER_TESTS_PASS
+---- score_rubric.py ----
+PASS | R01 | [完整性] 四部分目录齐全（01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license）且含 scenario_identity.json 与 README.md
+PASS | R02 | [素材与定量] 原创 24 秒 120 BPM 立体声 WAV 音轨存在且时长精确为 24.0±0.05 秒、采样率 >= 22050 Hz
+PASS | R03 | [素材与定量] track_features.json 含 1440 帧（60fps×24s）× 96 频段频谱矩阵、48 个节拍时间戳与 4 个章节定义
+PASS | R04 | [素材与定量] 参考概念稿 SVG 存在且输入素材由包内 generate_assets.py 确定性原创生成
+PASS | R05 | [工程与离线] index.html 为纯离线 HTML5 Canvas + ES Module 实现，源码零外部 CDN/远程 http(s) 脚本样式依赖
+PASS | R06 | [工程与离线] 02_reference_solution 模块化 JS >=5 个 ES 模块且自有 JS/HTML/CSS 总代码行数 >=900 行
+PASS | R07 | [功能] 提供 window.__renderAt(ms) 确定性时间轴接口：指定任意毫秒立即精确渲染并暂停自动推进
+PASS | R08 | [功能] 提供 __getState() 与 __READY 标记，返回 timeMs/chapterId/beatIndex 等可验证状态字段
+PASS | R09 | [视觉] 四个独立视觉章节实现于 scenes.js（星云光环、脉冲核心、极速矩阵、地平线终章），各自算法不同而非换色
+PASS | R10 | [视觉与定量] 0–6s、6–12s、12–18s、18–24s 对应四个章节且场景映射 index = floor(ms/6000) 正确
+PASS | R11 | [视觉] 渲染器包含多层径向/线性渐变背景、星云辉光、星空视差与粒子尘埃层
+PASS | R12 | [视觉] 使用三次贝塞尔（bezierCurveTo / cubic bezier 采样）绘制声波环与光带轨迹
+PASS | R13 | [视觉] 含动态字幕排版：逐字错峰入场（drawLetters）、章节副标与情绪短句字幕及呼吸光效
+PASS | R14 | [视觉] 章节切换处实现交叉淡化与过渡闪光扫环（transition/flash sweep），避免生硬黑屏硬切
+PASS | R15 | [视觉与定量] 96 频段频谱参与径向光环、脉冲辐射条、速度矩阵与天际线柱渲染，且 bandAverage 提取低中高频能量
+PASS | R16 | [交互] 支持播放/暂停切换（play/pause/toggle 与 #playBtn 绑定）
+PASS | R17 | [交互] 支持进度拖拽跳转（range 滑块 input/change -> seekFraction/seek）
+PASS | R18 | [交互] 支持倍速切换 0.5x / 1x / 1.5x / 2x（data-rate 按钮绑定 setRate）
+PASS | R19 | [交互与定量] 支持逐帧步进（±1/60 秒 = 16.6667ms，stepFrames 实现且 ±1帧 按钮绑定）
+PASS | R20 | [交互] 支持循环开关（loop 配置与 loopBtn 切换）及非循环播放到末尾自动停止
+PASS | R21 | [交互] 支持书签跳转：4 个默认章节书签 + 当前时间自定义书签新增/删除/点击跳转
+PASS | R22 | [交互] 参数控制面板支持粒子密度、频谱增益、光晕强度、运动速度实时滑杆调节
+PASS | R23 | [交互] 支持配色预设切换（>=4 套 PRESETS）与主/副色 color input 自定义
+PASS | R24 | [交互] 支持主标题、副标题、左上角标文案实时编辑并渲染到画布
+PASS | R25 | [交互] 配置自动持久化到 localStorage（STORAGE_KEY）且刷新后恢复，支持一键重置默认
+PASS | R26 | [导出] 支持导出参数 JSON（Blob 下载含 schema 与 config）与当前画面高清 PNG 导出
+PASS | R27 | [导出] 支持基于 MediaRecorder + canvas.captureStream 的确定性逐帧 WebM 视频导出并显示进度状态
+PASS | R28 | [交付增强] 包内附带预渲染可播放 MP4 成品视频（>1MB、时长约 24s）与可复现生成脚本 tools/render_video.py
+PASS | R29 | [可验证性] evidence 目录提供 4–6 张 1280×800 不同时间点/状态 PNG 截图（每张 >20KB）与 UTF-8 clean_verify.log
+PASS | R30 | [可验证性] Playwright 自动化测试覆盖播放/暂停、时间跳转、进度拖拽、参数实时生效、场景切换与导出，且 0 console/page 错误
+PASS | R31 | [合规与版权] 04_source_and_license 提供 MIT LICENSE 与 PROVENANCE_AND_LICENSE.md，明确原创来源与 AI 训练/评测/改写授权
+PASS | R32 | [独特性] scenario_identity.json 记录 problem_id #12453、音乐可视化场景、专属产品名与签名配色并通过 verify_uniqueness.py
+TOTAL: 32/32 criteria True
+DETAILS: {"wav": {"duration": 24.0, "sr": 22050, "channels": 2}, "code_lines": 1732, "js_module_count": 7, "mp4_bytes": 11426226}
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+score_rubric exit code: 0

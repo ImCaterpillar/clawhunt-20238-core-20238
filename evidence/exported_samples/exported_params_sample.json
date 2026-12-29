@@ -1,0 +1,50 @@
+{
+  "schema": "neon-horizon-config/v1",
+  "exportedAt": "2026-12-29T06:05:03.330Z",
+  "problemId": "#12453",
+  "config": {
+    "preset": "solar",
+    "primary": "#ffb703",
+    "secondary": "#fb5607",
+    "accent": "#fff3b0",
+    "bgInner": "#3b1026",
+    "bgOuter": "#0b0308",
+    "density": 1,
+    "gain": 1.15,
+    "glow": 0.85,
+    "speed": 1,
+    "title": "NEON HORIZON",
+    "subtitle": "SYNTHETIC PULSE · 120 BPM",
+    "tag": "NEON HORIZON // AUDIO-REACTIVE FILM",
+    "loop": true,
+    "playbackRate": 1
+  },
+  "bookmarks": [
+    {
+      "id": "bm-ch1",
+      "ms": 0,
+      "label": "I 星云苏醒"
+    },
+    {
+      "id": "bm-ch2",
+      "ms": 6000,
+      "label": "II 脉冲核心"
+    },
+    {
+      "id": "bm-11200-4",
+      "ms": 11200,
+      "label": "自定义 00:11.20"
+    },
+    {
+      "id": "bm-ch3",
+      "ms": 12000,
+      "label": "III 极速矩阵"
+    },
+    {
+      "id": "bm-ch4",
+      "ms": 18000,
+      "label": "IV 地平线终章"
+    }
+  ],
+  "currentTimeMs": 21000
+}

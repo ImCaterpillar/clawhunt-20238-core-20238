@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON HORIZON · 音乐可视化影像工厂 (#12453)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>NEON HORIZON <span class="accent">影像工厂</span></h1>
+          <p>24s · 120 BPM · 四章节确定性音乐可视化渲染引擎 · ClawHunt #12453</p>
+        </div>
+      </div>
+      <div class="top-tags">
+        <span class="tag-pill">纯离线 · 零 CDN</span>
+        <span class="tag-pill">Canvas 2D</span>
+        <span class="tag-pill">__renderAt(ms)</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-column">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="stageCanvas" width="1280" height="720" aria-label="音乐可视化舞台"></canvas>
+          <div id="bootLoading" class="loading-overlay">正在初始化 96 频段频谱矩阵…</div>
+        </div>
+
+        <div class="timeline-console">
+          <div class="scrub-row">
+            <input id="timelineSlider" type="range" min="0" max="24000" step="16.6667" value="0" aria-label="进度拖拽">
+            <span id="timeLabel" class="time-label">00:00.00 / 00:24.00</span>
+          </div>
+          <div class="transport-row">
+            <button id="playBtn" class="btn primary">▶ 播放</button>
+            <button id="prevFrameBtn" class="btn" title="上一帧 (-1/60s)">⏮ -1帧</button>
+            <button id="nextFrameBtn" class="btn" title="下一帧 (+1/60s)">+1帧 ⏭</button>
+            <button id="loopBtn" class="btn active">🔁 循环</button>
+            <div class="rate-group">
+              <button class="btn small" data-rate="0.5">0.5x</button>
+              <button class="btn small active" data-rate="1">1x</button>
+              <button class="btn small" data-rate="1.5">1.5x</button>
+              <button class="btn small" data-rate="2">2x</button>
+            </div>
+            <button id="audioToggleBtn" class="btn">🔈 开启原声</button>
+          </div>
+          <div class="chapter-row">
+            <button class="chapter-btn active-ch" data-chapter-ms="0"><b>I</b> 星云苏醒 <span>0–6s</span></button>
+            <button class="chapter-btn" data-chapter-ms="6000"><b>II</b> 脉冲核心 <span>6–12s</span></button>
+            <button class="chapter-btn" data-chapter-ms="12000"><b>III</b> 极速矩阵 <span>12–18s</span></button>
+            <button class="chapter-btn" data-chapter-ms="18000"><b>IV</b> 地平线终章 <span>18–24s</span></button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="参数控制面板">
+        <div class="panel-section">
+          <h2>配色预设</h2>
+          <div class="preset-grid">
+            <button class="preset-btn" data-preset="neon"><i style="background:linear-gradient(135deg,#00f0ff,#ff2bd6)"></i>霓虹合成波</button>
+            <button class="preset-btn" data-preset="solar"><i style="background:linear-gradient(135deg,#ffb703,#fb5607)"></i>日冕金红</button>
+            <button class="preset-btn" data-preset="aurora"><i style="background:linear-gradient(135deg,#2ef2b3,#3a86ff)"></i>极光翠绿</button>
+            <button class="preset-btn" data-preset="violet"><i style="background:linear-gradient(135deg,#c77dff,#5e60ce)"></i>紫晶星芒</button>
+          </div>
+          <div class="color-row">
+            <label>主色 <input type="color" id="primaryColor" value="#00f0ff"></label>
+            <label>副色 <input type="color" id="secondaryColor" value="#ff2bd6"></label>
+            <button id="resetBtn" class="btn small">重置默认</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>视觉参数</h2>
+          <label class="range-row">粒子密度 <span id="densityVal">1.00</span><input id="densityInput" type="range" min="0.3" max="2" step="0.05" value="1"></label>
+          <label class="range-row">频谱增益 <span id="gainVal">1.15</span><input id="gainInput" type="range" min="0.5" max="2" step="0.05" value="1.15"></label>
+          <label class="range-row">光晕强度 <span id="glowVal">0.85</span><input id="glowInput" type="range" min="0" max="1.5" step="0.05" value="0.85"></label>
+          <label class="range-row">运动速度 <span id="speedVal">1.00</span><input id="speedInput" type="range" min="0.3" max="2.5" step="0.05" value="1"></label>
+        </div>
+
+        <div class="panel-section">
+          <h2>文案定制</h2>
+          <input id="titleInput" class="text-input" type="text" maxlength="32" placeholder="主标题">
+          <input id="subtitleInput" class="text-input" type="text" maxlength="48" placeholder="副标题">
+          <input id="tagInput" class="text-input" type="text" maxlength="40" placeholder="左上角标">
+        </div>
+
+        <div class="panel-section">
+          <h2>书签跳转 <button id="addBookmarkBtn" class="btn tiny">+ 当前时间</button></h2>
+          <div id="bookmarkList" class="bookmark-list"></div>
+        </div>
+
+        <div class="panel-section export-section">
+          <h2>导出中心</h2>
+          <div class="export-btns">
+            <button id="exportJsonBtn" class="btn">导出参数 JSON</button>
+            <button id="exportPngBtn" class="btn">导出画面 PNG</button>
+            <button id="exportVideoBtn" class="btn primary">导出 WebM 视频</button>
+          </div>
+          <p id="exportStatus" class="export-status">支持参数 / PNG 帧 / 确定性逐帧 WebM 导出</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

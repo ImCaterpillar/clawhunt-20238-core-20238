@@ -1,0 +1,49 @@
+{
+  "passed": 32,
+  "total": 32,
+  "all_true": true,
+  "results": {
+    "R01": true,
+    "R02": true,
+    "R03": true,
+    "R04": true,
+    "R05": true,
+    "R06": true,
+    "R07": true,
+    "R08": true,
+    "R09": true,
+    "R10": true,
+    "R11": true,
+    "R12": true,
+    "R13": true,
+    "R14": true,
+    "R15": true,
+    "R16": true,
+    "R17": true,
+    "R18": true,
+    "R19": true,
+    "R20": true,
+    "R21": true,
+    "R22": true,
+    "R23": true,
+    "R24": true,
+    "R25": true,
+    "R26": true,
+    "R27": true,
+    "R28": true,
+    "R29": true,
+    "R30": true,
+    "R31": true,
+    "R32": true
+  },
+  "details": {
+    "wav": {
+      "duration": 24.0,
+      "sr": 22050,
+      "channels": 2
+    },
+    "code_lines": 1732,
+    "js_module_count": 7,
+    "mp4_bytes": 11426226
+  }
+}

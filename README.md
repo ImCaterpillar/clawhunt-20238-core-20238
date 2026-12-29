@@ -1,39 +1,93 @@
-# B5 微信小程序性能优化评测题包（异步竞态治理 + setData 合并）
+# NEON HORIZON — 音乐可视化代码生成视频题包 (ClawHunt #12453 / 客户委托 #03442)
 
-本仓库是一道完整的「微信小程序·性能优化」工程评测题包，纯自研、零外部 npm 依赖，开箱即可离线复验。
+> 本作品为订单 **#12453（B1 Visual Coding · 音乐可视化 · 中等 · 代码生成视频）** 专属原创题包。
+> 唯一产品名：**NEON HORIZON — 音乐可视化影像工厂**；签名主题色：深空紫 `#05030f/#24134f` + 电光青 `#00f0ff` + 霓虹品红 `#ff2bd6`。与其他订单不重复（唯一性声明见 `scenario_identity.json` 与 `verify_uniqueness.py`）。
 
-## 目录结构
-- `TASK.md`：题面说明、病灶背景、功能与性能验收契约。
-- `workspace/`：初始微信小程序工程（含 `Page`/`setData` 业务代码、WXML、模拟接口、纯函数 selector），保留 2 类真实病灶（乱序响应覆盖新数据、setData 碎片化）。
-- `solution/reference.patch`：参考解（单调递增请求序号 `_reqSeq` 丢弃过期响应 + 合并 setData）。
-- `solution/alternative.patch`：第二独立实现（不透明请求 token 身份比对 + 统一 `buildViewPatch` 视图补丁构建器），实现方式不同但同样满分通过。
-- `solution/make_patches.py`：用 Python `difflib.unified_diff` 生成标准 `a/workspace/... b/workspace/...` 相对路径补丁的脚本。
-- `verifier/wx_simulator.js`：零依赖微信小程序运行时沙箱，支持 `Page(opts)` 注册、`onLoad` 生命周期、路径 key（如 `orders[0].title`）的 `setData` 合并与视图快照、`setData` 调用计数统计。
-- `verifier/run_all.js`：独立验收脚本，覆盖初始渲染正确性、loading 状态机、刷新 setData 合并上限（≤2）、跨 Tab 乱序竞态、同 Tab 重叠请求不回退、冗余 Tab 点击无操作、空数据边界纯函数契约等 14 项断言。支持 `WORKSPACE_DIR` 环境变量指定被测目录（默认 `../workspace`）。
-- `verifier/mutants.js`：13 个变异体（去序号校验、硬编码空列表、拆散 setData、删守卫、改错状态文案、破坏 selector 计算等），验证全部被拒绝。
-- `evidence/clean_verify.log` 与 `evidence/*.png`：真实本地运行日志与结果图。
-- `Dockerfile`：`node:20-alpine` 离线运行镜像。
+## 1. 题包结构（四部分同目录）
 
-## 快速复验（本地，无需 npm install）
-```bash
-# 1. 初始未修复工程：预期退出码 1（FAIL）
-node verifier/run_all.js
-
-# 2. 干净副本打参考解补丁：预期退出码 0（PASS 14/14）
-cp -r workspace /tmp/ws-ref && git apply --directory=/ /dev/null 2>/dev/null || true
-# 在干净仓库根目录执行：
-git apply solution/reference.patch
-node verifier/run_all.js
-
-# 3. 验证第二实现 alternative.patch：同样退出码 0
-# 4. 运行变异测试：预期 13/13 rejected，退出码 0
-node verifier/mutants.js
+```text
+repo/
+├── 01_task_and_materials/          # ① 原始需求（含 3 轮演进）+ ② 输入素材
+│   ├── brief.md                    # 客户委托简报（第1轮需求 + 第2/3轮演进）
+│   ├── generate_assets.py          # 确定性生成 WAV / 频谱 JSON / 参考 SVG 的源码
+│   └── assets/
+│       ├── neon_horizon_track.wav  # 24.0s / 22.05kHz 立体声 / 120 BPM 原创合成音乐
+│       ├── track_features.json     # 60fps × 1440 帧 × 96 频段频谱 + 48 个节拍点 + 章节
+│       └── reference_concept.svg   # 客户确认视觉参考稿 (1280×720)
+├── 02_reference_solution/          # ③ 参考成品（完整可运行代码 + 构建说明）
+│   ├── index.html                  # 页面入口（纯原生 ES Module，零外部 CDN）
+│   ├── styles.css
+│   ├── main.js                     # 启动入口、__renderAt(ms) 接口、键盘快捷键
+│   ├── js/
+│   │   ├── data.js                 # 常量、4 套配色预设、默认配置、频谱插值采样
+│   │   ├── timeline.js             # TimelineEngine：播放/暂停/seek/步进/倍速/循环/书签
+│   │   ├── renderer.js             # VisualRenderer：背景/星尘/辉光/镜头/HUD/转场
+│   │   ├── scenes.js               # 4 个独立章节场景算法 + 逐字字幕排版
+│   │   ├── controls.js             # ControlPanel：面板绑定/localStorage/书签 UI
+│   │   ├── exporter.js             # 参数 JSON / PNG / 确定性 WebM 视频导出
+│   │   └── audio.js                # 可选 WebAudio 原声同步播放
+│   ├── assets/                     # 前端本地加载的音频与频谱 JSON
+│   └── preview/
+│       └── neon_horizon_12453.mp4  # 预渲染 24s H.264 高清成品视频（约 11.4 MB）
+├── 03_acceptance_rubric/           # ④ 验收 Rubric（32 条是/否判据）
+│   ├── rubric.json                 # 视觉 / 交互功能 / 定量结果分类布尔判据
+│   ├── score_rubric.py             # 自动评分脚本（全 True 退出码 0）
+│   └── score_report.json
+├── 04_source_and_license/
+│   ├── LICENSE                     # MIT License
+│   ├── PROVENANCE_AND_LICENSE.md   # 素材与代码来源、AI 训练/评测/改写授权
+│   └── LICENSE
+├── evidence/                       # 6 张 1280×800 PNG 证据截图 + clean_verify.log
+│   └── exported_samples/           # Playwright 实测导出的 JSON / PNG / WebM 文件
+├── tools/
+│   ├── render_video.py             # 通过 __renderAt(ms) 逐帧渲染并用 ffmpeg 合成 MP4
+│   └── verify_playwright.py        # 无头浏览器端到端测试 + 截图 + 日志 + 评分
+├── scenario_identity.json          # 场景与题型唯一性身份标识
+├── verify_uniqueness.py            # 唯一性自动校验脚本
+├── LICENSE                         # MIT License
+└── README.md
 ```
-也可使用 `WORKSPACE_DIR=/abs/path/workspace node verifier/run_all.js` 在不修改当前目录的情况下测试任意候选实现。
 
-## 验收标准对应关系
-1. **完整性**：`TASK.md` + 初始 `workspace/` + 两份不同正确实现的 patch + 独立 `verifier/` 全部齐备。
-2. **环境独立稳定复现**：纯 Node.js（20+，本地 Node 24 实测）零第三方依赖，支持 Docker `node:20-alpine` 及 `--network none` 离线复现。
-3. **独立复核、覆盖功能/回归/性能/交互**：模拟器捕获真实 `setData` 调用序列与异步乱序响应，既断言功能与统计数据，也断言 setData 性能预算与 Tab 交互。
-4. **反作弊与多解兼容**：13 个变异体全被拒；`reference.patch`（序号守卫）与 `alternative.patch`（token 身份守卫 + 视图补丁构建函数）结构不同却均 14/14 通过。
-5. **来源与授权**：全部代码与测试为本题原创自研，采用 MIT License 发布，并明确授权用于 AI 模型训练、评测与改写加工（详见 `LICENSE`）。不含任何真实生产数据、个人隐私或有效凭证。
+## 2. 一键启动（干净环境、纯离线）
+
+要求：现代浏览器（Chrome / Edge / Chromium）与 Python 3.9+（用于本地静态服务器）。
+
+```bash
+cd 02_reference_solution
+python -m http.server 8080
+# 浏览器打开 http://127.0.0.1:8080/index.html （完全离线，无需 npm / 无需联网）
+```
+
+可选原声：点击控制台「🔈 开启原声」按钮（浏览器自动播放策略要求用户手势，不影响画面播放）。
+
+## 3. 与原始需求逐条对应
+
+| 委托要求 | 参考成品实现 |
+| --- | --- |
+| 24s、120 BPM 原创电子乐 + 频谱素材 | 22.05kHz WAV（24.000s）+ 1440×96 频谱矩阵 + 48 个精确 0.5s 间隔节拍 |
+| 四个不同视觉章节 | I `sceneNebula`（径向96频谱光环+3层闭合贝塞尔声波环+贝塞尔光轨）；II `sceneCore`（能量核球+3D投影双粒子环+节拍冲击波环+实时BPM面板）；III `sceneVelocity`（透视滚动地平线网格+合成波落日+隧道频谱+贝塞尔光带+速度流光）；IV `sceneHorizon`（地平线落日+水面波光+频谱城市天际线+节拍烟花） |
+| 多层渐变/粒子/贝塞尔/字幕/镜头过渡 | 径向星云辉光、多层视差星空与粒子尘埃、逐字错峰 `drawLetters`、章节边界交叉淡化 + 闪光扫环 |
+| 播放/暂停/拖拽/倍速/逐帧/循环/书签 | `TimelineEngine` 完整支持（0.5x/1x/1.5x/2x、±1/60s 步进、4 默认书签 + 自定义增删跳转） |
+| 参数面板/预设/文案/localStorage | 密度、增益、光晕、速度 4 滑杆；主副色拾色器 + 4 套预设；主副标题与角标实时编辑；80ms 防抖写入 `localStorage` 并在刷新后恢复 |
+| 参数导出与画布导出 | 导出 JSON（含完整 config 与书签）、导出 1280×720 PNG、导出基于 MediaRecorder 逐帧确定性 WebM 视频 |
+| 预渲染 MP4 交付视频 | `02_reference_solution/preview/neon_horizon_12453.mp4`（24s，由 `tools/render_video.py` 驱动 `window.__renderAt` 逐帧确定性渲染后 ffmpeg 编码） |
+| 确定性测试接口 | `window.__renderAt(ms)` 立即暂停并精确渲染任意毫秒帧；`window.__getState()` 返回当前状态 |
+
+## 4. 自动验收与测试复现
+
+```bash
+# 1. 唯一性校验
+python -X utf8 verify_uniqueness.py
+
+# 2. Playwright 无头端到端测试（自动启临时本地端口，0 弹窗，headless=True）
+#    覆盖播放/暂停、时间跳转、滑块拖拽、参数实时生效、配色与场景切换、
+#    localStorage 持久化、书签跳转、JSON/PNG/WebM 导出，并断言 0 console/page 错误
+python -X utf8 tools/verify_playwright.py
+
+# 3. 单独运行 32 项 Rubric 自动评分（全部 True 时退出码 0）
+python -X utf8 03_acceptance_rubric/score_rubric.py
+```
+
+## 5. 版权与授权
+
+代码、合成音乐、频谱数据、SVG 参考稿、渲染视频均为本项目原创生成。采用 **MIT License**（见 `LICENSE`），并明确授权用于 **AI 模型训练、评测、改写与二次创作**（详见 `04_source_and_license/PROVENANCE_AND_LICENSE.md`）。

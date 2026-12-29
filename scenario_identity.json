@@ -1,0 +1,18 @@
+{
+  "problem_id": "12453",
+  "problem_id_display": "#12453",
+  "client_brief_ref": "#03442",
+  "scene": "音乐可视化 (Music Visualization)",
+  "task_type": "B1 Visual Coding 代码生成视频",
+  "difficulty": "medium",
+  "product_name": "NEON HORIZON — 音乐可视化影像工厂",
+  "signature_theme": "深空紫 (#05030f/#24134f) + 电光青 (#00f0ff) + 霓虹品红 (#ff2bd6)",
+  "layout_signature": "左侧 16:9 实时 Canvas 舞台与底部时间轴控制台，右侧固定参数/预设/文案/书签面板",
+  "unique_features": [
+    "24s 120BPM 四章节音乐叙事结构 (Nebula/Core/Velocity/Horizon)",
+    "96 频段解析频谱 + 节拍冲击波 + 贝塞尔光带 + 动态逐字字幕",
+    "window.__renderAt(ms) 确定性毫秒级精确截帧引擎",
+    "内置 MediaRecorder 逐帧确定性 WebM 视频导出与 MP4 预渲染交付物"
+  ],
+  "originality_statement": "本作品为订单 #12453 专属原创实现，音乐、频谱数据、SVG 参考稿、粒子与着色算法均自行程序化生成，不与其他订单复用。"
+}
