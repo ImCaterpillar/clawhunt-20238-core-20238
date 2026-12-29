@@ -1,0 +1,13 @@
+<view class="detail">
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <block wx:if="{{order}}">
+    <view class="header">{{order.id}} · {{statusText}} ({{progressText}})</view>
+    <button bindtap="onClaim" disabled="{{claiming}}" wx:if="{{order.status === 'pending'}}">领取订单</button>
+    <view wx:for="{{lines}}" wx:key="skuId" class="line">
+      <text>{{item.name}} 已拣 {{item.pickedQty}}/{{item.planQty}} {{item.unit}}</text>
+      <button data-sku-id="{{item.skuId}}" bindtap="onScan">扫码+1</button>
+    </view>
+    <button bindtap="onSubmit" disabled="{{submitting || remainingTotal > 0}}" wx:if="{{order.status !== 'done'}}">提交完成</button>
+  </block>
+</view>

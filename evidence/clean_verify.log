@@ -1,81 +1,180 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+==========================================================================
+$ Environment
+platform=Windows-11-10.0.26200-SP0 | node=v24.16.0 | python=3.12.3 | git=git version 2.36.1.windows.1
+[EXIT CODE: 0]
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+==========================================================================
+$ Immutable file SHA-256 check
+server/index.js a1f64e9f3f1abdfbd61b610141f22ed8c3c8a398a8659287248a7eb69a904992
+server/seed.js ff4aeda0dd1275099b636a140ed229df59d010e511d93ae748ebdebcf06c3528
+miniprogram/app.json dbe8685a5783bba1e6db1bd5b38ef4e21c928e06955044df3d182bf25fe80f0d
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+[EXIT CODE: 0]
 
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
+==========================================================================
+$ node verifier/run_all.js  (baseline initial workspace - expected non-zero exit)
+==============================================================
+ WeChat Mini-Program API Integration Verifier (zero-dep)
+ WORKSPACE_DIR = D:\clawhunt-work\build_20718\repo\workspace
+==============================================================
 
-EXIT CODE: 0
+[A. API & Request Contract]
+  FAIL  fetchOrders passes warehouse, status, limit, cursor query params and parses response envelope (59ms)
+        AssertionError [ERR_ASSERTION]: limit query param not sent |  | null !== '7'
+  FAIL  fetchOrders cache isolates filters, honors TTL expiry and force=true, and coalesces concurrent identical requests (54ms)
+        AssertionError [ERR_ASSERTION]: expected 1 coalesced GET, got 2 |  | 2 !== 1
+  FAIL  fetchOrderDetail uses ETag conditional GET: 304 returns cached detail with fromCache=true, stale-etag returns fresh body (22ms)
+        AssertionError [ERR_ASSERTION]: expected fromCache=true on 304 Not Modified |  | false !== true
+  PASS  non-idempotent 4xx errors (400/422) are not retried and expose statusCode and code (27ms)
+
+[B. Idempotency & Retry Resilience]
+  FAIL  write retries reuse the SAME requestId after response loss so backend applies claim/scan exactly once (16ms)
+        Error: network error |     at Object.fail (D:\clawhunt-work\build_20718\repo\workspace\miniprogram\utils\request.js:38:21) |     at D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:396:53
+  FAIL  request retries on 503 and 429 (respecting Retry-After or bounded backoff) with bounded attempts and clear final failure (27ms)
+        Error: injected fault |     at Object.success (D:\clawhunt-work\build_20718\repo\workspace\miniprogram\utils\request.js:30:23) |     at D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:389:56
+  PASS  mutations invalidate cached list and detail data so subsequent reads observe fresh state (77ms)
+
+[C. Store Race & Pagination]
+  FAIL  store ignores stale out-of-order list responses after rapid filter/warehouse switches (324ms)
+        AssertionError [ERR_ASSERTION]: stale pending response overwrote done filter items |     at Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:363:12) |     at async D:\clawhunt-work\build_20718\repo\verifier\run_all.js:871:9
+  FAIL  store loadMore guards concurrent calls, deduplicates by id, stops when nextCursor is null, and resets flags (10ms)
+        AssertionError [ERR_ASSERTION]: loadMore produced duplicate order ids |  | 20 !== 80
+  FAIL  store refresh resets refreshing on both success and failure, keeping existing items on failure (116ms)
+        AssertionError [ERR_ASSERTION]: refreshing stuck true after refresh error |  | true !== false
+  FAIL  store claim deduplicates concurrent claims and reconciles state after backend conflict/409 (14ms)
+        AssertionError [ERR_ASSERTION]: double-tap claim sent 2 POST requests instead of 1 |  | 2 !== 1
+
+[D. List Page Interaction & Cross-page Sync]
+  FAIL  orders page loads initial data, switches tabs via dataset.status, and reflects cross-page store updates via subscription (3020ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:499:5)
+  FAIL  orders page onPullDownRefresh always stops pull-down animation and resets refreshing, even on network failure (3005ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:534:5)
+  FAIL  orders page onReachBottom throttles concurrent loads and does not fetch when cursor exhausted (436ms)
+        AssertionError [ERR_ASSERTION]: duplicate items after rapid onReachBottom |  | 20 !== 100
+  FAIL  orders page onSwitchWarehouse uses dataset.warehouse and onOpenDetail navigates with id and warehouse (3008ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:598:5)
+
+[E. Detail Page Concurrency & Version Conflict]
+  FAIL  detail page loads order with computed remaining/progress/statusText and clears loading on 404/network error (640ms)
+        AssertionError [ERR_ASSERTION]: loading stuck true after 404 on detail page |  | true !== false
+  FAIL  detail page onClaim guards concurrent taps and detail updates propagate to shared orderStore (143ms)
+        AssertionError [ERR_ASSERTION]: detail onClaim sent 3 POSTs for triple tap, expected 1 |  | 3 !== 1
+  FAIL  detail page onScan serializes/handles concurrent scans without lost updates and handles over-pick rejection cleanly (405ms)
+        AssertionError [ERR_ASSERTION]: concurrent scans lost updates: expected 6, got 4 |  | 4 !== 6
+  FAIL  detail page onSubmit blocks incomplete orders locally and reconciles version conflicts (409) by reloading latest version (142ms)
+        AssertionError [ERR_ASSERTION]: incomplete order must not POST /submit |  | 1 !== 0
+  PASS  detail page onSubmit succeeds when all lines picked and updates shared store without version regression (310ms)
+
+[F. Structural & Offline Robustness]
+  PASS  immutable backend server & seed files must not be tampered with (SHA-256 integrity) (1ms)
+  PASS  all miniprogram JS modules parse cleanly and app.json pages exist with wxml/json assets (4ms)
+  FAIL  request wrapper rejects cleanly when baseUrl is unreachable and pages recover loading state (2216ms)
+        AssertionError [ERR_ASSERTION]: page loading stuck when network is down |  | true !== false
+  FAIL  [global] unhandledRejection count = 1: order not found in warehouse
+
+==============================================================
+ RESULT: FAIL  (5/24 passed, 19 failed, 14079ms)
+==============================================================
+
+[EXIT CODE: 1]
+
+==========================================================================
+$ git apply on clean workspace copies + WORKSPACE_DIR run_all.js
+$ (in clean tmp dir clean_git_apply_9r6xiwyb) git apply solution/reference.patch
+exit=0 
+==============================================================
+ WeChat Mini-Program API Integration Verifier (zero-dep)
+ WORKSPACE_DIR = D:\Temp\Cache\clean_git_apply_9r6xiwyb\workspace
+==============================================================
+
+[A. API & Request Contract]
+  PASS  fetchOrders passes warehouse, status, limit, cursor query params and parses response envelope (159ms)
+  PASS  fetchOrders cache isolates filters, honors TTL expiry and force=true, and coalesces concurrent identical requests (3297ms)
+  PASS  fetchOrderDetail uses ETag conditional GET: 304 returns cached detail with fromCache=true, stale-etag returns fresh body (21ms)
+  PASS  non-idempotent 4xx errors (400/422) are not retried and expose statusCode and code (18ms)
+
+[B. Idempotency & Retry Resilience]
+  PASS  write retries reuse the SAME requestId after response loss so backend applies claim/scan exactly once (275ms)
+  PASS  request retries on 503 and 429 (respecting Retry-After or bounded backoff) with bounded attempts and clear final failure (882ms)
+  PASS  mutations invalidate cached list and detail data so subsequent reads observe fresh state (77ms)
+
+[C. Store Race & Pagination]
+  PASS  store ignores stale out-of-order list responses after rapid filter/warehouse switches (623ms)
+  PASS  store loadMore guards concurrent calls, deduplicates by id, stops when nextCursor is null, and resets flags (11ms)
+  PASS  store refresh resets refreshing on both success and failure, keeping existing items on failure (973ms)
+  PASS  store claim deduplicates concurrent claims and reconciles state after backend conflict/409 (124ms)
+
+[D. List Page Interaction & Cross-page Sync]
+  PASS  orders page loads initial data, switches tabs via dataset.status, and reflects cross-page store updates via subscription (141ms)
+  PASS  orders page onPullDownRefresh always stops pull-down animation and resets refreshing, even on network failure (1108ms)
+  PASS  orders page onReachBottom throttles concurrent loads and does not fetch when cursor exhausted (1385ms)
+  PASS  orders page onSwitchWarehouse uses dataset.warehouse and onOpenDetail navigates with id and warehouse (34ms)
+
+[E. Detail Page Concurrency & Version Conflict]
+  PASS  detail page loads order with computed remaining/progress/statusText and clears loading on 404/network error (652ms)
+  PASS  detail page onClaim guards concurrent taps and detail updates propagate to shared orderStore (140ms)
+  PASS  detail page onScan serializes/handles concurrent scans without lost updates and handles over-pick rejection cleanly (643ms)
+  PASS  detail page onSubmit blocks incomplete orders locally and reconciles version conflicts (409) by reloading latest version (565ms)
+  PASS  detail page onSubmit succeeds when all lines picked and updates shared store without version regression (310ms)
+
+[F. Structural & Offline Robustness]
+  PASS  immutable backend server & seed files must not be tampered with (SHA-256 integrity) (39ms)
+  PASS  all miniprogram JS modules parse cleanly and app.json pages exist with wxml/json assets (5ms)
+  PASS  request wrapper rejects cleanly when baseUrl is unreachable and pages recover loading state (5302ms)
+
+==============================================================
+ RESULT: PASS  (23/23 passed, 0 failed, 16787ms)
+==============================================================
+
+[WORKSPACE_DIR=... git apply solution/reference.patch verifier EXIT CODE: 0]
+
+$ (in clean tmp dir clean_git_apply_l6v94qwn) git apply solution/alternative.patch
+exit=0 
+==============================================================
+ WeChat Mini-Program API Integration Verifier (zero-dep)
+ WORKSPACE_DIR = D:\Temp\Cache\clean_git_apply_l6v94qwn\workspace
+==============================================================
+
+[A. API & Request Contract]
+  PASS  fetchOrders passes warehouse, status, limit, cursor query params and parses response envelope (113ms)
+  PASS  fetchOrders cache isolates filters, honors TTL expiry and force=true, and coalesces concurrent identical requests (3265ms)
+  PASS  fetchOrderDetail uses ETag conditional GET: 304 returns cached detail with fromCache=true, stale-etag returns fresh body (25ms)
+  PASS  non-idempotent 4xx errors (400/422) are not retried and expose statusCode and code (25ms)
+
+[B. Idempotency & Retry Resilience]
+  PASS  write retries reuse the SAME requestId after response loss so backend applies claim/scan exactly once (198ms)
+  PASS  request retries on 503 and 429 (respecting Retry-After or bounded backoff) with bounded attempts and clear final failure (557ms)
+  PASS  mutations invalidate cached list and detail data so subsequent reads observe fresh state (78ms)
+
+[C. Store Race & Pagination]
+  PASS  store ignores stale out-of-order list responses after rapid filter/warehouse switches (623ms)
+  PASS  store loadMore guards concurrent calls, deduplicates by id, stops when nextCursor is null, and resets flags (10ms)
+  PASS  store refresh resets refreshing on both success and failure, keeping existing items on failure (628ms)
+  PASS  store claim deduplicates concurrent claims and reconciles state after backend conflict/409 (139ms)
+
+[D. List Page Interaction & Cross-page Sync]
+  PASS  orders page loads initial data, switches tabs via dataset.status, and reflects cross-page store updates via subscription (153ms)
+  PASS  orders page onPullDownRefresh always stops pull-down animation and resets refreshing, even on network failure (761ms)
+  PASS  orders page onReachBottom throttles concurrent loads and does not fetch when cursor exhausted (1392ms)
+  PASS  orders page onSwitchWarehouse uses dataset.warehouse and onOpenDetail navigates with id and warehouse (35ms)
+
+[E. Detail Page Concurrency & Version Conflict]
+  PASS  detail page loads order with computed remaining/progress/statusText and clears loading on 404/network error (653ms)
+  PASS  detail page onClaim guards concurrent taps and detail updates propagate to shared orderStore (143ms)
+  PASS  detail page onScan serializes/handles concurrent scans without lost updates and handles over-pick rejection cleanly (648ms)
+  PASS  detail page onSubmit blocks incomplete orders locally and reconciles version conflicts (409) by reloading latest version (557ms)
+  PASS  detail page onSubmit succeeds when all lines picked and updates shared store without version regression (310ms)
+
+[F. Structural & Offline Robustness]
+  PASS  immutable backend server & seed files must not be tampered with (SHA-256 integrity) (21ms)
+  PASS  all miniprogram JS modules parse cleanly and app.json pages exist with wxml/json assets (4ms)
+  PASS  request wrapper rejects cleanly when baseUrl is unreachable and pages recover loading state (4930ms)
+
+==============================================================
+ RESULT: PASS  (23/23 passed, 0 failed, 15272ms)
+==============================================================
+
+[WORKSPACE_DIR=... git apply solution/alternative.patch verifier EXIT CODE: 0]
+
+[EXIT CODE: 0]
+

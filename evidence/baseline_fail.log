@@ -1,0 +1,65 @@
+$ node verifier/run_all.js  (baseline initial workspace - expected non-zero exit)
+==============================================================
+ WeChat Mini-Program API Integration Verifier (zero-dep)
+ WORKSPACE_DIR = D:\clawhunt-work\build_20718\repo\workspace
+==============================================================
+
+[A. API & Request Contract]
+  FAIL  fetchOrders passes warehouse, status, limit, cursor query params and parses response envelope (59ms)
+        AssertionError [ERR_ASSERTION]: limit query param not sent |  | null !== '7'
+  FAIL  fetchOrders cache isolates filters, honors TTL expiry and force=true, and coalesces concurrent identical requests (54ms)
+        AssertionError [ERR_ASSERTION]: expected 1 coalesced GET, got 2 |  | 2 !== 1
+  FAIL  fetchOrderDetail uses ETag conditional GET: 304 returns cached detail with fromCache=true, stale-etag returns fresh body (22ms)
+        AssertionError [ERR_ASSERTION]: expected fromCache=true on 304 Not Modified |  | false !== true
+  PASS  non-idempotent 4xx errors (400/422) are not retried and expose statusCode and code (27ms)
+
+[B. Idempotency & Retry Resilience]
+  FAIL  write retries reuse the SAME requestId after response loss so backend applies claim/scan exactly once (16ms)
+        Error: network error |     at Object.fail (D:\clawhunt-work\build_20718\repo\workspace\miniprogram\utils\request.js:38:21) |     at D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:396:53
+  FAIL  request retries on 503 and 429 (respecting Retry-After or bounded backoff) with bounded attempts and clear final failure (27ms)
+        Error: injected fault |     at Object.success (D:\clawhunt-work\build_20718\repo\workspace\miniprogram\utils\request.js:30:23) |     at D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:389:56
+  PASS  mutations invalidate cached list and detail data so subsequent reads observe fresh state (77ms)
+
+[C. Store Race & Pagination]
+  FAIL  store ignores stale out-of-order list responses after rapid filter/warehouse switches (324ms)
+        AssertionError [ERR_ASSERTION]: stale pending response overwrote done filter items |     at Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:363:12) |     at async D:\clawhunt-work\build_20718\repo\verifier\run_all.js:871:9
+  FAIL  store loadMore guards concurrent calls, deduplicates by id, stops when nextCursor is null, and resets flags (10ms)
+        AssertionError [ERR_ASSERTION]: loadMore produced duplicate order ids |  | 20 !== 80
+  FAIL  store refresh resets refreshing on both success and failure, keeping existing items on failure (116ms)
+        AssertionError [ERR_ASSERTION]: refreshing stuck true after refresh error |  | true !== false
+  FAIL  store claim deduplicates concurrent claims and reconciles state after backend conflict/409 (14ms)
+        AssertionError [ERR_ASSERTION]: double-tap claim sent 2 POST requests instead of 1 |  | 2 !== 1
+
+[D. List Page Interaction & Cross-page Sync]
+  FAIL  orders page loads initial data, switches tabs via dataset.status, and reflects cross-page store updates via subscription (3020ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:499:5)
+  FAIL  orders page onPullDownRefresh always stops pull-down animation and resets refreshing, even on network failure (3005ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:534:5)
+  FAIL  orders page onReachBottom throttles concurrent loads and does not fetch when cursor exhausted (436ms)
+        AssertionError [ERR_ASSERTION]: duplicate items after rapid onReachBottom |  | 20 !== 100
+  FAIL  orders page onSwitchWarehouse uses dataset.warehouse and onOpenDetail navigates with id and warehouse (3008ms)
+        Error: waitFor timed out after 3000ms |     at WxSimulator.waitFor (D:\clawhunt-work\build_20718\repo\verifier\wx_simulator.js:416:11) |     at async Object.fn (D:\clawhunt-work\build_20718\repo\verifier\run_all.js:598:5)
+
+[E. Detail Page Concurrency & Version Conflict]
+  FAIL  detail page loads order with computed remaining/progress/statusText and clears loading on 404/network error (640ms)
+        AssertionError [ERR_ASSERTION]: loading stuck true after 404 on detail page |  | true !== false
+  FAIL  detail page onClaim guards concurrent taps and detail updates propagate to shared orderStore (143ms)
+        AssertionError [ERR_ASSERTION]: detail onClaim sent 3 POSTs for triple tap, expected 1 |  | 3 !== 1
+  FAIL  detail page onScan serializes/handles concurrent scans without lost updates and handles over-pick rejection cleanly (405ms)
+        AssertionError [ERR_ASSERTION]: concurrent scans lost updates: expected 6, got 4 |  | 4 !== 6
+  FAIL  detail page onSubmit blocks incomplete orders locally and reconciles version conflicts (409) by reloading latest version (142ms)
+        AssertionError [ERR_ASSERTION]: incomplete order must not POST /submit |  | 1 !== 0
+  PASS  detail page onSubmit succeeds when all lines picked and updates shared store without version regression (310ms)
+
+[F. Structural & Offline Robustness]
+  PASS  immutable backend server & seed files must not be tampered with (SHA-256 integrity) (1ms)
+  PASS  all miniprogram JS modules parse cleanly and app.json pages exist with wxml/json assets (4ms)
+  FAIL  request wrapper rejects cleanly when baseUrl is unreachable and pages recover loading state (2216ms)
+        AssertionError [ERR_ASSERTION]: page loading stuck when network is down |  | true !== false
+  FAIL  [global] unhandledRejection count = 1: order not found in warehouse
+
+==============================================================
+ RESULT: FAIL  (5/24 passed, 19 failed, 14079ms)
+==============================================================
+
+[EXIT CODE: 1]

@@ -1,7 +1,11 @@
 {
-  "appid": "touristappid",
-  "projectname": "perf-orders-miniapp",
+  "description": "Warehouse picking mini-program (order #20718 benchmark workspace)",
   "miniprogramRoot": "miniprogram/",
-  "compileType": "miniprogram",
-  "setting": { "es6": true }
+  "projectname": "wms-picking-miniprogram",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": false
+  }
 }
