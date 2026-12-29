@@ -1,81 +1,44 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+PLAY STATE: playing=True time=1.050s
+DROP SEEK TIME: 16.250s
+MODE SIGNATURES: {'orbit': 1024605464, 'wave': 2790412302, 'nebula': 2925805648}
+VIDEO EXPORT: count=1 bytes=681995 mime=video/webm;codecs=vp9 EBML=1a45dfa3 saved=681995
+TELEMETRY: FPS=18 frames 322->330 bass=37% mid=22%
+RENDERAT(17000) section=Drop bass=0.7603 speed=1.5 cue28=28 persisted_speed=1.5
+PRESET JSON EXPORT: mode=orbit palette=cyber bpm=124
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+================ RUBRIC RESULTS (30 BOOLEAN CRITERIA) ================
+[TRUE ] S01 (structure) - 四个交付目录 01_task_and_materials / 02_reference_solution / 03_acceptance_rubric / 04_source_and_license 齐全
+[TRUE ] S02 (brief) - brief.md 包含第一轮/第二轮/第三轮三轮需求演进细节
+[TRUE ] S03 (input) - inputs/track_structure.json 合法 JSON 且 bpm=124、时长 32s、64 分箱
+[TRUE ] S04 (input) - inputs/palette_reference.svg 存在并含三套主题色值
+[TRUE ] S05 (input) - inputs/design_wireframe.svg 存在且为 1280x800 布局线框
+[TRUE ] S06 (solution) - index.html 主画布为 1280x720 且具备 16:9 舞台
+[TRUE ] S07 (solution) - 包含 orbit / wave / nebula 三种视觉模式按钮
+[TRUE ] S08 (solution) - 包含 cyber / solar / ultra 三套配色主题按钮
+[TRUE ] S09 (solution) - 无任何外部 CDN / http(s) 资源引用，可离线运行
+[TRUE ] S10 (solution) - Web Audio 程序化合成 Kick/Hat/Bass（ oscillator + buffer noise ），无外部音频文件
+[TRUE ] S11 (solution) - 使用 canvas.captureStream + MediaRecorder 实时生成 WebM 视频
+[TRUE ] S12 (solution) - 支持 canvas.toBlob PNG 静帧导出
+[TRUE ] S13 (solution) - 支持视觉预设 JSON 导出
+[TRUE ] S14 (identity) - scenario_identity.json 存在且声明 problem_id=12458 / #03447 / PulseForge Studio 唯一标识
+[TRUE ] S15 (license) - PROVENANCE_AND_LICENSE.md 含 MIT 许可并明确覆盖 AI 训练与改写授权
+[TRUE ] S16 (brief) - brief.md 明确 124 BPM、Drop 16s 跳转与实时遥测需求
+[TRUE ] R17 (runtime) - 浏览器加载后 console 报错 0 且 pageerror 0
+[TRUE ] R18 (runtime) - 主画布首帧渲染非空白（像素方差 > 阈值）
+[TRUE ] R19 (runtime) - 点击播放按钮后状态 playing=true 且时间码前进 >0.3s
+[TRUE ] R20 (runtime) - 点击“跳转高潮 Drop (16s)”后播放头位置 ≈16.00s
+[TRUE ] R21 (runtime) - 三种视觉模式切换后画布像素签名两两不同
+[TRUE ] R22 (runtime) - 切换配色主题后画布像素签名变化且 --accent 更新
+[TRUE ] R23 (runtime) - 拖动低频增益滑块后 state.bassGain 与标签数值同步变化
+[TRUE ] R24 (runtime) - 关闭 HUD/网格/光晕开关后画布像素签名发生变化
+[TRUE ] R25 (runtime) - 点击渲染视频后生成非空 WebM Blob（>5KB，MIME 含 webm）且导出计数 +1
+[TRUE ] R26 (runtime) - 遥测面板 FPS>0、帧计数递增、三频能量百分比非全零
+[TRUE ] S17 (solution) - 参考成品 HTML/CSS/JS 总代码行数 >= 700 行
+[TRUE ] S18 (solution) - 提供确定性 window.__renderAt(ms) 渲染钩子与 localStorage 参数持久化
+[TRUE ] S19 (solution) - 提供倍速控制 (0.5x/1x/1.5x/2x) 与关键帧乐句 Cue 跳转按钮
+[TRUE ] S20 (license) - 附带独立 MIT LICENSE 文件或完整 MIT 条款文本
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+TOTAL: 30/30 criteria True
+CONSOLE ERRORS: 0 -> []
+PAGE ERRORS: 0 -> []
+ALL RUBRIC TRUE: True

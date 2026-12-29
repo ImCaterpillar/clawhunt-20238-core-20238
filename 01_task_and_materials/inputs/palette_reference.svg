@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+  <rect width="960" height="320" fill="#070a14" rx="16"/>
+  <text x="32" y="42" fill="#e6f4ff" font-family="sans-serif" font-size="20" font-weight="bold">PulseForge Studio — Palette Reference #03447</text>
+  <g transform="translate(32,80)">
+    <rect width="280" height="200" rx="12" fill="#0f1526" stroke="#00f0ff" stroke-opacity="0.4"/>
+    <text x="20" y="34" fill="#e6f4ff" font-family="sans-serif" font-size="16">Cyber Cyan</text>
+    <circle cx="48" cy="92" r="26" fill="#00f0ff"/><circle cx="112" cy="92" r="26" fill="#7b2cff"/><circle cx="176" cy="92" r="26" fill="#ff2ea6"/>
+    <text x="20" y="156" fill="#8b9bb8" font-family="monospace" font-size="12">#00f0ff / #7b2cff / #ff2ea6</text>
+    <text x="20" y="178" fill="#8b9bb8" font-family="sans-serif" font-size="11">背景 #05070f · 网格透明青</text>
+  </g>
+  <g transform="translate(340,80)">
+    <rect width="280" height="200" rx="12" fill="#0f1526" stroke="#ff6b1a" stroke-opacity="0.4"/>
+    <text x="20" y="34" fill="#e6f4ff" font-family="sans-serif" font-size="16">Solar Magma</text>
+    <circle cx="48" cy="92" r="26" fill="#ff6b1a"/><circle cx="112" cy="92" r="26" fill="#ffd166"/><circle cx="176" cy="92" r="26" fill="#ff2d55"/>
+    <text x="20" y="156" fill="#8b9bb8" font-family="monospace" font-size="12">#ff6b1a / #ffd166 / #ff2d55</text>
+    <text x="20" y="178" fill="#8b9bb8" font-family="sans-serif" font-size="11">用于副歌与 Drop 暖色氛围</text>
+  </g>
+  <g transform="translate(648,80)">
+    <rect width="280" height="200" rx="12" fill="#0f1526" stroke="#b388ff" stroke-opacity="0.4"/>
+    <text x="20" y="34" fill="#e6f4ff" font-family="sans-serif" font-size="16">Ultraviolet</text>
+    <circle cx="48" cy="92" r="26" fill="#b388ff"/><circle cx="112" cy="92" r="26" fill="#ff4dcb"/><circle cx="176" cy="92" r="26" fill="#64ffda"/>
+    <text x="20" y="156" fill="#8b9bb8" font-family="monospace" font-size="12">#b388ff / #ff4dcb / #64ffda</text>
+    <text x="20" y="178" fill="#8b9bb8" font-family="sans-serif" font-size="11">用于 Nebula 深空星云模式</text>
+  </g>
+</svg>

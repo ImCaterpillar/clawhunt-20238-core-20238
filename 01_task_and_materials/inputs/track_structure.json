@@ -1,0 +1,19 @@
+{
+  "title": "Aurora Pulse",
+  "scenario_id": "#03447",
+  "bpm": 124,
+  "duration_seconds": 32,
+  "beat_seconds": 0.4838709677,
+  "spectrum_bins": 64,
+  "sections": [
+    { "name": "Intro", "start": 0, "end": 8, "energy": 0.55, "drums": "four_on_the_floor + closed_hats" },
+    { "name": "Build", "start": 8, "end": 16, "energy": 0.78, "drums": "four_on_the_floor + syncopated_hats" },
+    { "name": "Drop", "start": 16, "end": 28, "energy": 1.0, "drums": "heavy_kick + open_hats + saw_bass_riff", "boost": 1.25 },
+    { "name": "Outro", "start": 28, "end": 32, "energy": 0.72, "drums": "four_on_the_floor" }
+  ],
+  "synth": {
+    "kick": { "type": "sine_sweep", "start_hz": 150, "end_hz": 42, "decay_s": 0.28 },
+    "bass_midi_riff": [33, 33, 45, 33, 36, 36, 48, 31],
+    "hats": { "filter_hz": 7000, "closed_s": 0.04, "open_s": 0.12 }
+  }
+}

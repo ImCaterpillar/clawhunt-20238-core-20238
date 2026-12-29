@@ -1,0 +1,13 @@
+{
+  "name": "PulseForge Preset",
+  "scenario": "#03447",
+  "bpm": 124,
+  "mode": "orbit",
+  "palette": "cyber",
+  "bassGain": 1.4,
+  "particleCount": 140,
+  "flash": true,
+  "grid": true,
+  "hud": true,
+  "speed": 1
+}

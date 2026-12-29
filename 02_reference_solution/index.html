@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseForge Studio — 音乐可视化与代码视频渲染工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>PulseForge <span>Studio</span></h1>
+          <p class="subtitle">Aurora Pulse · 124 BPM Procedural Electronic Set · #03447</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="audio-badge" class="badge badge-idle">AUDIO ENGINE READY</span>
+        <button id="btn-preset-export" class="btn btn-ghost" title="导出预设 JSON">导出预设</button>
+        <button id="btn-render" class="btn btn-primary" title="录制 4 秒 WebM 视频片段">● 渲染视频 (4s)</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel controls-panel">
+        <section class="control-group">
+          <h2>视觉引擎 / Visual Mode</h2>
+          <div class="mode-grid" role="group" aria-label="Visual Mode">
+            <button class="mode-btn active" data-mode="orbit">01 轨道频谱<br><small>Orbit Spectrum</small></button>
+            <button class="mode-btn" data-mode="wave">02 波形隧道<br><small>Wave Tunnel</small></button>
+            <button class="mode-btn" data-mode="nebula">03 粒子星云<br><small>Particle Nebula</small></button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>色彩主题 / Palette</h2>
+          <div class="palette-list">
+            <button class="palette-btn active" data-palette="cyber"><i style="background:#00f0ff"></i><i style="background:#7b2cff"></i> Cyber Cyan</button>
+            <button class="palette-btn" data-palette="solar"><i style="background:#ff6b1a"></i><i style="background:#ffd166"></i> Solar Magma</button>
+            <button class="palette-btn" data-palette="ultra"><i style="background:#b388ff"></i><i style="background:#ff4dcb"></i> Ultraviolet</button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>节拍与灵敏度</h2>
+          <label class="slider-row">低频增益 <input id="sens-bass" type="range" min="0.5" max="2.5" step="0.1" value="1.4" /><span id="val-bass">1.4</span></label>
+          <label class="slider-row">粒子密度 <input id="sens-particles" type="range" min="40" max="260" step="10" value="140" /><span id="val-particles">140</span></label>
+          <label class="toggle-row"><input id="chk-flash" type="checkbox" checked /> Kick 瞬态光晕脉冲</label>
+          <label class="toggle-row"><input id="chk-grid" type="checkbox" checked /> 透视网格背景</label>
+          <label class="toggle-row"><input id="chk-hud" type="checkbox" checked /> 画面叠加频段 HUD</label>
+        </section>
+
+        <section class="control-group telemetry">
+          <h2>实时遥测 / Telemetry</h2>
+          <div class="stat-row"><span>BPM</span><strong id="stat-bpm">124</strong></div>
+          <div class="stat-row"><span>FPS</span><strong id="stat-fps">60</strong></div>
+          <div class="stat-row"><span>低频 Bass</span><strong id="stat-bass">0%</strong></div>
+          <div class="stat-row"><span>中频 Mid</span><strong id="stat-mid">0%</strong></div>
+          <div class="stat-row"><span>高频 Treble</span><strong id="stat-treble">0%</strong></div>
+          <div class="stat-row"><span>渲染帧计数</span><strong id="stat-frames">0</strong></div>
+        </section>
+      </aside>
+
+      <section class="stage-area">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="stage" width="1280" height="720" aria-label="音乐可视化主画布"></canvas>
+          <div id="export-overlay" class="export-overlay hidden">
+            <div class="spinner"></div>
+            <div id="export-label">正在逐帧采集画布流…</div>
+          </div>
+        </div>
+
+        <div class="transport panel">
+          <button id="btn-play" class="btn btn-play" aria-label="Play or Pause">▶ 播放</button>
+          <div class="time-info">
+            <strong id="timecode">00:00.00</strong>
+            <span class="muted">/ 00:32.00</span>
+          </div>
+          <input id="seek" type="range" min="0" max="32" step="0.01" value="0" aria-label="Timeline Seek" />
+          <span id="beat-indicator" class="beat-pill">BEAT 1</span>
+          <div class="speed-group" role="group" aria-label="Playback Rate">
+            <button class="speed-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn active" data-speed="1">1x</button>
+            <button class="speed-btn" data-speed="1.5">1.5x</button>
+            <button class="speed-btn" data-speed="2">2x</button>
+          </div>
+        </div>
+
+        <div class="timeline-bar panel">
+          <span class="timeline-label">乐句关键帧 / Cue Points</span>
+          <button class="cue-btn" data-cue="0">Intro 0s</button>
+          <button class="cue-btn" data-cue="8">Build 8s</button>
+          <button class="cue-btn" data-cue="16">Drop 16s</button>
+          <button class="cue-btn" data-cue="28">Outro 28s</button>
+          <div class="timeline-spacer"></div>
+          <button id="btn-reset-params" class="btn btn-ghost btn-sm">恢复默认参数</button>
+          <span id="persist-badge" class="persist-badge" title="参数自动保存到 localStorage">LOCAL AUTOSAVE ON</span>
+        </div>
+
+        <div class="bottom-bar">
+          <div class="export-status" id="export-status">就绪：支持 MediaRecorder 导出 WebM、导出 PNG 静帧与项目预设 JSON。</div>
+          <div class="bottom-actions">
+            <button id="btn-png" class="btn btn-ghost">导出 PNG 静帧</button>
+            <button id="btn-seek-beat" class="btn btn-ghost">跳转高潮 Drop (16s)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
