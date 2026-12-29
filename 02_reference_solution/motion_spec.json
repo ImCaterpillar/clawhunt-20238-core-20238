@@ -1,0 +1,58 @@
+{
+  "brand": "AURELIA KINETICS",
+  "product": "AURELIA / KINETIC STAGE 05360",
+  "duration": 16.0,
+  "particleCount": 2600,
+  "keyframeMarkers": [
+    {"id": "kf-0", "time": 0.0, "label": "HELIX AWAKEN", "form": "helix", "burst": 0.15, "glow": 0.7},
+    {"id": "kf-1", "time": 2.8, "label": "HELIX SURGE", "form": "helix", "burst": 0.85, "glow": 1.0},
+    {"id": "kf-2", "time": 5.6, "label": "TORUS FOLD", "form": "torus", "burst": 0.1, "glow": 0.8},
+    {"id": "kf-3", "time": 8.8, "label": "ORBITAL RING", "form": "torus", "burst": 0.45, "glow": 0.9},
+    {"id": "kf-4", "time": 11.2, "label": "BRAND REVEAL", "form": "glyph", "burst": 0.0, "glow": 0.6},
+    {"id": "kf-5", "time": 13.8, "label": "SUPERNOVA", "form": "supernova", "burst": 1.0, "glow": 1.2}
+  ],
+  "forms": ["helix", "torus", "glyph", "supernova"],
+  "morphTransitionDuration": 1.6,
+  "staggerMaxSeconds": 0.35,
+  "palette": {
+    "bg": "#07080D",
+    "cyan": "#00F0FF",
+    "violet": "#7B61FF",
+    "magenta": "#FF2E93",
+    "amber": "#FFB800",
+    "text": "#EAF2FF",
+    "muted": "#7E8BA8",
+    "panel": "rgba(13, 17, 28, 0.78)",
+    "stroke": "rgba(120, 160, 255, 0.18)"
+  },
+  "themes": {
+    "neon": ["#00F0FF", "#7B61FF", "#FF2E93", "#FFB800"],
+    "mono": ["#EAF2FF", "#B8C7E6", "#7E8BA8", "#FFFFFF"],
+    "solar": ["#FFB800", "#FF6A00", "#FF2E63", "#FFE066"]
+  },
+  "defaults": {
+    "linkDistance": 58,
+    "glow": 0.8,
+    "particleSize": 1.6,
+    "pointerRadius": 150,
+    "pointerMode": "repel",
+    "links": true,
+    "autoCam": true,
+    "theme": "neon"
+  },
+  "linkMaxLimit": 2600,
+  "speeds": [0.25, 0.5, 1, 2],
+  "camera": {
+    "zoomMin": 0.88,
+    "zoomMax": 1.18,
+    "rotMin": -0.18,
+    "rotMax": 0.18
+  },
+  "keyboard": {
+    "playPause": "Space",
+    "reset": "R",
+    "forms": ["1", "2", "3", "4"],
+    "stepSeconds": 0.5,
+    "shiftStepSeconds": 2.0
+  }
+}

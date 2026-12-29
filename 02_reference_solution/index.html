@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA / KINETIC STAGE 05360 — Particle Motion Replica</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <canvas id="stage-canvas" aria-label="AURELIA kinetic particle stage"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- Top-left HUD -->
+    <header class="hud hud-top-left">
+      <div class="brand-mark">
+        <span class="brand-glyph">◈</span>
+        <div>
+          <div class="brand-name">AURELIA <span>KINETICS</span></div>
+          <div class="brand-sub">KINETIC STAGE 05360 · MOTION REPLICA 01</div>
+        </div>
+      </div>
+      <div class="hud-metrics mono">
+        <span class="metric"><i class="dot dot-live"></i><b id="metric-fps">60</b> FPS</span>
+        <span class="metric"><b id="metric-particles">2600</b> PTCL</span>
+        <span class="metric"><b id="metric-links">0</b> LINKS</span>
+        <span class="metric">CLK <b id="metric-clock">00.00</b>s</span>
+      </div>
+      <div id="reduced-motion-badge" class="reduced-badge" hidden>REDUCED MOTION · PAUSED</div>
+    </header>
+
+    <!-- Top-right form badge -->
+    <div class="hud hud-top-right">
+      <div class="form-badge" id="form-badge">
+        <span class="form-badge-label">ACTIVE FORMATION</span>
+        <strong id="current-form-name" data-form="helix">HELIX</strong>
+        <span class="form-badge-sub mono" id="bloom-readout">BLOOM 0.80 · ZOOM 1.00</span>
+      </div>
+      <div class="transport-mini">
+        <button id="btn-play-top" class="chip-btn" title="Play/Pause (Space)">❚❚ Pause</button>
+        <button id="btn-reset-top" class="chip-btn" title="Reset (R)">↺ Reset</button>
+        <button id="btn-pulse" class="chip-btn accent" title="Trigger shockwave pulse">◎ Pulse</button>
+      </div>
+    </div>
+
+    <!-- Left Stage Console -->
+    <aside class="console" id="stage-console" aria-label="Stage Console">
+      <div class="console-head">
+        <span>STAGE CONSOLE</span>
+        <button id="btn-collapse" class="icon-btn" title="Collapse console">—</button>
+      </div>
+      <div class="console-body" id="console-body">
+        <section class="ctrl-group">
+          <div class="group-label">FORMATION OVERRIDE</div>
+          <div class="form-grid">
+            <button class="form-btn active" data-target-form="helix" title="Shortcut 1"><em>01</em>Helix</button>
+            <button class="form-btn" data-target-form="torus" title="Shortcut 2"><em>02</em>Torus</button>
+            <button class="form-btn" data-target-form="glyph" title="Shortcut 3"><em>03</em>Glyph</button>
+            <button class="form-btn" data-target-form="supernova" title="Shortcut 4"><em>04</em>Nova</button>
+          </div>
+        </section>
+
+        <section class="ctrl-group sliders">
+          <label class="slider-row">
+            <span>Link Distance <b class="mono" id="val-link">58</b></span>
+            <input type="range" id="slider-link" min="20" max="120" step="1" value="58" />
+          </label>
+          <label class="slider-row">
+            <span>Bloom Glow <b class="mono" id="val-glow">0.80</b></span>
+            <input type="range" id="slider-glow" min="0" max="1.5" step="0.05" value="0.8" />
+          </label>
+          <label class="slider-row">
+            <span>Particle Size <b class="mono" id="val-size">1.60</b></span>
+            <input type="range" id="slider-size" min="1" max="4" step="0.1" value="1.6" />
+          </label>
+          <label class="slider-row">
+            <span>Field Radius <b class="mono" id="val-radius">150</b></span>
+            <input type="range" id="slider-radius" min="60" max="260" step="5" value="150" />
+          </label>
+        </section>
+
+        <section class="ctrl-group toggles">
+          <label class="toggle-row">
+            <span>Constellation Links</span>
+            <input type="checkbox" id="toggle-links" checked />
+            <i class="switch"></i>
+          </label>
+          <label class="toggle-row">
+            <span>Auto Camera Rig</span>
+            <input type="checkbox" id="toggle-cam" checked />
+            <i class="switch"></i>
+          </label>
+          <div class="seg-row">
+            <span>Pointer Field</span>
+            <div class="seg" id="seg-pointer">
+              <button data-pointer="attract">Attract</button>
+              <button data-pointer="repel" class="active">Repel</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span>Color Spectrum</span>
+            <div class="seg seg-3" id="seg-theme">
+              <button data-theme="neon" class="active">Neon</button>
+              <button data-theme="mono">Mono</button>
+              <button data-theme="solar">Solar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="ctrl-group key-hints mono">
+          <div><kbd>Space</kbd> Play/Pause <kbd>R</kbd> Reset</div>
+          <div><kbd>1-4</kbd> Forms <kbd>←/→</kbd> ±0.5s</div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Bottom Master Timeline -->
+    <footer class="timeline-bar" aria-label="Master Timeline">
+      <div class="transport-row">
+        <div class="transport-left">
+          <button id="btn-play" class="play-btn" aria-label="Play or pause">❚❚</button>
+          <button id="btn-restart" class="reset-btn" title="Restart from 0s">↺</button>
+          <div class="time-readout mono">
+            <span id="time-current">00.00</span><small>/ 16.00s</small>
+          </div>
+        </div>
+        <div class="track-wrap" id="track-wrap">
+          <div class="track-base"></div>
+          <div class="track-fill" id="track-fill"></div>
+          <div class="track-playhead" id="track-playhead"></div>
+          <div id="kf-markers" class="kf-markers"></div>
+          <input type="range" id="timeline-scrub" min="0" max="16" step="0.01" value="0" aria-label="Scrub master timeline" />
+        </div>
+        <div class="speed-group mono" role="group" aria-label="Playback speed">
+          <button data-speed="0.25">0.25x</button>
+          <button data-speed="0.5">0.5x</button>
+          <button data-speed="1" class="active">1x</button>
+          <button data-speed="2">2x</button>
+        </div>
+      </div>
+      <div class="kf-caption-row mono" id="kf-caption">
+        <span class="kf-dot"></span> KF 01 · HELIX AWAKEN · MORPH ENGINE READY
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

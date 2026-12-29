@@ -1,7 +1,0 @@
-{
-  "appid": "touristappid",
-  "projectname": "perf-orders-miniapp",
-  "miniprogramRoot": "miniprogram/",
-  "compileType": "miniprogram",
-  "setting": { "es6": true }
-}
