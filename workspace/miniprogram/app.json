@@ -1,0 +1,9 @@
+{
+  "pages": [
+    "pages/orders/orders",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "仓配拣货联调"
+  }
+}

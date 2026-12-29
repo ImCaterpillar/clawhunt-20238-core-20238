@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "total": 100,
+  "pass_rule": "Run `node verifier/run_all.js` with WORKSPACE_DIR pointing to the candidate workspace. Exit code 0 (all functional/regression/resilience/immutable checks pass) is the binary pass gate.",
+  "groups": [
+    { "id": "A", "name": "API & Request Contract", "weight": 20, "covers": ["query params", "TTL cache & key isolation & in-flight coalescing", "ETag If-None-Match & 304", "non-retryable 4xx"] },
+    { "id": "B", "name": "Idempotency & Retry Resilience", "weight": 20, "covers": ["same requestId on response-loss retry", "bounded 503/429 backoff", "read-after-write cache invalidation"] },
+    { "id": "C", "name": "Store Race & Pagination", "weight": 20, "covers": ["out-of-order stale response drop", "loadMore dedupe & cursor exhaustion", "refresh error flag reset", "claim in-flight dedupe & 409 rollback"] },
+    { "id": "D", "name": "List Page Interaction & Cross-page Sync", "weight": 15, "covers": ["dataset-driven tab/warehouse switch", "store subscription", "stopPullDownRefresh on success & failure", "onReachBottom throttle", "navigateTo"] },
+    { "id": "E", "name": "Detail Page Concurrency & Version Conflict", "weight": 20, "covers": ["derived lines/progress & loading reset on error", "claim guard", "serialized out-of-order scan", "incomplete submit block", "409 reload"] },
+    { "id": "F", "name": "Structural & Offline Robustness", "weight": 5, "covers": ["immutable server/seed/app.json SHA-256", "JS syntax & WXML presence", "offline network rejection & unhandledRejection guard"] }
+  ],
+  "reference_solutions": ["solution/reference.patch", "solution/alternative.patch"],
+  "negative_controls": ["workspace/", "16 mutants in verifier/mutants.js"]
+}

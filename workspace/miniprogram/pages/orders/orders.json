@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "拣货任务",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+}

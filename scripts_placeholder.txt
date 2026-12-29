@@ -1,0 +1,146 @@
+import pathlib
+from PIL import Image, ImageDraw, ImageFont
+
+EV = pathlib.Path(r"D:\clawhunt-work\build_20718\repo\evidence")
+
+FONT_REG = r"C:\Windows\Fonts\consola.ttf"
+FONT_BOLD = r"C:\Windows\Fonts\consolab.ttf"
+FONT_CJK = r"C:\Windows\Fonts\msyh.ttc"
+
+
+def font(path, size):
+    try:
+        return ImageFont.truetype(path, size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def wrap_line(text, max_chars=112):
+    if len(text) <= max_chars:
+        return [text]
+    out = []
+    while text:
+        out.append(text[:max_chars])
+        text = text[max_chars:]
+    return out
+
+
+def render_terminal(filename, title, subtitle, lines, badge_text, badge_color):
+    f_title = font(FONT_CJK, 24)
+    f_sub = font(FONT_CJK, 16)
+    f_mono = font(FONT_REG, 16)
+    f_bold = font(FONT_BOLD, 16)
+    f_badge = font(FONT_BOLD, 18)
+
+    wrapped = []
+    for line in lines:
+        for w in wrap_line(line.rstrip()):
+            wrapped.append(w)
+
+    width = 1520
+    line_h = 25
+    height = 150 + len(wrapped) * line_h + 60
+    img = Image.new("RGB", (width, height), (17, 21, 28))
+    draw = ImageDraw.Draw(img)
+
+    # Window chrome bar
+    draw.rectangle([0, 0, width, 46], fill=(35, 41, 53))
+    for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+        draw.ellipse([20 + i * 26, 15, 34 + i * 26, 29], fill=c)
+    draw.text((120, 11), title, font=f_sub, fill=(200, 210, 225))
+
+    # Subtitle / metadata
+    draw.text((28, 62), subtitle, font=f_sub, fill=(135, 165, 195))
+
+    # Badge
+    bw = draw.textlength(badge_text, font=f_badge) + 30
+    draw.rounded_rectangle([width - bw - 28, 58, width - 28, 96], radius=8, fill=badge_color)
+    draw.text((width - bw - 12, 65), badge_text, font=f_badge, fill=(10, 15, 20))
+
+    draw.rectangle([0, 110, width, 112], fill=(45, 55, 72))
+
+    y = 128
+    for w in wrapped:
+        color = (205, 212, 222)
+        font_use = f_mono
+        if "PASS" in w and "FAIL" not in w:
+            color = (102, 217, 136)
+            font_use = f_bold
+        if "FAIL" in w or "UNEXPECTED" in w:
+            color = (255, 108, 108) if "FAIL" in w or "FAIL" not in badge_text else color
+            font_use = f_bold
+        if "EXIT CODE: 0" in w or "REJECTED" in w:
+            color = (102, 217, 136)
+            font_use = f_bold
+        if "EXIT CODE:" in w and "EXIT CODE: 0" not in w:
+            color = (255, 120, 110)
+            font_use = f_bold
+        if w.startswith("===") or w.startswith("---") or w.startswith("####"):
+            color = (90, 110, 140)
+            font_use = f_mono
+        if w.strip().startswith("RESULT:") or "OVERALL" in w or "MUTANTS RESULT" in w:
+            color = (112, 205, 255)
+            font_use = f_bold
+        draw.text((28, y), w, font=font_use, fill=color)
+        y += line_h
+
+    img.save(EV / filename)
+    print(f"saved {filename} ({width}x{height})")
+
+
+# PNG 1: Baseline fails + reference pass (real logs)
+baseline_lines = (EV / "baseline_fail.log").read_text(encoding="utf-8").splitlines()
+# Select informative lines from baseline (headers + first 14 FAIL lines + summary)
+sel_base = [l for l in baseline_lines if l.startswith("===") or "WORKSPACE_DIR" in l or "WeChat Mini-Program" in l]
+fail_lines = [l for l in baseline_lines if "FAIL " in l][:9]
+sel_base.extend(fail_lines)
+sel_base.append("  ... (共 19 项测试失败，另捕获 1 个未处理的 unhandledRejection) ...")
+sel_base.extend([l for l in baseline_lines if "RESULT:" in l or "EXIT CODE" in l])
+
+ref_lines = (EV / "reference_pass.log").read_text(encoding="utf-8").splitlines()
+sel_ref = [l for l in ref_lines if l.startswith("git apply") or "exit=" in l]
+sel_ref.extend([l for l in ref_lines if "PASS " in l][:6])
+sel_ref.append("  ... (其余 17 项全部 PASS) ...")
+sel_ref.extend([l for l in ref_lines if "RESULT:" in l or "EXIT CODE" in l])
+
+render_terminal(
+    "01_baseline_vs_reference.png",
+    "Terminal — Baseline workspace FAIL vs reference.patch PASS",
+    "ClawHunt #20718  |  node verifier/run_all.js  |  真实本地执行输出（Python PIL 绘制）",
+    sel_base + ["", "==============================================================", ""] + sel_ref,
+    "BASELINE: FAIL (exit 1)  /  REFERENCE: PASS (exit 0)",
+    (255, 180, 70),
+)
+
+# PNG 2: Alternative patch full pass
+alt_lines = (EV / "alternative_pass.log").read_text(encoding="utf-8").splitlines()
+sel_alt = []
+for l in alt_lines:
+    if not l.startswith("====") and l.strip():
+        sel_alt.append(l)
+render_terminal(
+    "02_alternative_patch_pass.png",
+    "Terminal — alternative.patch clean git apply + WORKSPACE_DIR verifier",
+    "ClawHunt #20718  |  git apply solution/alternative.patch && WORKSPACE_DIR=... node verifier/run_all.js",
+    sel_alt,
+    "ALTERNATIVE: 23/23 PASS (exit 0)",
+    (80, 220, 120),
+)
+
+# PNG 3: Mutants rejection summary from clean_verify.log
+full_log = (EV / "clean_verify.log").read_text(encoding="utf-8").splitlines()
+mut_lines = [l for l in full_log if ("MUTANTS RESULT" in l or "control:reference-ok" in l or "REJECTED  M" in l or "SURVIVED" in l)]
+sel_mut = [
+    "=== Mutation Testing Driver (16 mutants) ===",
+    "WORKSPACE_DIR target = clean copies derived from workspace + solution/reference.patch",
+] + mut_lines
+sel_mut.append("")
+sel_mut.extend(["$ node verifier/self_check.js (overall)", "SELF-CHECK OVERALL: ALL EXPECTATIONS MET (PASS)"])
+render_terminal(
+    "03_mutants_all_rejected.png",
+    "Terminal — 16 Mutation Cases All Rejected & Self-Check PASS",
+    "ClawHunt #20718  |  node verifier/mutants.js + node verifier/self_check.js  |  摘自 evidence/clean_verify.log",
+    sel_mut,
+    "MUTANTS: 16/16 REJECTED",
+    (110, 200, 255),
+)

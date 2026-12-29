@@ -1,0 +1,47 @@
+$ (in clean tmp dir clean_git_apply_q2i5yy5h) git apply solution/alternative.patch
+exit=0 
+==============================================================
+ WeChat Mini-Program API Integration Verifier (zero-dep)
+ WORKSPACE_DIR = D:\Temp\Cache\clean_git_apply_q2i5yy5h\workspace
+==============================================================
+
+[A. API & Request Contract]
+  PASS  fetchOrders passes warehouse, status, limit, cursor query params and parses response envelope (157ms)
+  PASS  fetchOrders cache isolates filters, honors TTL expiry and force=true, and coalesces concurrent identical requests (3304ms)
+  PASS  fetchOrderDetail uses ETag conditional GET: 304 returns cached detail with fromCache=true, stale-etag returns fresh body (21ms)
+  PASS  non-idempotent 4xx errors (400/422) are not retried and expose statusCode and code (22ms)
+
+[B. Idempotency & Retry Resilience]
+  PASS  write retries reuse the SAME requestId after response loss so backend applies claim/scan exactly once (210ms)
+  PASS  request retries on 503 and 429 (respecting Retry-After or bounded backoff) with bounded attempts and clear final failure (603ms)
+  PASS  mutations invalidate cached list and detail data so subsequent reads observe fresh state (80ms)
+
+[C. Store Race & Pagination]
+  PASS  store ignores stale out-of-order list responses after rapid filter/warehouse switches (641ms)
+  PASS  store loadMore guards concurrent calls, deduplicates by id, stops when nextCursor is null, and resets flags (14ms)
+  PASS  store refresh resets refreshing on both success and failure, keeping existing items on failure (650ms)
+  PASS  store claim deduplicates concurrent claims and reconciles state after backend conflict/409 (134ms)
+
+[D. List Page Interaction & Cross-page Sync]
+  PASS  orders page loads initial data, switches tabs via dataset.status, and reflects cross-page store updates via subscription (156ms)
+  PASS  orders page onPullDownRefresh always stops pull-down animation and resets refreshing, even on network failure (767ms)
+  PASS  orders page onReachBottom throttles concurrent loads and does not fetch when cursor exhausted (1400ms)
+  PASS  orders page onSwitchWarehouse uses dataset.warehouse and onOpenDetail navigates with id and warehouse (35ms)
+
+[E. Detail Page Concurrency & Version Conflict]
+  PASS  detail page loads order with computed remaining/progress/statusText and clears loading on 404/network error (668ms)
+  PASS  detail page onClaim guards concurrent taps and detail updates propagate to shared orderStore (152ms)
+  PASS  detail page onScan serializes/handles concurrent scans without lost updates and handles over-pick rejection cleanly (641ms)
+  PASS  detail page onSubmit blocks incomplete orders locally and reconciles version conflicts (409) by reloading latest version (561ms)
+  PASS  detail page onSubmit succeeds when all lines picked and updates shared store without version regression (315ms)
+
+[F. Structural & Offline Robustness]
+  PASS  immutable backend server & seed files must not be tampered with (SHA-256 integrity) (54ms)
+  PASS  all miniprogram JS modules parse cleanly and app.json pages exist with wxml/json assets (8ms)
+  PASS  request wrapper rejects cleanly when baseUrl is unreachable and pages recover loading state (4920ms)
+
+==============================================================
+ RESULT: PASS  (23/23 passed, 0 failed, 15515ms)
+==============================================================
+
+[WORKSPACE_DIR=... git apply solution/alternative.patch verifier EXIT CODE: 0]

@@ -1,58 +1,1070 @@
---- a/workspace/miniprogram/pages/orders/orders.js
-+++ b/workspace/miniprogram/pages/orders/orders.js
-@@ -1,4 +1,4 @@
--const { computeStats, formatOrders } = require('../../utils/selector.js');
-+const selector = require('../../utils/selector.js');
- const defaultApi = require('../../services/mockApi.js').createApi();
+--- a/workspace/miniprogram/pages/detail/detail.js
++++ b/workspace/miniprogram/pages/detail/detail.js
+@@ -1,133 +1,180 @@
+-'use strict';
++"use strict";
+ 
+-const orderApi = require('../../services/orderApi');
++const orderApi = require("../../services/orderApi");
+ 
+ const STATUS_TEXT = {
+-  pending: '待领取',
+-  picking: '拣货中',
+-  done: '已完成',
+-  exception: '异常',
++  pending: "待领取",
++  picking: "拣货中",
++  done: "已完成",
++  exception: "异常",
+ };
  
  Page({
-@@ -13,7 +13,7 @@
-   onLoad(query) {
-     const tab = (query && query.tab) || 'all';
-     this.setData({ activeTab: tab });
--    this.loadOrders(tab);
-+    return this.loadOrders(tab);
+   data: {
+-    orderId: '',
+-    warehouse: '',
++    orderId: "",
++    warehouse: "",
+     order: null,
+     lines: [],
+     remainingTotal: 0,
+-    progressText: '',
+-    statusText: '',
++    progressText: "",
++    statusText: "",
+     loading: false,
+     claiming: false,
+     submitting: false,
+-    scanningSkuId: '',
++    scanningSkuId: "",
+     scanQty: 1,
+-    error: '',
+-    toast: '',
++    etag: "",
++    error: "",
++    toast: "",
    },
  
-   onPullDownRefresh() {
-@@ -22,22 +22,32 @@
- 
-   switchTab(e) {
-     const tab = e.currentTarget.dataset.tab;
--    if (tab === this.data.activeTab) return;
-+    if (tab === this.data.activeTab) return Promise.resolve();
-     this.setData({ activeTab: tab });
-     return this.loadOrders(tab);
+   onLoad(options = {}) {
+-    const warehouse = options.warehouse || 'WH01';
+-    const orderId = options.id || '';
+-    this.setData({ orderId, warehouse });
+-    this.loadDetail();
++    this._queues = Object.create(null);
++    this._inflightClaim = null;
++    this.setData({
++      warehouse: options.warehouse || "WH01",
++      orderId: options.id || "",
++    });
++    return this.loadDetail();
    },
  
--  // BUGGY: stale responses are applied unconditionally, and every load issues
--  // multiple separate setData calls (activeTab/loading/orders/stats/loading).
-+  // ALTERNATIVE APPROACH: opaque request token identity + single view-model patch builder.
-   loadOrders(tab, force) {
--    this.setData({ loading: true });
-+    const token = { tab, at: Date.now() };
-+    this._inflightToken = token;
-+    if (!this.data.loading) this.setData({ loading: true });
-     return this.api().fetchOrders(tab).then((res) => {
--      const formatted = formatOrders(res.items);
--      this.setData({ orders: formatted });
--      this.setData({ stats: computeStats(res.items) });
--      this.setData({ loading: false });
-+      if (this._inflightToken !== token) return res;
-+      const nextState = Object.assign(
-+        { loading: false },
-+        this.buildViewPatch(res.items)
-+      );
-+      this.setData(nextState);
-       return res;
+-  onShow() {},
+-
+   applyOrder(order, etag) {
+-    const lines = (order.lines || []).map((l) => ({ ...l, remaining: l.planQty - l.pickedQty }));
+-    const remainingTotal = lines.reduce((s, l) => s + (l.planQty - l.pickedQty), 0);
++    if (!order) return;
++    const lines = (order.lines || []).map((l) => Object.assign({}, l, { remaining: Math.max(0, l.planQty - l.pickedQty) }));
+     this._orderVersion = order.version;
+     this.setData({
+       order,
+       lines,
+-      remainingTotal,
++      remainingTotal: lines.reduce((sum, l) => sum + l.remaining, 0),
+       progressText: `${order.pickedTotal}/${order.planTotal}`,
+       statusText: STATUS_TEXT[order.status] || order.status,
+-      etag: etag || this.data.etag || '',
++      etag: etag || this.data.etag || "",
      });
+-    const app = typeof getApp === 'function' ? getApp() : null;
+-    if (app && app.orderStore && typeof app.orderStore.applyOrderUpdate === 'function') {
++    const app = typeof getApp === "function" ? getApp() : null;
++    if (app && app.orderStore && app.orderStore.applyOrderUpdate) {
+       app.orderStore.applyOrderUpdate(order);
+     }
+   },
+ 
+-  async loadDetail(options = {}) {
+-    this.setData({ loading: true, error: '' });
+-    // BUG: when request rejects, loading stays true forever and error is never shown.
+-    const res = await orderApi.fetchOrderDetail({
+-      warehouse: this.data.warehouse,
+-      id: this.data.orderId,
+-      force: Boolean(options.force),
+-    });
+-    this.applyOrder(res.detail, res.etag);
+-    this.setData({ loading: false });
++  async loadDetail() {
++    this.setData({ loading: true, error: "" });
++    try {
++      const res = await orderApi.fetchOrderDetail({
++        warehouse: this.data.warehouse,
++        id: this.data.orderId,
++      });
++      this.applyOrder(res.detail, res.etag);
++      return res.detail;
++    } catch (e) {
++      this.setData({ error: (e && e.message) || "加载失败" });
++      return null;
++    } finally {
++      this.setData({ loading: false });
++    }
+   },
+ 
+   onClaim() {
+-    // BUG: no concurrent claim guard.
++    if (this._inflightClaim) return this._inflightClaim;
+     this.setData({ claiming: true });
+-    return orderApi
++    this._inflightClaim = orderApi
+       .claimOrder({ warehouse: this.data.warehouse, id: this.data.orderId })
+       .then((res) => {
+         this.applyOrder(res.order);
+-        this.setData({ claiming: false, toast: '领取成功' });
++        this.setData({ toast: "领取成功" });
+         return res.order;
+       })
+-      .catch((err) => {
+-        this.setData({ claiming: false, error: (err && err.message) || '领取失败' });
++      .catch(async (e) => {
++        this.setData({ error: (e && e.message) || "领取失败" });
++        if (e && e.statusCode === 409) await this.loadDetail();
+         return null;
++      })
++      .then((out) => {
++        this.setData({ claiming: false });
++        this._inflightClaim = null;
++        return out;
+       });
++    return this._inflightClaim;
+   },
+ 
+   onScanInput(e) {
+-    this.setData({ scanningSkuId: (e.detail && e.detail.value) || '' });
++    this.setData({ scanningSkuId: (e.detail && e.detail.value) || "" });
+   },
+ 
+   onQtyInput(e) {
+     this.setData({ scanQty: Number((e.detail && e.detail.value) || 1) });
+   },
+ 
+-  async onScan(e = {}) {
+-    const ds = (e.currentTarget && e.currentTarget.dataset) || {};
+-    const skuId = ds.skuId || this.data.scanningSkuId;
+-    const qty = ds.qty !== undefined ? Number(ds.qty) : Number(this.data.scanQty || 1);
+-    if (!skuId) return null;
+-    this.setData({ scanningSkuId: skuId, error: '' });
+-    try {
+-      // BUG: concurrent scans for the same line are not serialized and stale results overwrite.
+-      const res = await orderApi.scanOrder({
++  _runScanOnce(skuId, qty) {
++    return orderApi
++      .scanOrder({
+         warehouse: this.data.warehouse,
+         id: this.data.orderId,
+         skuId,
+         qty,
++      })
++      .then((res) => {
++        this.applyOrder(res.order);
++        this.setData({ scanningSkuId: skuId, toast: `已扫码 ${skuId}` });
++        return res.order;
++      })
++      .catch(async (e) => {
++        this.setData({ error: (e && e.message) || "扫码失败" });
++        if (e && (e.statusCode === 422 || e.statusCode === 409)) {
++          const msg = this.data.error;
++          await this.loadDetail();
++          this.setData({ error: msg });
++        }
++        return null;
+       });
+-      this.applyOrder(res.order);
+-      this.setData({ toast: `已扫码 ${skuId}` });
+-      return res.order;
+-    } catch (err) {
+-      this.setData({ error: (err && err.message) || '扫码失败' });
+-      return null;
+-    }
 +  },
 +
-+  buildViewPatch(rawItems) {
-+    return {
-+      orders: selector.formatOrders(rawItems),
-+      stats: selector.computeStats(rawItems)
-+    };
++  onScan(e = {}) {
++    const dataset = (e.currentTarget && e.currentTarget.dataset) || {};
++    const skuId = dataset.skuId || this.data.scanningSkuId;
++    const qty = dataset.qty !== undefined ? Number(dataset.qty) : Number(this.data.scanQty || 1);
++    if (!skuId) return Promise.resolve(null);
++    const prev = this._queues[skuId] || Promise.resolve();
++    const task = prev.catch(() => null).then(() => this._runScanOnce(skuId, qty));
++    this._queues[skuId] = task;
++    return task.then(
++      (out) => {
++        if (this._queues[skuId] === task) delete this._queues[skuId];
++        return out;
++      },
++      (err) => {
++        if (this._queues[skuId] === task) delete this._queues[skuId];
++        throw err;
++      }
++    );
    },
  
-   api() {
+   async onSubmit() {
+-    // BUG: submits incomplete orders and ignores optimistic concurrency (version conflicts).
+-    this.setData({ submitting: true, error: '' });
++    if (this.data.submitting) return null;
++    const incomplete = (this.data.lines || []).some((l) => l.pickedQty < l.planQty);
++    if (incomplete || this.data.remainingTotal > 0) {
++      this.setData({ error: "明细尚未全部拣齐" });
++      return null;
++    }
++    if (!this.data.order) return null;
++    this.setData({ submitting: true, error: "" });
+     try {
+       const res = await orderApi.submitOrder({
+         warehouse: this.data.warehouse,
+         id: this.data.orderId,
+-        version: this.data.order ? this.data.order.version : 0,
++        version: this.data.order.version,
+       });
+       this.applyOrder(res.order);
+-      this.setData({ submitting: false, toast: '提交成功' });
++      this.setData({ toast: "提交成功" });
+       return res.order;
+-    } catch (err) {
+-      this.setData({ submitting: false, error: (err && err.message) || '提交失败' });
++    } catch (e) {
++      const msg = (e && e.message) || "提交失败";
++      if (e && e.statusCode === 409) {
++        await this.loadDetail();
++      }
++      this.setData({ error: msg });
+       return null;
++    } finally {
++      this.setData({ submitting: false });
+     }
+   },
+ });
+--- a/workspace/miniprogram/pages/orders/orders.js
++++ b/workspace/miniprogram/pages/orders/orders.js
+@@ -1,27 +1,27 @@
+-'use strict';
++"use strict";
+ 
+-const { createStore } = require('../../store/orderStore');
++const { createStore } = require("../../store/orderStore");
+ 
+ function getSharedStore() {
+-  const app = typeof getApp === 'function' ? getApp() : null;
++  const app = typeof getApp === "function" ? getApp() : null;
+   if (app && app.orderStore) return app.orderStore;
+   return createStore();
+ }
+ 
+ Page({
+   data: {
+-    warehouse: 'WH01',
+-    status: 'all',
++    warehouse: "WH01",
++    status: "all",
+     warehouses: [
+-      { id: 'WH01', name: '华东一号仓' },
+-      { id: 'WH02', name: '华南二号仓' },
++      { id: "WH01", name: "华东一号仓" },
++      { id: "WH02", name: "华南二号仓" },
+     ],
+     tabs: [
+-      { key: 'all', label: '全部' },
+-      { key: 'pending', label: '待领取' },
+-      { key: 'picking', label: '拣货中' },
+-      { key: 'done', label: '已完成' },
+-      { key: 'exception', label: '异常' },
++      { key: "all", label: "全部" },
++      { key: "pending", label: "待领取" },
++      { key: "picking", label: "拣货中" },
++      { key: "done", label: "已完成" },
++      { key: "exception", label: "异常" },
+     ],
+     items: [],
+     summary: { all: 0, pending: 0, picking: 0, done: 0, exception: 0 },
+@@ -31,33 +31,43 @@
+     loadingMore: false,
+     refreshing: false,
+     empty: false,
+-    error: '',
++    error: "",
+   },
+ 
+   onLoad(options = {}) {
++    const app = typeof getApp === "function" ? getApp() : null;
+     this._store = getSharedStore();
+-    const initialStatus = options.status || 'all';
+-    const initialWarehouse = options.warehouse || 'WH01';
+-    this.setData({ status: initialStatus, warehouse: initialWarehouse });
+-    this._store.setFilters({ warehouse: initialWarehouse, status: initialStatus });
+-    // BUG: no store subscription, so detail-page mutations never reflect on list.
+-    this.loadData();
++    if (app && app.orderStore && app.orderStore !== this._store) {
++      this._store = app.orderStore;
++    }
++    const warehouse = options.warehouse || "WH01";
++    const status = options.status || "all";
++    this._unsubscribe = this._store.subscribe((s) => {
++      this.setData({
++        items: s.items,
++        summary: s.summary,
++        nextCursor: s.nextCursor,
++        total: s.total,
++        loading: s.loading,
++        loadingMore: s.loadingMore,
++        refreshing: s.refreshing,
++        error: s.error,
++        empty: !s.loading && s.items.length === 0,
++        warehouse: s.warehouse,
++        status: s.status,
++      });
++    });
++    this._store.setFilters({ warehouse, status });
++    return this.loadData();
+   },
+ 
+   onUnload() {
+     if (this._unsubscribe) this._unsubscribe();
++    this._unsubscribe = null;
+   },
+ 
+-  onShow() {},
+-
+-  async loadData(force = true) {
+-    this.setData({ loading: true, error: '' });
+-    try {
+-      await this._store.loadFirst({ force });
+-      this.syncFromStore();
+-    } catch (err) {
+-      this.setData({ error: (err && err.message) || '加载失败', loading: false });
+-    }
++  onShow() {
++    this.syncFromStore();
+   },
+ 
+   syncFromStore() {
+@@ -67,6 +77,7 @@
+       summary: s.summary,
+       nextCursor: s.nextCursor,
+       total: s.total,
++      loading: s.loading,
+       loadingMore: s.loadingMore,
+       refreshing: s.refreshing,
+       error: s.error,
+@@ -76,47 +87,58 @@
+     });
+   },
+ 
++  async loadData(force = true) {
++    await this._store.loadFirst({ force });
++    this.syncFromStore();
++  },
++
+   async onPullDownRefresh() {
+-    // BUG: never calls wx.stopPullDownRefresh() when an error happens.
+-    await this._store.refresh();
+-    this.syncFromStore();
+-    wx.stopPullDownRefresh();
++    try {
++      await this._store.refresh();
++    } finally {
++      this.syncFromStore();
++      wx.stopPullDownRefresh();
++    }
+   },
+ 
+   onReachBottom() {
+-    // BUG: fires loadMore unconditionally even while a previous page load is in flight.
+-    this._store.loadMore().then(() => this.syncFromStore());
++    return this._store.loadMore().then(
++      () => this.syncFromStore(),
++      () => this.syncFromStore()
++    );
+   },
+ 
+   onSwitchWarehouse(e) {
+-    // BUG: reads e.detail.value instead of dataset.
+-    const wh = (e.detail && e.detail.value) || '';
+-    this.setData({ warehouse: wh });
+-    this._store.setFilters({ warehouse: wh });
+-    this.loadData(true);
++    const warehouse = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.warehouse) || "";
++    if (!warehouse) return Promise.resolve();
++    this._store.setFilters({ warehouse });
++    return this.loadData(true);
+   },
+ 
+   onSwitchStatus(e) {
+-    // BUG: ignores dataset.status and uses e.detail.value.
+-    const st = (e.detail && e.detail.value) || '';
+-    this.setData({ status: st, items: [] });
+-    this._store.setFilters({ status: st });
+-    this.loadData(true);
++    const status = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.status) || "";
++    if (!status) return Promise.resolve();
++    this._store.setFilters({ status });
++    return this.loadData(true);
+   },
+ 
+-  async onClaimTap(e) {
+-    const id = (e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.id) || '';
+-    if (!id) return;
+-    try {
+-      await this._store.claim(id);
+-      this.syncFromStore();
+-    } catch (err) {
+-      this.syncFromStore();
+-    }
++  onClaimTap(e) {
++    const id = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.id) || "";
++    if (!id) return Promise.resolve(null);
++    return this._store.claim(id).then(
++      (order) => {
++        this.syncFromStore();
++        return order;
++      },
++      () => {
++        this.syncFromStore();
++        return null;
++      }
++    );
+   },
+ 
+   onOpenDetail(e) {
+-    const id = (e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.id) || '';
++    const id = (e && e.currentTarget && e.currentTarget.dataset && e.currentTarget.dataset.id) || "";
+     if (!id) return;
+     wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}&warehouse=${encodeURIComponent(this.data.warehouse)}` });
+   },
+--- a/workspace/miniprogram/services/orderApi.js
++++ b/workspace/miniprogram/services/orderApi.js
+@@ -1,11 +1,17 @@
+-'use strict';
++"use strict";
+ 
+-// Initial integration draft of orderApi — contains known defects to be fixed per TASK.md.
+-const { request } = require('../utils/request');
+-const config = require('./config');
+-const { nextRequestId } = require('../utils/id');
++const { request } = require("../utils/request");
++const config = require("./config");
++const { nextRequestId } = require("../utils/id");
+ 
+-const cache = new Map();
++const LIST_TTL_MS = 1500;
++const bucket = { lists: Object.create(null), details: Object.create(null), inflight: new Map() };
++const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
++
++function hdr(h, name) {
++  const key = Object.keys(h || {}).find((k) => k.toLowerCase() === name.toLowerCase());
++  return key ? h[key] : "";
++}
+ 
+ function setBaseUrl(url) {
+   config.baseUrl = url;
+@@ -15,72 +21,118 @@
+   return config.baseUrl;
+ }
+ 
+-async function fetchWarehouses(options = {}) {
+-  const res = await request({ url: '/api/v1/warehouses' });
+-  return res.data.data;
++function clearCache() {
++  bucket.lists = Object.create(null);
++  bucket.details = Object.create(null);
+ }
+ 
+-async function fetchOrders(params = {}) {
+-  const { warehouse, status = 'all', limit = 20, cursor = null, force = false } = params;
+-  // BUG: cache key ignores status and never expires or honors force.
+-  const key = `${warehouse}`;
+-  if (!force && cache.has(key)) {
+-    return cache.get(key);
++function touchData(data) {
++  return data;
++}
++
++async function fetchWarehouses() {
++  const res = await request({ url: "/api/v1/warehouses" });
++  return touchData(res.data.data);
++}
++
++function fetchOrders(params = {}) {
++  const warehouse = params.warehouse;
++  const status = params.status || "all";
++  const limit = params.limit || 20;
++  const cursor = params.cursor || null;
++  const force = Boolean(params.force);
++  const key = JSON.stringify({ warehouse, status, limit, cursor });
++
++  const entry = bucket.lists[key];
++  if (!force && entry && now() - entry.ts < LIST_TTL_MS) {
++    return Promise.resolve(entry.data);
+   }
+-  const res = await request({
+-    url: `/api/v1/orders?warehouse=${encodeURIComponent(warehouse)}&status=${encodeURIComponent(status)}`,
+-    method: 'GET',
+-  });
+-  const data = res.data.data;
+-  cache.set(key, data);
+-  return data;
++  if (bucket.inflight.has(key)) {
++    return bucket.inflight.get(key);
++  }
++
++  const query = { warehouse, status, limit };
++  if (cursor !== null) query.cursor = cursor;
++  const qs = Object.entries(query)
++    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
++    .join("&");
++
++  const p = request({ url: `/api/v1/orders?${qs}`, method: "GET" })
++    .then((res) => {
++      const data = res.data.data;
++      bucket.lists[key] = { ts: now(), data };
++      bucket.inflight.delete(key);
++      return data;
++    })
++    .catch((err) => {
++      bucket.inflight.delete(key);
++      throw err;
++    });
++  bucket.inflight.set(key, p);
++  return p;
+ }
+ 
+ async function fetchOrderDetail(params = {}) {
+   const { warehouse, id } = params;
+-  // BUG: never sends If-None-Match and fails on 304 instead of returning cached body.
++  const key = `${warehouse}::${id}`;
++  const prev = bucket.details[key];
++  const headers = prev && prev.etag ? { "If-None-Match": prev.etag } : {};
+   const res = await request({
+     url: `/api/v1/orders/${encodeURIComponent(id)}?warehouse=${encodeURIComponent(warehouse)}`,
+-    method: 'GET',
++    method: "GET",
++    header: headers,
++  }).catch((err) => {
++    if (err && err.statusCode === 304 && prev) {
++      return { statusCode: 304, __notModified: true, header: prev.headers, data: { code: 0, data: prev.detail } };
++    }
++    throw err;
+   });
+-  return { detail: res.data.data, etag: res.header.etag || res.header.ETag || '', fromCache: false };
++
++  if (res.__notModified) {
++    return { detail: res.data.data, etag: prev.etag, fromCache: true };
++  }
++  const detail = res.data.data;
++  const etag = hdr(res.header, "etag");
++  bucket.details[key] = { detail, etag, headers: res.header || {} };
++  return { detail, etag, fromCache: false };
+ }
+ 
+-async function claimOrder({ warehouse, id, requestId, operatorId }) {
+-  const rid = requestId || nextRequestId('claim');
+-  const res = await request({
+-    url: `/api/v1/orders/${encodeURIComponent(id)}/claim`,
+-    method: 'POST',
+-    data: { warehouse, requestId: rid, operatorId: operatorId || config.operatorId },
+-  });
+-  cache.clear();
+-  return { order: res.data.data, replayed: Boolean(res.data.replayed) };
++async function doMutation(urlPath, body, mapResult) {
++  try {
++    const res = await request({ url: urlPath, method: "POST", data: body, timeout: 6000 });
++    clearCache();
++    return mapResult(res.data);
++  } catch (err) {
++    clearCache();
++    throw err;
++  }
+ }
+ 
+-async function scanOrder({ warehouse, id, skuId, qty, requestId }) {
+-  const rid = requestId || nextRequestId('scan');
+-  const res = await request({
+-    url: `/api/v1/orders/${encodeURIComponent(id)}/scan`,
+-    method: 'POST',
+-    data: { warehouse, skuId, qty, requestId: rid },
+-  });
+-  cache.clear();
+-  return { order: res.data.data, line: res.data.line, replayed: Boolean(res.data.replayed) };
++function claimOrder({ warehouse, id, requestId, operatorId }) {
++  const rid = requestId || nextRequestId("claim");
++  return doMutation(
++    `/api/v1/orders/${encodeURIComponent(id)}/claim`,
++    { warehouse, requestId: rid, operatorId: operatorId || config.operatorId },
++    (d) => ({ order: d.data, replayed: Boolean(d.replayed) })
++  );
+ }
+ 
+-async function submitOrder({ warehouse, id, version, requestId }) {
+-  const rid = requestId || nextRequestId('submit');
+-  const res = await request({
+-    url: `/api/v1/orders/${encodeURIComponent(id)}/submit`,
+-    method: 'POST',
+-    data: { warehouse, version, requestId: rid },
+-  });
+-  cache.clear();
+-  return { order: res.data.data, replayed: Boolean(res.data.replayed) };
++function scanOrder({ warehouse, id, skuId, qty, requestId }) {
++  const rid = requestId || nextRequestId("scan");
++  return doMutation(
++    `/api/v1/orders/${encodeURIComponent(id)}/scan`,
++    { warehouse, skuId, qty, requestId: rid },
++    (d) => ({ order: d.data, line: d.line, replayed: Boolean(d.replayed) })
++  );
+ }
+ 
+-function clearCache() {
+-  cache.clear();
++function submitOrder({ warehouse, id, version, requestId }) {
++  const rid = requestId || nextRequestId("submit");
++  return doMutation(
++    `/api/v1/orders/${encodeURIComponent(id)}/submit`,
++    { warehouse, version, requestId: rid },
++    (d) => ({ order: d.data, replayed: Boolean(d.replayed) })
++  );
+ }
+ 
+ module.exports = {
+--- a/workspace/miniprogram/store/orderStore.js
++++ b/workspace/miniprogram/store/orderStore.js
+@@ -1,154 +1,209 @@
+-'use strict';
+-
+-// Initial list store draft — contains race, pagination and optimistic-update defects.
+-const orderApi = require('../services/orderApi');
+-
+-function emptySummary() {
++"use strict";
++
++const orderApi = require("../services/orderApi");
++
++function blankSummary() {
+   return { all: 0, pending: 0, picking: 0, done: 0, exception: 0 };
++}
++
++function appendUnique(current, incoming) {
++  const out = current.slice();
++  const seen = new Set(out.map((o) => o.id));
++  for (const item of incoming) {
++    if (!seen.has(item.id)) {
++      seen.add(item.id);
++      out.push(item);
++    }
++  }
++  return out;
+ }
+ 
+ function createStore(options = {}) {
+   const pageSize = options.pageSize || 20;
+   const api = options.api || orderApi;
+   const state = {
+-    warehouse: 'WH01',
+-    status: 'all',
++    warehouse: "WH01",
++    status: "all",
+     items: [],
+     nextCursor: null,
+     total: 0,
+-    summary: emptySummary(),
++    summary: blankSummary(),
+     loading: false,
+     loadingMore: false,
+     refreshing: false,
+-    error: '',
++    error: "",
+   };
+-  const listeners = new Set();
+-  const inFlightClaims = new Map();
+-
+-  function notify() {
+-    for (const fn of Array.from(listeners)) fn(getState());
+-  }
+-
+-  function getState() {
++  const subscribers = new Set();
++  const claimQueues = new Map();
++  const activeTokens = new Set();
++  let moreInFlight = null;
++
++  function snapshot() {
+     return JSON.parse(JSON.stringify(state));
+   }
+ 
++  function emit() {
++    for (const cb of Array.from(subscribers)) cb(snapshot());
++  }
++
+   function setFilters(patch = {}) {
++    let changed = false;
+     if (patch.warehouse && patch.warehouse !== state.warehouse) {
+       state.warehouse = patch.warehouse;
++      changed = true;
+     }
+     if (patch.status && patch.status !== state.status) {
+       state.status = patch.status;
+-    }
+-    state.items = [];
+-    state.nextCursor = null;
+-    notify();
++      changed = true;
++    }
++    if (changed) {
++      // Mark all outstanding tokens obsolete.
++      for (const t of activeTokens) t.obsolete = true;
++      state.items = [];
++      state.nextCursor = null;
++      state.total = 0;
++      state.loading = false;
++      state.loadingMore = false;
++      state.error = "";
++      emit();
++    }
+   }
+ 
+   async function loadFirst(opts = {}) {
++    for (const t of activeTokens) t.obsolete = true;
++    const token = { obsolete: false, warehouse: state.warehouse, status: state.status };
++    activeTokens.clear();
++    activeTokens.add(token);
++
+     state.loading = true;
+-    state.error = '';
+-    notify();
++    state.error = "";
++    emit();
+     try {
+-      // BUG: stale response overwrites newer filter state.
+       const res = await api.fetchOrders({
+-        warehouse: state.warehouse,
+-        status: state.status,
++        warehouse: token.warehouse,
++        status: token.status,
+         limit: pageSize,
+         cursor: null,
+         force: opts.force !== false,
+       });
++      if (token.obsolete || state.warehouse !== token.warehouse || state.status !== token.status) return snapshot();
+       state.items = res.items.slice();
+       state.nextCursor = res.nextCursor;
+       state.total = res.total;
+       if (res.summary) state.summary = res.summary;
+     } catch (err) {
+-      state.error = (err && err.message) || '加载失败';
++      if (!token.obsolete) state.error = (err && err.message) || "加载失败";
+     } finally {
+-      state.loading = false;
+-      notify();
+-    }
+-  }
+-
+-  async function loadMore() {
+-    // BUG: ignores loadingMore and nextCursor, duplicates items.
++      if (!token.obsolete) {
++        state.loading = false;
++        emit();
++      }
++    }
++    return snapshot();
++  }
++
++  function loadMore() {
++    if (moreInFlight) return moreInFlight;
++    if (state.loading || state.nextCursor === null) return Promise.resolve(snapshot());
++
++    const token = { warehouse: state.warehouse, status: state.status, cursor: state.nextCursor };
+     state.loadingMore = true;
+-    notify();
+-    try {
+-      const res = await api.fetchOrders({
+-        warehouse: state.warehouse,
+-        status: state.status,
+-        limit: pageSize,
+-        cursor: state.nextCursor,
+-        force: true,
++    state.error = "";
++    emit();
++
++    moreInFlight = api
++      .fetchOrders({ warehouse: token.warehouse, status: token.status, limit: pageSize, cursor: token.cursor, force: true })
++      .then((res) => {
++        if (state.warehouse !== token.warehouse || state.status !== token.status || state.nextCursor !== token.cursor) return;
++        state.items = appendUnique(state.items, res.items || []);
++        state.nextCursor = res.nextCursor;
++        state.total = res.total;
++        if (res.summary) state.summary = res.summary;
++      })
++      .catch((err) => {
++        state.error = (err && err.message) || "加载更多失败";
++      })
++      .finally(() => {
++        state.loadingMore = false;
++        moreInFlight = null;
++        emit();
+       });
+-      state.items = state.items.concat(res.items);
+-      state.nextCursor = res.nextCursor;
+-      state.total = res.total;
+-      if (res.summary) state.summary = res.summary;
+-    } catch (err) {
+-      state.error = (err && err.message) || '加载更多失败';
+-    } finally {
+-      state.loadingMore = false;
+-      notify();
+-    }
++    return moreInFlight;
+   }
+ 
+   async function refresh() {
+     state.refreshing = true;
+-    notify();
+-    await loadFirst({ force: true });
+-    // BUG: refreshing stuck when loadFirst reports failure via state.error.
+-    if (!state.error) state.refreshing = false;
+-    notify();
++    emit();
++    try {
++      await loadFirst({ force: true });
++    } catch (_) {
++      // loadFirst records error in state; keep refreshing cleanup guaranteed.
++    } finally {
++      state.refreshing = false;
++      emit();
++    }
++    return snapshot();
+   }
+ 
+   function applyOrderUpdate(order) {
+     if (!order || !order.id) return;
+-    const idx = state.items.findIndex((o) => o.id === order.id);
+-    if (idx >= 0 && order.version >= state.items[idx].version) {
+-      state.items[idx] = order;
+-    }
+-    notify();
++    const pos = state.items.findIndex((o) => o.id === order.id);
++    if (pos !== -1 && (order.version || 0) >= (state.items[pos].version || 0)) {
++      state.items[pos] = { ...order };
++      emit();
++    }
+   }
+ 
+   function getOrderById(id) {
+     return state.items.find((o) => o.id === id) || null;
+   }
+ 
+-  async function claim(orderId) {
+-    const existing = state.items.find((o) => o.id === orderId);
+-    // BUG: no in-flight dedupe -> double tap sends two different requestIds and rolls back on 409.
+-    const prevStatus = existing ? existing.status : null;
+-    if (existing && existing.status === 'pending') {
+-      existing.status = 'picking';
+-      notify();
+-    }
+-    try {
+-      const res = await api.claimOrder({
+-        warehouse: state.warehouse,
+-        id: orderId,
+-        operatorId: options.operatorId,
++  function claim(orderId) {
++    // Per-order serial queue: concurrent taps chain on the same promise and the second reuses result if already claimed.
++    const prior = claimQueues.get(orderId) || Promise.resolve();
++    const job = prior
++      .catch(() => null)
++      .then(async () => {
++        const current = state.items.find((o) => o.id === orderId);
++        if (current && current.status !== "pending" && current.claimedBy !== undefined && current.claimedBy !== null) {
++          return current;
++        }
++        const before = current ? { ...current } : null;
++        if (current && current.status === "pending") {
++          state.items = state.items.map((o) => (o.id === orderId ? { ...o, status: "picking" } : o));
++          emit();
++        }
++        try {
++          const res = await api.claimOrder({ warehouse: state.warehouse, id: orderId, operatorId: options.operatorId });
++          applyOrderUpdate(res.order);
++          return res.order;
++        } catch (err) {
++          if (before) {
++            state.items = state.items.map((o) => (o.id === orderId && o.status === "picking" ? before : o));
++          }
++          state.error = (err && err.message) || "领取失败";
++          emit();
++          try {
++            const fresh = await api.fetchOrderDetail({ warehouse: state.warehouse, id: orderId, force: true });
++            applyOrderUpdate(fresh.detail);
++          } catch (_) {}
++          throw err;
++        }
+       });
+-      applyOrderUpdate(res.order);
+-      return res.order;
+-    } catch (err) {
+-      if (existing && prevStatus) {
+-        existing.status = prevStatus;
+-      }
+-      state.error = (err && err.message) || '领取失败';
+-      notify();
+-      throw err;
+-    }
++    claimQueues.set(orderId, job);
++    job.finally(() => {
++      if (claimQueues.get(orderId) === job) claimQueues.delete(orderId);
++    }).catch(() => {});
++    return job;
+   }
+ 
+   function subscribe(fn) {
+-    listeners.add(fn);
+-    return () => listeners.delete(fn);
++    subscribers.add(fn);
++    return () => subscribers.delete(fn);
+   }
+ 
+   return {
+-    getState,
++    getState: snapshot,
+     setFilters,
+     loadFirst,
+     loadMore,
+@@ -157,7 +212,7 @@
+     applyOrderUpdate,
+     getOrderById,
+     subscribe,
+-    _inFlightClaims: inFlightClaims,
++    _inFlightClaims: claimQueues,
+   };
+ }
+ 
+--- a/workspace/miniprogram/utils/request.js
++++ b/workspace/miniprogram/utils/request.js
+@@ -1,46 +1,86 @@
+-'use strict';
++"use strict";
+ 
+-const config = require('../services/config');
++const config = require("../services/config");
+ 
+-/**
+- * Thin wrapper around wx.request.
+- * Contract (see TASK.md):
+- * - options: { url, method = 'GET', data, header = {}, baseUrl, timeout, retries, signal }
+- * - resolves { statusCode, header, data } on 2xx; rejects Error enriched with
+- *   { statusCode, code, body } on non-2xx or network failure after retries.
+- * - Retries network failures, HTTP 429 and HTTP 5xx with exponential backoff
+- *   (respecting Retry-After seconds header when present). Never retries other 4xx.
+- */
+-function request(options) {
+-  const opts = options || {};
+-  const baseUrl = opts.baseUrl || config.baseUrl || '';
+-  const url = /^https?:\/\//.test(opts.url) ? opts.url : baseUrl.replace(/\/$/, '') + opts.url;
++const delay = (ms) => new Promise((r) => setTimeout(r, ms));
++
++function headerVal(headers, wanted) {
++  if (!headers) return undefined;
++  const k = Object.keys(headers).find((key) => key.toLowerCase() === wanted.toLowerCase());
++  return k === undefined ? undefined : headers[k];
++}
++
++function sendOnce(url, method, data, header, timeout) {
+   return new Promise((resolve, reject) => {
+     wx.request({
+       url,
+-      method: opts.method || 'GET',
+-      data: opts.data || {},
+-      header: opts.header || {},
+-      timeout: opts.timeout || 5000,
+-      success(res) {
+-        if (res.statusCode >= 200 && res.statusCode < 300) {
+-          resolve({ statusCode: res.statusCode, header: res.header || {}, data: res.data });
+-        } else {
+-          const err = new Error((res.data && res.data.message) || `HTTP ${res.statusCode}`);
+-          err.statusCode = res.statusCode;
+-          err.code = res.data && res.data.code;
+-          err.body = res.data;
+-          reject(err);
+-        }
+-      },
+-      fail(reason) {
+-        const err = new Error((reason && reason.errMsg) || 'network error');
+-        err.isNetworkError = true;
+-        err.statusCode = 0;
+-        reject(err);
+-      },
++      method,
++      data,
++      header,
++      timeout,
++      success: (res) => resolve(res),
++      fail: (reason) => reject({ networkError: true, reason }),
+     });
+   });
+ }
+ 
++function retryDelayMs(err, retryIdx) {
++  const raw = headerVal(err && err.header, "retry-after");
++  if (raw !== undefined) {
++    if (/^\d+(\.\d+)?$/.test(String(raw).trim())) {
++      return Math.min(Number(raw) * 1000, 2000);
++    }
++    const ts = Date.parse(raw);
++    if (!Number.isNaN(ts)) return Math.max(0, Math.min(ts - Date.now(), 2000));
++  }
++  // Linear backoff with small deterministic jitter: 80, 160, 240...
++  return 80 * (retryIdx + 1);
++}
++
++async function request(options) {
++  const opts = options || {};
++  const baseUrl = opts.baseUrl || config.baseUrl || "";
++  const fullUrl = opts.url.startsWith("http") ? opts.url : baseUrl.replace(/\/+$/, "") + opts.url;
++  const method = (opts.method || "GET").toUpperCase();
++  const timeout = opts.timeout || 6000;
++  const maxAttempts = (Number.isInteger(opts.retries) ? opts.retries : 3) + 1;
++
++  let lastErr = null;
++  for (let idx = 0; idx < maxAttempts; idx += 1) {
++    let res;
++    try {
++      res = await sendOnce(fullUrl, method, opts.data || {}, opts.header || {}, timeout);
++    } catch (netErr) {
++      const err = new Error((netErr.reason && netErr.reason.errMsg) || "network error");
++      err.isNetworkError = true;
++      err.statusCode = 0;
++      lastErr = err;
++      if (idx + 1 < maxAttempts) {
++        await delay(retryDelayMs(err, idx));
++        continue;
++      }
++      throw err;
++    }
++
++    if (res.statusCode >= 200 && res.statusCode < 300) {
++      return { statusCode: res.statusCode, header: res.header || {}, data: res.data };
++    }
++
++    const err = new Error((res.data && res.data.message) || `HTTP ${res.statusCode}`);
++    err.statusCode = res.statusCode;
++    err.code = res.data && res.data.code;
++    err.body = res.data;
++    err.header = res.header || {};
++    lastErr = err;
++
++    const shouldRetry =
++      res.statusCode === 408 ||
++      res.statusCode === 429 ||
++      (res.statusCode >= 500 && res.statusCode <= 599);
++    if (!shouldRetry || idx + 1 >= maxAttempts) throw err;
++    await delay(retryDelayMs(err, idx));
++  }
++  throw lastErr || new Error("request failed");
++}
++
+ module.exports = { request };

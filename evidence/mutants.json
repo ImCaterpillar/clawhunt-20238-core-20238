@@ -1,0 +1,119 @@
+{
+  "total": 16,
+  "rejected": 16,
+  "passed": true,
+  "mutants": [
+    {
+      "id": "M01_regenerate_requestId_per_retry",
+      "desc": "Regenerate requestId inside retry attempt (breaks write idempotency on response loss)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 349ms)"
+    },
+    {
+      "id": "M02_retry_all_4xx_and_no_limit",
+      "desc": "Retry non-idempotent 400/422 client errors excessively",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (1/2 passed, 1 failed, 1990ms)"
+    },
+    {
+      "id": "M03_remove_if_none_match",
+      "desc": "Never send If-None-Match header (breaks conditional GET 304 contract)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 131ms)"
+    },
+    {
+      "id": "M04_cache_key_ignores_status",
+      "desc": "List cache key omits status filter (cache pollution across tabs)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 162ms)"
+    },
+    {
+      "id": "M05_list_cache_never_expires",
+      "desc": "List cache TTL treated as infinite (ignores TTL expiry)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 3383ms)"
+    },
+    {
+      "id": "M06_no_cache_invalidation_on_mutation",
+      "desc": "Mutation does not invalidate cached list/detail entries",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 231ms)"
+    },
+    {
+      "id": "M07_remove_stale_seq_guard",
+      "desc": "Remove request sequence stale-response guard in store.loadFirst",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 416ms)"
+    },
+    {
+      "id": "M08_loadmore_allows_concurrent",
+      "desc": "loadMore drops in-flight promise guard and nextCursor end guard",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 113ms)"
+    },
+    {
+      "id": "M09_refresh_leaves_refreshing_true",
+      "desc": "refresh() forgets to clear state.refreshing in finally block",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 1138ms)"
+    },
+    {
+      "id": "M10_claim_no_inflight_dedupe",
+      "desc": "store.claim drops concurrent claim deduplication map lookup",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 113ms)"
+    },
+    {
+      "id": "M11_orders_tab_ignores_dataset",
+      "desc": "onSwitchStatus reads wrong event field (status never switches)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 3147ms)"
+    },
+    {
+      "id": "M12_orders_pull_down_no_stop",
+      "desc": "onPullDownRefresh omits wx.stopPullDownRefresh()",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 119ms)"
+    },
+    {
+      "id": "M13_detail_claim_no_guard",
+      "desc": "detail.onClaim ignores concurrent claim lock (triple tap sends 3 POSTs)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 262ms)"
+    },
+    {
+      "id": "M14_detail_scan_parallel_no_queue",
+      "desc": "detail.onScan bypasses serialization queue so responses overwrite each other",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 506ms)"
+    },
+    {
+      "id": "M15_submit_skips_incomplete_check",
+      "desc": "detail.onSubmit posts incomplete orders to backend (no local precheck)",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (1/2 passed, 1 failed, 570ms)"
+    },
+    {
+      "id": "M16_tamper_backend_server",
+      "desc": "Cheating mutant: tampers with immutable mock server seed/index file",
+      "exitCode": 1,
+      "rejected": true,
+      "summary": "RESULT: FAIL  (0/1 passed, 1 failed, 6ms)"
+    }
+  ]
+}

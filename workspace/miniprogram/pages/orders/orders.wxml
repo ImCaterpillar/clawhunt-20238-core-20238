@@ -1,8 +1,17 @@
-<view class="tabs">
-  <button data-tab="all" bindtap="switchTab">全部</button>
-  <button data-tab="pending" bindtap="switchTab">待付款</button>
-  <button data-tab="done" bindtap="switchTab">已完成</button>
+<view class="container">
+  <view class="warehouse-bar">
+    <button wx:for="{{warehouses}}" wx:key="id" data-warehouse="{{item.id}}" bindtap="onSwitchWarehouse">{{item.name}}</button>
+  </view>
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key" data-status="{{item.key}}" class="tab tab-{{item.key}}" bindtap="onSwitchStatus">{{item.label}} ({{summary[item.key] || 0}})</view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <view wx:if="{{empty}}" class="empty">暂无订单</view>
+  <view wx:for="{{items}}" wx:key="id" class="order-card" data-id="{{item.id}}" bindtap="onOpenDetail">
+    <text class="order-id">{{item.id}}</text>
+    <text class="order-status status-{{item.status}}">{{item.status}}</text>
+    <text class="order-progress">{{item.pickedTotal}}/{{item.planTotal}}</text>
+    <button wx:if="{{item.status === 'pending'}}" data-id="{{item.id}}" catchtap="onClaimTap">领取</button>
+  </view>
+  <view wx:if="{{loading || loadingMore || refreshing}}" class="loading">加载中...</view>
 </view>
-<view wx:if="{{loading}}">加载中...</view>
-<view wx:for="{{orders}}" wx:key="id">{{item.title}} {{item.statusText}} {{item.totalText}}</view>
-<view>共 {{stats.count}} 单，待付款 {{stats.pendingCount}} 单，总额 {{stats.totalAmount}}</view>

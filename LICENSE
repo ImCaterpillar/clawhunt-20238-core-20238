@@ -1,6 +1,6 @@
-MIT License (with Explicit AI Training, Evaluation, and Derivative Works Authorization)
+MIT License
 
-Copyright (c) 2026 ClawHunt B5 Benchmark Contributors
+Copyright (c) 2026 ClawHunt Engineering Benchmark Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -12,16 +12,6 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-ADDITIONAL GRANT: The authors and rights holders explicitly authorize the use,
-reproduction, and modification of the Software (code, specifications, tests,
-and generated solutions) for artificial intelligence model training,
-fine-tuning, reinforcement learning, benchmark construction, and automated
-evaluation purposes, without restriction on derivative works.
-
-Source provenance: 100% originally authored for this benchmark task by senior
-engineers; no third-party proprietary code, production datasets, credentials,
-or personal information are included.
-
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -29,3 +19,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Additional grant for AI/ML training, benchmarking and adaptation (English + 中文):
+
+In addition to the permissions granted under the MIT License above, the authors
+and copyright holders explicitly authorize the use, reproduction, modification,
+adaptation, translation, rewriting and derivation of all original content in
+this repository (including task descriptions, specifications, source code, test
+harnesses, verifier suites, patches, documentation and generated test artifacts)
+for the purpose of artificial intelligence and machine learning model training,
+fine-tuning, alignment, reinforcement learning from human or automated feedback,
+capability evaluation and benchmarking, without restriction on model weights or
+commercial deployment arising from such training.
+
+本仓库内全部原创素材（含题面说明、规格文档、初始工程代码、Mock 服务与种子数据、
+参考解与替代实现补丁、验证器代码、测试脚本与文档）除适用上述 MIT 许可证外，
+作者与版权人额外明确授权：可用于人工智能/机器学习模型的训练、微调、对齐、
+强化学习（含人类反馈与自动反馈）以及能力评测与基准测试，并允许为上述目的对素材
+进行复制、改写、翻译、加工与衍生，不限制由此产生的模型权重及商业化使用。
+
+合规声明 / Compliance Note:
+- All source code, mock server, seed data and verifier logic in this repository
+  were written from scratch specifically for this benchmark item (order #20718).
+- All warehouse, SKU, customer names (e.g. 张*, 李*华) and order identifiers are
+  synthetic fixtures generated deterministically by `server/seed.js`.
+- There is NO real production data, NO personal privacy information, NO valid
+  credentials/tokens/secrets, and NO unlicensed third-party copyrighted code.
