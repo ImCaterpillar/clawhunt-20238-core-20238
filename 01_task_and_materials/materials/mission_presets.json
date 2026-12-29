@@ -1,0 +1,18 @@
+{
+  "launch_height_m": 30.0,
+  "gravity_ms2": 9.80665,
+  "rho0_kg_m3": 1.225,
+  "scale_height_m": 8500,
+  "target_presets": [
+    {"id": "near_bunker", "name": "近程掩体 Alpha", "distance_m": 1600, "tolerance_m": 60},
+    {"id": "mid_pass", "name": "山谷隘口 Bravo", "distance_m": 2550, "tolerance_m": 80},
+    {"id": "ridge_crest", "name": "山脊观测站 Charlie", "distance_m": 3300, "tolerance_m": 100},
+    {"id": "far_canyon", "name": "远峡靶区 Delta", "distance_m": 4600, "tolerance_m": 140}
+  ],
+  "wind_presets": [
+    {"id": "calm", "label": "静风 Calm", "wind_ms": 0, "shear_per_km": 0, "crosswind_ms": 0},
+    {"id": "tailwind", "label": "强顺风 Tailwind", "wind_ms": 15, "shear_per_km": 10, "crosswind_ms": 0},
+    {"id": "headwind", "label": "逆风 Headwind", "wind_ms": -15, "shear_per_km": -8, "crosswind_ms": 0},
+    {"id": "cross_shear", "label": "侧风切变 Cross-Shear", "wind_ms": 8, "shear_per_km": 16, "crosswind_ms": 14}
+  ]
+}

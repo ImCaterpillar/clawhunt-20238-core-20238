@@ -1,81 +1,42 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+ClawHunt #13487 (Tag #04476) B1 Visual Coding - Ballistic & Wind-Field Simulation
+Run timestamp: 2026-12-29 13:49:12 (local)
+Environment: Python Playwright + Chromium, viewport=1280x800, offline local HTTP server
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+V01 [visual] True - 页面采用深蓝黑工程 HUD 配色（body 背景为 rgb(7, 13, 26)）且包含主靶场画布 #rangeCanvas
+V02 [visual] True - 主靶场画布在 1280x800 视口内宽度不小于 700px 且画布与遥测栏均在首屏内完整可见
+V03 [visual] True - 主画布真实绘制了非空彩色像素（像素亮度方差大于 100 且存在青色轨迹像素）
+V04 [visual] True - 五类核心功能区齐备：弹道参数面板、风场环境参数、二分法火控解算区、蒙特卡洛 CEP 区、历史轨迹列表
+V05 [visual] True - 点击「强顺风」预设按钮后该按钮获得 active 高亮且风切变剖面右上角读数更新为非零 10km 风速
+V06 [visual] True - 暗色 HUD 遥测栏包含 5 张可见遥测卡，主强调色 #38bdf8 与次强调色 #fbbf24 在样式表中定义
+V07 [visual] True - 页面在 1280x800 分辨率下无横向溢出（scrollWidth <= clientWidth + 1）
+V08 [visual] True - 输入素材 ballistic_reference_schematic.svg、ballistic_reference_table.json 与 mission_presets.json 原样纳入素材目录且内容有效
+F01 [functional] True - 拖动初速滑块 v0Slider 至 300 后内部状态 state.params.v0 与数值框 v0Input 同步为 300
+F02 [functional] True - 在仰角数值框 angleInput 输入 35 并触发 change 后 state.params.angleDeg=35 且仰角滑块同步为 35
+F03 [functional] True - 点击「发射演示」按钮后 state.playing 变为 true 且 playTime 随时间推进，再次点击可暂停
+F04 [functional] True - 拖动时间轴滑块 #timeScrubber 至 50% 后 playTime 约为弹道飞行时间的一半且时间读数文本同步更新
+F05 [functional] True - 点击「试射叠加」两次后 state.history.length 增至 2 且 #historyList 中渲染出 2 个列表项
+F06 [functional] True - 点击「清空轨迹」按钮后历史轨迹清空（state.history.length === 0）且回放时间归零
+F07 [functional] True - 点击「真空虚线」切换按钮后 state.showVacuum 状态翻转且按钮 active 样式同步切换
+F08 [functional] True - 点击「侧风切变」预设后 crosswindMs=14、shearPerKm=16 且横向偏流读数 #mDrift 显示非零值
+F09 [functional] True - 自动火控（固定仰角解初速）：点击 #solveBtn 后二分法残差绝对值小于 1m 并自动回填 #v0Input
+F10 [functional] True - 自动火控（固定初速解仰角）：切换 #solveMode 为 angle 后解算残差绝对值小于 1m 且角度参数被更新
+F11 [functional] True - 点击「100 发散布」后生成 100 个蒙特卡洛样本点，#cepVal 与 #hitRateVal 显示有效数值
+Q01 [quantitative] True - 无阻力平地模拟射程与真空闭式解 R=(v0*cosθ)(vy+sqrt(vy²+2gy0))/g 相对误差小于 0.05%
+Q02 [quantitative] True - 4 组真空基准工况的解析真空射程 vacuumRange 与 Python 基准表期望值误差均小于 0.5m
+Q03 [quantitative] True - 7 组阻力与风场基准工况下浏览器 RK4 射程与独立 Python RK4(dt=0.005) 基准值误差均小于 5.0m（约千分之一以内）
+Q04 [quantitative] True - crosswind_shear 基准工况下横向偏流 drift 与独立 Python 基准值（约 103.703m）绝对误差小于 1.0m
+Q05 [quantitative] True - 大气密度物理单调性：密度倍率 0.55 的弹道射程比密度倍率 1.0 大至少 250m
+Q06 [quantitative] True - 风切变方向性物理校验：正切变 +20m/s/km 的射程显著大于负切变 -20m/s/km 的射程
+Q07 [quantitative] True - 二分法解算精度：BallisticEngine.solveFire 在 speed 与 angle 两种模式下均在 40 次内收敛至残差 < 1m
+Q08 [quantitative] True - 蒙特卡洛可复现性与 CEP 单调性：同种子两次运行结果完全一致，且 sigmaV 增大时 CEP 严格增大
+Q09 [quantitative] True - 全程运行 console 错误为 0、pageerror 为 0，且四部分交付目录与 scenario_identity.json(#04476 / 13487) 齐备
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+Console errors: 0 []
+Page errors: 0 []
+Canvas pixel variance: 276.72
+Max Python-vs-Browser RK4 range diff (m): 2.13651
+Max vacuum closed-form diff (m): 0.0004
+Crosswind drift diff vs Python (m): 0.05706
+Density scale 0.55 range gain (m): 792.8
+TOTAL: 28/28 passed
+ALL_TRUE: True

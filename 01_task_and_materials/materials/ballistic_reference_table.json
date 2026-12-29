@@ -1,0 +1,241 @@
+{
+  "gravity_ms2": 9.80665,
+  "rho0_kg_m3": 1.225,
+  "launch_height_m": 30.0,
+  "integration": "RK4 with fixed dt=0.005s, exponential density rho=rho0*scale*exp(-h/8500)",
+  "cases": [
+    {
+      "name": "vacuum_150_30",
+      "v0": 150,
+      "angle_deg": 30,
+      "params": {
+        "cd": 0.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0
+      },
+      "expected": {
+        "range_m": 2037.645,
+        "apex_m": 316.795,
+        "flight_time_s": 15.6858
+      },
+      "kind": "closed_form_vacuum"
+    },
+    {
+      "name": "vacuum_200_45",
+      "v0": 200,
+      "angle_deg": 45,
+      "params": {
+        "cd": 0.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0
+      },
+      "expected": {
+        "range_m": 4108.647,
+        "apex_m": 1049.716,
+        "flight_time_s": 29.0525
+      },
+      "kind": "closed_form_vacuum"
+    },
+    {
+      "name": "vacuum_250_60",
+      "v0": 250,
+      "angle_deg": 60,
+      "params": {
+        "cd": 0.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0
+      },
+      "expected": {
+        "range_m": 5536.642,
+        "apex_m": 2419.96,
+        "flight_time_s": 44.2931
+      },
+      "kind": "closed_form_vacuum"
+    },
+    {
+      "name": "vacuum_300_40",
+      "v0": 300,
+      "angle_deg": 40,
+      "params": {
+        "cd": 0.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0
+      },
+      "expected": {
+        "range_m": 9073.632,
+        "apex_m": 1925.95,
+        "flight_time_s": 39.4826
+      },
+      "kind": "closed_form_vacuum"
+    },
+    {
+      "name": "std_default",
+      "v0": 240,
+      "angle_deg": 52,
+      "params": {
+        "cd": 0.42,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 2568.162,
+        "drift_m": 0.0,
+        "apex_m": 1127.559,
+        "flight_time_s": 29.786,
+        "impact_speed_ms": 132.391
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "low_angle_drag",
+      "v0": 220,
+      "angle_deg": 28,
+      "params": {
+        "cd": 0.5,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 2149.46,
+        "drift_m": 0.0,
+        "apex_m": 401.469,
+        "flight_time_s": 17.3918,
+        "impact_speed_ms": 112.111
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "high_altitude_thin_air",
+      "v0": 240,
+      "angle_deg": 50,
+      "params": {
+        "cd": 0.42,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 0.65,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 3181.505,
+        "drift_m": 0.0,
+        "apex_m": 1224.365,
+        "flight_time_s": 30.9328,
+        "impact_speed_ms": 149.332
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "tailwind_15",
+      "v0": 240,
+      "angle_deg": 52,
+      "params": {
+        "cd": 0.42,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": 15,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 2812.652,
+        "drift_m": 0.0,
+        "apex_m": 1146.348,
+        "flight_time_s": 29.813,
+        "impact_speed_ms": 137.444
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "headwind_15",
+      "v0": 240,
+      "angle_deg": 52,
+      "params": {
+        "cd": 0.42,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": -15,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 2302.489,
+        "drift_m": 0.0,
+        "apex_m": 1108.713,
+        "flight_time_s": 29.4799,
+        "impact_speed_ms": 127.137
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "crosswind_shear",
+      "v0": 230,
+      "angle_deg": 48,
+      "params": {
+        "cd": 0.42,
+        "area_m2": 0.04,
+        "mass_kg": 32.0,
+        "wind_ms": 12,
+        "shear_per_km": 14,
+        "crosswind_ms": 10,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 2855.854,
+        "drift_m": 103.703,
+        "apex_m": 984.369,
+        "flight_time_s": 27.5268,
+        "impact_speed_ms": 135.961
+      },
+      "kind": "python_rk4_dt0.005"
+    },
+    {
+      "name": "heavy_low_cd",
+      "v0": 260,
+      "angle_deg": 45,
+      "params": {
+        "cd": 0.25,
+        "area_m2": 0.03,
+        "mass_kg": 55,
+        "wind_ms": 0.0,
+        "shear_per_km": 0.0,
+        "crosswind_ms": 0.0,
+        "density_scale": 1.0,
+        "spin_magnus": 0.0
+      },
+      "expected": {
+        "range_m": 4991.503,
+        "drift_m": 0.0,
+        "apex_m": 1456.789,
+        "flight_time_s": 34.045,
+        "impact_speed_ms": 194.191
+      },
+      "kind": "python_rk4_dt0.005"
+    }
+  ]
+}

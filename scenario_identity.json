@@ -1,0 +1,19 @@
+{
+  "problem_id": "#04476",
+  "clawhunt_problem_id": 13487,
+  "scenario": "抛体运动",
+  "category": "B1 Visual Coding 物理与工程仿真",
+  "difficulty": "困难 / hard",
+  "product_name": "ATLAS-9 大气阻力与风场弹道工程仿真台 (ATLAS-9 Ballistic & Wind-Field Simulation Bench)",
+  "unique_motif": "三维分量RK4积分 + 指数大气密度衰减 + 风切变流线粒子 + 二分法自动火控解算 + 蒙特卡洛CEP落点椭圆",
+  "theme_colors": {
+    "bg_deep": "#070d1a",
+    "panel_navy": "#0b1324",
+    "accent_cyan": "#38bdf8",
+    "accent_amber": "#fbbf24",
+    "accent_pink": "#fb7185",
+    "hit_green": "#34d399"
+  },
+  "layout_signature": "顶部58px预设与状态栏 + 左侧自适应靶场Canvas与5卡遥测栏、底部时间轴和风切变剖面 + 右侧366px五段式参数/火控/蒙特卡洛/历史控制栏",
+  "physics_signature": "RK4 dt=0.005s, rho(h)=1.225*scale*exp(-h/8500), wind(h)=wind0+shear*(h/1000), 3D crosswind drift, bisection solver, seeded Mulberry32 Monte Carlo CEP"
+}

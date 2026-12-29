@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS-9 · 大气阻力与风场弹道工程仿真台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A9</div>
+      <div>
+        <div class="brand-title">ATLAS-9 <span>大气阻力与风场弹道工程仿真台</span></div>
+        <div class="brand-sub">RK4 INTEGRATOR · EXPONENTIAL ATMOSPHERE · WIND SHEAR · CEP DISPERSION · #04476</div>
+      </div>
+    </div>
+    <div class="presets" role="group" aria-label="场景预设">
+      <button class="preset-btn active" data-preset="calm">静风标准</button>
+      <button class="preset-btn" data-preset="tailwind">强顺风</button>
+      <button class="preset-btn" data-preset="headwind">逆风压制</button>
+      <button class="preset-btn" data-preset="cross_shear">侧风切变</button>
+      <button class="preset-btn" data-preset="thin_air">稀薄高空</button>
+    </div>
+    <div class="top-status">
+      <span class="dot" id="simStatusDot"></span>
+      <span id="simStatusText">READY · 待命</span>
+      <span class="fps-badge" id="fpsReadout">60 FPS</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="stage-column">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="rangeCanvas" width="880" height="540" aria-label="二维靶场弹道画布"></canvas>
+        <div class="hud-overlay top-left">
+          <div class="hud-line"><span>积分器</span><b>RK4 · dt=5ms</b></div>
+          <div class="hud-line"><span>海拔/地面</span><b id="hudAlt">0 m</b></div>
+          <div class="hud-line"><span>当前风速</span><b id="hudWind">0.0 m/s</b></div>
+        </div>
+        <div class="hud-overlay bottom-left">
+          <span class="key-hint">拖拽平移</span>
+          <span class="key-hint">滚轮缩放</span>
+          <button id="followBtn" class="mini-toggle active">跟随弹体</button>
+          <button id="vacuumToggle" class="mini-toggle active">真空虚线</button>
+          <button id="streamToggle" class="mini-toggle active">风场流线</button>
+        </div>
+        <div class="zoom-badge" id="zoomBadge">100%</div>
+      </div>
+
+      <div class="telemetry-bar">
+        <div class="tele-card accent-cyan"><div class="tele-label">射程 RANGE</div><div class="tele-val" id="mRange">0.0 <small>m</small></div><div class="tele-sub" id="mVacuumRange">真空 0 m</div></div>
+        <div class="tele-card"><div class="tele-label">阻力射程损失</div><div class="tele-val amber" id="mDragLoss">0.0%</div><div class="tele-sub">对比理想真空</div></div>
+        <div class="tele-card"><div class="tele-label">最大射高 APEX</div><div class="tele-val" id="mApex">0.0 <small>m</small></div><div class="tele-sub" id="mApexTime">t=0.00 s</div></div>
+        <div class="tele-card"><div class="tele-label">飞行时间</div><div class="tele-val" id="mFlightTime">0.00 <small>s</small></div><div class="tele-sub" id="mImpactSpeed">着速 0 m/s</div></div>
+        <div class="tele-card accent-pink"><div class="tele-label">横向偏流 / CEP</div><div class="tele-val" id="mDrift">0.0 <small>m</small></div><div class="tele-sub" id="mCep">CEP: — m</div></div>
+      </div>
+
+      <div class="bottom-deck">
+        <div class="timeline-panel">
+          <div class="panel-head">
+            <span>弹道时间回放 / 实时追踪</span>
+            <div class="transport">
+              <button id="playBtn" class="btn btn-cyan">▶ 发射演示</button>
+              <button id="stepFireBtn" class="btn btn-amber">＋ 试射叠加</button>
+              <button id="clearTrajBtn" class="btn btn-ghost">清空轨迹</button>
+            </div>
+          </div>
+          <input type="range" id="timeScrubber" min="0" max="1000" value="0" step="1" aria-label="飞行时间轴">
+          <div class="timeline-meta">
+            <span id="timeReadout">t = 0.00 / 0.00 s</span>
+            <span id="posReadout">x = 0 m · h = 30 m · v = 240 m/s</span>
+            <span id="energyReadout">动能 100%</span>
+          </div>
+        </div>
+        <div class="wind-panel">
+          <div class="panel-head"><span>风切变剖面 w(h)</span><span id="windTopReadout">10km 参考</span></div>
+          <canvas id="windCanvas" width="310" height="112" aria-label="风切变剖面图"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <aside class="control-panel" id="controlPanel">
+      <div class="ctrl-section">
+        <div class="section-title"><span class="sec-index">01</span> 弹道与气动参数</div>
+
+        <div class="param-row">
+          <label for="v0Slider">初速 v₀</label>
+          <input type="range" id="v0Slider" min="80" max="400" step="1" value="240">
+          <input type="number" id="v0Input" min="60" max="650" step="1" value="240"><span class="unit">m/s</span>
+        </div>
+        <div class="param-row">
+          <label for="angleSlider">发射仰角 θ</label>
+          <input type="range" id="angleSlider" min="5" max="85" step="0.1" value="52">
+          <input type="number" id="angleInput" min="1" max="89" step="0.1" value="52"><span class="unit">deg</span>
+        </div>
+        <div class="param-row">
+          <label for="cdSlider">阻力系数 Cd</label>
+          <input type="range" id="cdSlider" min="0.05" max="1.2" step="0.01" value="0.42">
+          <input type="number" id="cdInput" min="0" max="2" step="0.01" value="0.42"><span class="unit">—</span>
+        </div>
+        <div class="param-row">
+          <label for="massSlider">弹体质量 m</label>
+          <input type="range" id="massSlider" min="5" max="120" step="0.5" value="32">
+          <input type="number" id="massInput" min="1" max="200" step="0.5" value="32"><span class="unit">kg</span>
+        </div>
+        <div class="param-row">
+          <label for="areaSlider">迎风面积 S</label>
+          <input type="range" id="areaSlider" min="0.005" max="0.15" step="0.001" value="0.04">
+          <input type="number" id="areaInput" min="0.001" max="0.5" step="0.001" value="0.04"><span class="unit">m²</span>
+        </div>
+      </div>
+
+      <div class="ctrl-section">
+        <div class="section-title"><span class="sec-index">02</span> 大气与风场环境</div>
+        <div class="param-row">
+          <label for="windSlider">基准风速 w₀</label>
+          <input type="range" id="windSlider" min="-30" max="30" step="0.5" value="0">
+          <input type="number" id="windInput" min="-80" max="80" step="0.5" value="0"><span class="unit">m/s</span>
+        </div>
+        <div class="param-row">
+          <label for="shearSlider">风切变 dw/dh</label>
+          <input type="range" id="shearSlider" min="-30" max="40" step="0.5" value="0">
+          <input type="number" id="shearInput" min="-60" max="80" step="0.5" value="0"><span class="unit">m/s·km⁻¹</span>
+        </div>
+        <div class="param-row">
+          <label for="crosswindSlider">侧向横风</label>
+          <input type="range" id="crosswindSlider" min="-25" max="25" step="0.5" value="0">
+          <input type="number" id="crosswindInput" min="-60" max="60" step="0.5" value="0"><span class="unit">m/s</span>
+        </div>
+        <div class="param-row">
+          <label for="densitySlider">大气密度倍率</label>
+          <input type="range" id="densitySlider" min="0.2" max="1.5" step="0.01" value="1">
+          <input type="number" id="densityInput" min="0" max="3" step="0.01" value="1"><span class="unit">×ρ₀</span>
+        </div>
+        <div class="param-row">
+          <label for="gravitySlider">重力加速度 g</label>
+          <input type="range" id="gravitySlider" min="1.62" max="20" step="0.01" value="9.81">
+          <input type="number" id="gravityInput" min="0.5" max="30" step="0.01" value="9.81"><span class="unit">m/s²</span>
+        </div>
+      </div>
+
+      <div class="ctrl-section fire-box">
+        <div class="section-title"><span class="sec-index">03</span> 自动火控解算（二分法）</div>
+        <div class="param-row compact">
+          <label for="targetInput">目标距离</label>
+          <input type="range" id="targetSlider" min="500" max="5500" step="50" value="2550">
+          <input type="number" id="targetInput" min="200" max="8000" step="10" value="2550"><span class="unit">m</span>
+        </div>
+        <div class="target-presets">
+          <button class="chip target-chip" data-dist="1600" data-tol="60">Alpha 1.6km</button>
+          <button class="chip target-chip active" data-dist="2550" data-tol="80">Bravo 2.55km</button>
+          <button class="chip target-chip" data-dist="3300" data-tol="100">Charlie 3.3km</button>
+          <button class="chip target-chip" data-dist="4600" data-tol="140">Delta 4.6km</button>
+        </div>
+        <div class="fire-controls">
+          <select id="solveMode" aria-label="火控解算模式">
+            <option value="speed">固定仰角 · 解初速 v₀</option>
+            <option value="angle">固定初速 · 解仰角 θ</option>
+          </select>
+          <button id="solveBtn" class="btn btn-cyan">⚙ 火控解算</button>
+        </div>
+        <div class="solve-result" id="solveReadout">落点误差容限 ±80 m · 尚未解算</div>
+      </div>
+
+      <div class="ctrl-section mc-box">
+        <div class="section-title"><span class="sec-index">04</span> 蒙特卡洛散布与 CEP</div>
+        <div class="mc-inputs">
+          <label>初速 σ <input type="number" id="sigmaVInput" min="0" max="20" step="0.1" value="2.5"></label>
+          <label>角度 σ <input type="number" id="sigmaAngleInput" min="0" max="5" step="0.05" value="0.25"></label>
+          <button id="mcBtn" class="btn btn-pink">100 发散布</button>
+        </div>
+        <div class="mc-canvas-wrap">
+          <canvas id="cepCanvas" width="340" height="160" aria-label="落点散布与CEP俯视图"></canvas>
+          <div class="cep-stats">
+            <div>CEP <b id="cepVal">— m</b></div>
+            <div>靶标命中率 <b id="hitRateVal">—%</b></div>
+            <div id="mcSummary">点击「100 发散布」生成落点椭圆</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-section history-section">
+        <div class="section-title"><span class="sec-index">05</span> 历史轨迹对比 <button id="exportBtn" class="mini-link">导出 JSON</button></div>
+        <ul class="history-list" id="historyList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
