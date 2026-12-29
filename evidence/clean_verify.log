@@ -1,81 +1,81 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+STEP 1 PASS: initial render 25x25 seed=1270 -> 01_home.png
+STEP 2 PASS: brief modal open & close
+STEP 3 PASS: keyboard movement +10 steps (actual 10), dpad click & hint toggle -> 02_move_and_hint.png
+STEP 4 PASS: fog of war toggle on/off -> 03_fog_of_war.png
+STEP 5 PASS: A* search completed, path length=186, optimal=195 -> 04_astar_overlay.png
+STEP 6 PASS: benchmark A* visited=602, BFS visited=625 -> 05_benchmark.png
+STEP 7 PASS: collected 3 cores, reached exit, won=True, steps=443, portalJumps=1 -> 06_victory.png
+STEP 8 PASS: single-step search button works (visited=1)
+SCREENSHOT 01_home.png: 461375 bytes (>15360=True)
+SCREENSHOT 02_move_and_hint.png: 496972 bytes (>15360=True)
+SCREENSHOT 03_fog_of_war.png: 416611 bytes (>15360=True)
+SCREENSHOT 04_astar_overlay.png: 497428 bytes (>15360=True)
+SCREENSHOT 05_benchmark.png: 464387 bytes (>15360=True)
+SCREENSHOT 06_victory.png: 282698 bytes (>15360=True)
+CONSOLE_ERRORS: 0
+PAGE_ERRORS: 0
+ALL_TESTS_PASSED
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+=== score_rubric.py (from repo root) ===
+Rubric: b1-10197-maze-labyrinth-v1 (共 26 条)
+[True] VIS-01 (visual): 页面采用深空主题背景（#060b17 系）与青蓝强调色 #38bdf8，非默认黑白裸页面
+[True] VIS-02 (visual): 采用三栏指挥舱布局（左种子/算法面板、中央迷宫主舞台、右遥测/星核/日志面板）
+[True] VIS-03 (visual): 迷宫使用 HTML5 Canvas 渲染并包含图例（探索者/出口星门/能量星核/量子跃迁门/搜索节点）
+[True] VIS-04 (visual): 提供任务简报弹窗与通关结算弹窗，均含打开与关闭交互逻辑
+[True] VIS-05 (visual): 提供星核充能槽（Ⅰ/Ⅱ/Ⅲ）与已回收高亮样式 .core-slot.filled
+[True] VIS-06 (visual): 提供视觉动效（按钮过渡 transition 与弹窗 pop 动画 @keyframes）
+[True] FUN-01 (function): 支持通过数字输入框指定随机种子并点击生成对应迷宫
+[True] FUN-02 (function): 支持 15×15、25×25、33×33 三档迷宫规模切换按钮
+[True] FUN-03 (function): 支持键盘 WASD/方向键移动探索者并具备墙体碰撞阻挡逻辑
+[True] FUN-04 (function): 提供可点击的方向控制按钮（data-dir 上下左右）触发移动
+[True] FUN-05 (function): 必须收集全部 3 枚能量星核才能解锁出口，未集齐到出口给出提示且不胜利
+[True] FUN-06 (function): 实现成对量子跃迁门传送机制且带防连续回弹冷却保护（lastJumpCooldown）
+[True] FUN-07 (function): 提供战争迷雾开关（toggle-fog）且控制 Canvas 可见性渲染
+[True] FUN-08 (function): 提供最短路径提示开关（toggle-hint），开启时绘制绿色虚线引导路径
+[True] FUN-09 (function): 支持重置本局与生成新随机星图按钮
+[True] FUN-10 (function): 实时维护并展示移动步数、已开拓区域、跃迁次数、路线效率与航行日志
+[True] FUN-11 (function): 提供 A*、BFS、DFS、Dijkstra 四种寻路算法切换按钮
+[True] FUN-12 (function): 算法可视化支持连续运行、单步执行、清除覆盖层与 5 档速度滑块
+[True] FUN-13 (function): 提供一键 A* vs BFS 基准对比按钮并更新对比条形图宽度与数值
+[True] QTY-01 (quantitative): 对同一 seed 多次调用 generateMaze 产生完全一致的墙体数组、出口与星核坐标（确定性）
+[True] QTY-02 (quantitative): 25×25 困难迷宫 braid 环路机制使墙体开放度高于完美迷宫，且从起点到出口的最短路径真实存在（步数 > 0）
+[True] QTY-03 (quantitative): A*、BFS 与 Dijkstra 在同一地图上求得的起点到出口最短路径步数完全一致
+[True] QTY-04 (quantitative): 迷宫包含恰好 3 枚能量星核（索引不重复）以及成对配对的量子跃迁门（每对 2 个不同索引）
+[True] QTY-05 (quantitative): 迷宫所有格子均可达（连通性检查：BFS 可达格数 === w*h）
+[True] ENG-01 (engineering): 参考成品零外部 CDN/网络脚本/样式依赖（无 http:// 或 https:// 外链 script/link），离线可运行
+[True] ENG-02 (engineering): 全部原生 ES Module JS 语法有效（通过 node --check 或等效解析）且 Playwright 实测核心交互控制台 0 报错、pageerror 0
+SCORE: 26/26
+RUBRIC_ALL_TRUE
+EXIT_CODE=0
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+=== score_rubric.py (from rubric dir) ===
+Rubric: b1-10197-maze-labyrinth-v1 (共 26 条)
+[True] VIS-01 (visual): 页面采用深空主题背景（#060b17 系）与青蓝强调色 #38bdf8，非默认黑白裸页面
+[True] VIS-02 (visual): 采用三栏指挥舱布局（左种子/算法面板、中央迷宫主舞台、右遥测/星核/日志面板）
+[True] VIS-03 (visual): 迷宫使用 HTML5 Canvas 渲染并包含图例（探索者/出口星门/能量星核/量子跃迁门/搜索节点）
+[True] VIS-04 (visual): 提供任务简报弹窗与通关结算弹窗，均含打开与关闭交互逻辑
+[True] VIS-05 (visual): 提供星核充能槽（Ⅰ/Ⅱ/Ⅲ）与已回收高亮样式 .core-slot.filled
+[True] VIS-06 (visual): 提供视觉动效（按钮过渡 transition 与弹窗 pop 动画 @keyframes）
+[True] FUN-01 (function): 支持通过数字输入框指定随机种子并点击生成对应迷宫
+[True] FUN-02 (function): 支持 15×15、25×25、33×33 三档迷宫规模切换按钮
+[True] FUN-03 (function): 支持键盘 WASD/方向键移动探索者并具备墙体碰撞阻挡逻辑
+[True] FUN-04 (function): 提供可点击的方向控制按钮（data-dir 上下左右）触发移动
+[True] FUN-05 (function): 必须收集全部 3 枚能量星核才能解锁出口，未集齐到出口给出提示且不胜利
+[True] FUN-06 (function): 实现成对量子跃迁门传送机制且带防连续回弹冷却保护（lastJumpCooldown）
+[True] FUN-07 (function): 提供战争迷雾开关（toggle-fog）且控制 Canvas 可见性渲染
+[True] FUN-08 (function): 提供最短路径提示开关（toggle-hint），开启时绘制绿色虚线引导路径
+[True] FUN-09 (function): 支持重置本局与生成新随机星图按钮
+[True] FUN-10 (function): 实时维护并展示移动步数、已开拓区域、跃迁次数、路线效率与航行日志
+[True] FUN-11 (function): 提供 A*、BFS、DFS、Dijkstra 四种寻路算法切换按钮
+[True] FUN-12 (function): 算法可视化支持连续运行、单步执行、清除覆盖层与 5 档速度滑块
+[True] FUN-13 (function): 提供一键 A* vs BFS 基准对比按钮并更新对比条形图宽度与数值
+[True] QTY-01 (quantitative): 对同一 seed 多次调用 generateMaze 产生完全一致的墙体数组、出口与星核坐标（确定性）
+[True] QTY-02 (quantitative): 25×25 困难迷宫 braid 环路机制使墙体开放度高于完美迷宫，且从起点到出口的最短路径真实存在（步数 > 0）
+[True] QTY-03 (quantitative): A*、BFS 与 Dijkstra 在同一地图上求得的起点到出口最短路径步数完全一致
+[True] QTY-04 (quantitative): 迷宫包含恰好 3 枚能量星核（索引不重复）以及成对配对的量子跃迁门（每对 2 个不同索引）
+[True] QTY-05 (quantitative): 迷宫所有格子均可达（连通性检查：BFS 可达格数 === w*h）
+[True] ENG-01 (engineering): 参考成品零外部 CDN/网络脚本/样式依赖（无 http:// 或 https:// 外链 script/link），离线可运行
+[True] ENG-02 (engineering): 全部原生 ES Module JS 语法有效（通过 node --check 或等效解析）且 Playwright 实测核心交互控制台 0 报错、pageerror 0
+SCORE: 26/26
+RUBRIC_ALL_TRUE
+EXIT_CODE=0

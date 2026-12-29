@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星渊回廊 · Aether Labyrinth — 迷宫寻路指挥舱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1324'/%3E%3Cpath d='M7 25V7h18v6H13v6h12v6H7' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">⌬</div>
+        <div>
+          <h1>星渊回廊 <span>AETHER LABYRINTH</span></h1>
+          <p class="subtitle">深空遗迹迷宫寻路 · 算法可视化与战术探索指挥舱 · 任务编号 #01270</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill" id="run-status-pill"><i class="dot"></i><span id="run-status-text">探索进行中</span></span>
+        <button class="btn ghost" id="btn-brief">任务简报</button>
+        <button class="btn ghost" id="btn-reset">重置本局</button>
+        <button class="btn primary" id="btn-new-seed">新随机星图</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 左栏：星图参数 & 算法控制台 -->
+      <aside class="panel left-panel">
+        <section class="card">
+          <div class="card-head"><h2>星图生成参数</h2><span class="tag" id="maze-dim-tag">25 × 25</span></div>
+          <label class="field-label">随机种子 (Seed)</label>
+          <div class="row">
+            <input type="number" id="seed-input" value="1270" min="1" max="999999" />
+            <button class="btn small" id="btn-apply-seed">生成</button>
+          </div>
+          <label class="field-label">迷宫规模预设</label>
+          <div class="seg-group" id="size-group">
+            <button class="seg" data-size="15">15×15 竞速</button>
+            <button class="seg active" data-size="25">25×25 困难</button>
+            <button class="seg" data-size="33">33×33 深渊</button>
+          </div>
+          <div class="toggle-row">
+            <span>战争迷雾 (Fog of War)</span>
+            <button class="switch" id="toggle-fog" role="switch" aria-checked="false"><span></span></button>
+          </div>
+          <div class="toggle-row">
+            <span>显示最短路径提示</span>
+            <button class="switch" id="toggle-hint" role="switch" aria-checked="false"><span></span></button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>寻路算法引擎</h2><span class="tag cyan">搜索可视化</span></div>
+          <div class="algo-grid" id="algo-group">
+            <button class="algo-btn active" data-algo="astar"><strong>A*</strong><small>启发式最优</small></button>
+            <button class="algo-btn" data-algo="bfs"><strong>BFS</strong><small>广度优先</small></button>
+            <button class="algo-btn" data-algo="dfs"><strong>DFS</strong><small>深度优先</small></button>
+            <button class="algo-btn" data-algo="dijkstra"><strong>Dijkstra</strong><small>均匀代价</small></button>
+          </div>
+          <div class="transport">
+            <button class="btn primary grow" id="btn-run-algo">▶ 运行搜索</button>
+            <button class="btn small" id="btn-step-algo" title="单步执行">单步</button>
+            <button class="btn small" id="btn-clear-algo" title="清除搜索覆盖层">清除</button>
+          </div>
+          <label class="field-label row-between">推演速度 <span id="speed-label">中速</span></label>
+          <input type="range" id="speed-slider" min="1" max="5" value="3" />
+          <div class="algo-metrics">
+            <div class="metric"><span>已探索节点</span><strong id="m-visited">0</strong></div>
+            <div class="metric"><span>最短路径长</span><strong id="m-pathlen">—</strong></div>
+            <div class="metric"><span>目标路径代价</span><strong id="m-cost">—</strong></div>
+            <div class="metric"><span>当前选中算法</span><strong id="m-algo">A*</strong></div>
+          </div>
+          <div class="compare-box">
+            <div class="compare-title">最近一次对比基准 <button class="link-btn" id="btn-bench">一键对比 BFS vs A*</button></div>
+            <div class="bench-bars" id="bench-bars">
+              <div class="bench-row"><span>A*</span><div class="bar-track"><div class="bar astar" id="bar-astar" style="width:0%"></div></div><b id="bench-astar-val">—</b></div>
+              <div class="bench-row"><span>BFS</span><div class="bar-track"><div class="bar bfs" id="bar-bfs" style="width:0%"></div></div><b id="bench-bfs-val">—</b></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 中栏：主迷宫画布与方向控制 -->
+      <section class="center-stage">
+        <div class="stage-toolbar">
+          <div class="legend">
+            <span><i class="sw player"></i>探索者</span>
+            <span><i class="sw exit"></i>出口星门</span>
+            <span><i class="sw core"></i>能量星核</span>
+            <span><i class="sw portal"></i>量子跃迁门</span>
+            <span><i class="sw open"></i>搜索节点</span>
+          </div>
+          <div class="pos-readout">坐标 <b id="pos-readout">(0, 0)</b></div>
+        </div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="maze-canvas" width="760" height="640"></canvas>
+          <div class="toast" id="toast" hidden></div>
+        </div>
+        <div class="bottom-deck">
+          <div class="dpad" aria-label="方向控制">
+            <button class="dir-btn up" data-dir="n">▲</button>
+            <button class="dir-btn left" data-dir="w">◀</button>
+            <div class="dpad-center">WASD</div>
+            <button class="dir-btn right" data-dir="e">▶</button>
+            <button class="dir-btn down" data-dir="s">▼</button>
+          </div>
+          <div class="hint-strip">
+            <p><strong>操作协议：</strong>使用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键移动探索者。收集全部 <b class="amber">3 枚能量星核</b> 以解锁东北/远端 <b class="cyan">出口星门</b>；踏入紫色光环触发成对量子跃迁（每对跃迁有冷却保护，不会瞬间来回弹）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右栏：遥测数据、星核进度与事件日志 -->
+      <aside class="panel right-panel">
+        <section class="card hud-card">
+          <div class="card-head"><h2>探索遥测</h2><span class="tag green" id="timer-tag">00:00.0</span></div>
+          <div class="stat-grid">
+            <div class="stat-box"><small>移动步数</small><strong id="s-steps">0</strong></div>
+            <div class="stat-box"><small>已开拓区域</small><strong id="s-explored">1</strong></div>
+            <div class="stat-box"><small>跃迁次数</small><strong id="s-portals">0</strong></div>
+            <div class="stat-box"><small>路线效率</small><strong id="s-efficiency">100%</strong></div>
+          </div>
+          <div class="core-progress">
+            <div class="row-between"><span>星核充能进度</span><b id="core-count">0 / 3</b></div>
+            <div class="core-slots" id="core-slots">
+              <div class="core-slot" data-core="0">Ⅰ</div>
+              <div class="core-slot" data-core="1">Ⅱ</div>
+              <div class="core-slot" data-core="2">Ⅲ</div>
+            </div>
+            <p class="gate-note" id="gate-note">集齐星核后出口星门解锁；未解锁时抵达出口将提示能量不足。</p>
+          </div>
+        </section>
+
+        <section class="card mission-card">
+          <div class="card-head"><h2>任务阶段</h2></div>
+          <ol class="mission-list" id="mission-list">
+            <li class="active" id="ms-1"><b>01</b><span>深入回廊，定位并收集 3 枚能量星核</span></li>
+            <li id="ms-2"><b>02</b><span>观察量子跃迁门与死循环岔路，规划捷径</span></li>
+            <li id="ms-3"><b>03</b><span>抵达出口星门完成跃迁撤离</span></li>
+          </ol>
+        </section>
+
+        <section class="card log-card">
+          <div class="card-head"><h2>航行日志</h2><button class="link-btn" id="btn-clear-log">清空</button></div>
+          <ul class="log-list" id="log-list"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 任务简报弹窗 -->
+  <div class="modal-backdrop" id="brief-modal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>任务简报 · 星渊回廊 #01270</h2>
+        <button class="close-btn" id="btn-close-brief">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><b>背景：</b>科考舰「远炬号」坠入古代星渊回廊。迷宫由确定性种子驱动，内嵌<b> braid 环路编织</b>（死胡同被打通形成迂回环路）、<b>成对量子跃迁门</b> 与 <b>3 座能量星核</b>。</p>
+        <ul>
+          <li><b>胜利条件：</b>收集全部 3 枚能量星核，随后抵达出口星门格完成撤离。出口位置由 BFS 最远点算法自动选定。</li>
+          <li><b>算法可视化：</b>左栏可运行 A*、BFS、DFS、Dijkstra 从当前位置到出口星门的搜索过程；青色闪烁环为待扩展前沿，蓝紫格为已闭合节点，金色折线为算法求解出的最短路径。</li>
+          <li><b>困难机制：</b>多环路导致最短路径非唯一；开启战争迷雾后仅视野半径 5 格内的地形可见。</li>
+        </ul>
+      </div>
+      <div class="modal-foot"><button class="btn primary" id="btn-start-brief">进入回廊</button></div>
+    </div>
+  </div>
+
+  <!-- 胜利结算弹窗 -->
+  <div class="modal-backdrop" id="win-modal" hidden>
+    <div class="modal win-modal">
+      <div class="modal-head">
+        <h2>✦ 撤离成功 · 星门跃迁完成</h2>
+        <button class="close-btn" id="btn-close-win">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="win-badge">MISSION COMPLETE</div>
+        <div class="win-stats">
+          <div><small>总步数</small><b id="win-steps">0</b></div>
+          <div><small>用时</small><b id="win-time">00:00</b></div>
+          <div><small>跃迁次数</small><b id="win-portals">0</b></div>
+          <div><small>星图种子</small><b id="win-seed">1270</b></div>
+        </div>
+        <p class="win-comment" id="win-comment">漂亮的路线规划！你成功破解了星渊回廊。</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="btn-win-replay">再来一局同种子</button>
+        <button class="btn primary" id="btn-win-new">挑战新随机星图</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
