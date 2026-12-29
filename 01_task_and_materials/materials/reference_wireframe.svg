@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="初始设计草图：灯塔场景构图参考线稿">
+  <title>灯塔场景构图参考线稿（委托初始草图转矢量）</title>
+  <desc>展示客户第 0 轮委托中手绘灯塔、岩崖、海面与归帆位置关系的原创构图线稿。</desc>
+  <rect width="1200" height="760" fill="#fbf7ee"/>
+  <g fill="none" stroke="#5b5248" stroke-width="2" stroke-dasharray="6 6" opacity="0.6">
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <rect x="36" y="32" width="1128" height="696" rx="26"/>
+  </g>
+  <g fill="none" stroke="#2a2622" stroke-width="3" stroke-linecap="round">
+    <path d="M78 728 L170 470 L310 438 L438 490 L522 728"/>
+    <path d="M238 438 L250 210 L310 210 L322 438"/>
+    <path d="M222 212 L280 168 L338 212 Z"/>
+    <path d="M255 210 L255 172 L305 172 L305 210"/>
+    <path d="M1040 568 Q1060 582 1084 568 L1076 580 Q1058 588 1046 580 Z"/>
+    <path d="M1062 566 L1062 516 L1092 560 Z"/>
+  </g>
+  <circle cx="900" cy="175" r="58" fill="#e0ad45" opacity="0.25"/>
+</svg>

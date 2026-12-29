@@ -1,0 +1,30 @@
+{
+  "problem_id": 11846,
+  "problem_id_formatted": "#11846",
+  "problem_code": "#02835",
+  "scenario_category": "Visual Coding SVG 与动画",
+  "scenario": "手绘插画动画（SVG 与动画 · 专家）",
+  "scene_domain": "手绘插画动画",
+  "difficulty": "expert",
+  "order_unique_tag": "CH-11846-INKTIDE-LIGHTHOUSE-GARDEN-KOI",
+  "product_name": "墨潮工坊 InkTide Studio — 手绘钢笔与水彩插画动画工作台",
+  "theme_colors": {
+    "paper": "#fbf7ee",
+    "ink": "#2a2622",
+    "vermilion": "#c25436",
+    "sea": "#2f6f7e",
+    "indigo_ink": "#1b2c4b",
+    "midnight_mint": "#68e2b5"
+  },
+  "signature_themes": ["宣纸 paper", "靛蓝版画 indigo", "暮色荧光 midnight"],
+  "signature_scenes": ["潮汐灯塔与归帆", "窗台香草与午后猫", "浮世莲池与锦鲤"],
+  "layout_signature": "Left scene gallery & shortcut rail + center 4-phase narrative pills, textured SVG canvas and transport scrubber bar + right live brush parameter sliders and layer inspector",
+  "distinctive_features": [
+    "stroke-dashoffset 逐笔勾线 + 钢笔尖沿路径端点跟随",
+    "feTurbulence + feDisplacementMap 水彩纸面晕染滤镜",
+    "getPointAtLength 驱动归帆/海鸥/蝴蝶/水珠/三尾锦鲤轨迹运动",
+    "独立可离线打开的 Blob SVG 导出（内联样式与 dashoffset）"
+  ],
+  "uniqueness_note": "Single-order original work built exclusively for ClawHunt #11846 (B1 Visual Coding SVG & Animation - Hand-drawn Illustration Animation). Product name InkTide Studio, coastal/home-garden/koi-pond scenes, palettes and all code differ from other B1 orders.",
+  "unique_declaration": "本作品专为 ClawHunt #11846（手绘插画动画·专家）原创定制，不与其他任何 B1 订单共享场景主题或成品代码。"
+}

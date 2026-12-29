@@ -1,0 +1,45 @@
+{
+  "project": "墨潮工坊 InkTide Studio",
+  "problem_id": 11846,
+  "internal_code": "#02835",
+  "scene_count": 3,
+  "duration_seconds": 12.0,
+  "viewBox": "0 0 1200 760",
+  "phases": [
+    {"id": "sketch", "name": "起稿勾线", "start": 0.0, "end": 4.4, "technique": "stroke-dasharray / stroke-dashoffset"},
+    {"id": "wash", "name": "水彩晕染", "start": 4.4, "end": 7.2, "technique": "radial/linear gradient + opacity & scale easing + feTurbulence displacement"},
+    {"id": "light", "name": "光影生长", "start": 7.2, "end": 9.2, "technique": "beam group opacity + rotate transform around lamp center"},
+    {"id": "life", "name": "万物呼吸", "start": 9.2, "end": 12.0, "technique": "getPointAtLength motion path following + sine sway + CSS keyframes"}
+  ],
+  "themes": {
+    "paper": {"paper": "#fbf7ee", "ink": "#2a2622", "accent": "#c25436", "sea": "#2f6f7e"},
+    "indigo": {"paper": "#f4efe2", "ink": "#1b2c4b", "accent": "#d46a3b", "sea": "#234b70"},
+    "midnight": {"paper": "#172533", "ink": "#dcefe9", "accent": "#68e2b5", "sea": "#153a4a"}
+  },
+  "scenes": [
+    {
+      "id": "lighthouse",
+      "title": "潮汐灯塔与归帆",
+      "motion_routes": ["#lh-sail-route (S-curve harbor route for sailboat)", "#lh-gull-route (seagull migration arc)"],
+      "special_layers": ["#lh-beam-group (rotating dual light cones)"]
+    },
+    {
+      "id": "garden",
+      "title": "窗台香草与午后猫",
+      "motion_routes": ["#gd-fly-route (closed butterfly pollination loop)", "#gd-drop-route (watering droplets fall)"],
+      "special_layers": ["#cat-tail-group (rotating cat tail)", "#mover-butterfly (.wing-left/.wing-right scaleX flap)"]
+    },
+    {
+      "id": "koi",
+      "title": "浮世莲池与锦鲤",
+      "motion_routes": ["#kp-koi-1", "#kp-koi-2", "#kp-koi-3 (three closed swimming loops)"],
+      "special_layers": ["#lotus-bloom-0..2 (petal bloom scale)", ".koi-tail (oscillating wag)"]
+    }
+  ],
+  "export_contract": {
+    "trigger": "button#btnExport or key E",
+    "mime": "image/svg+xml;charset=utf-8",
+    "must_contain": ["<title>", "<desc>", "<defs>", "stroke-dashoffset", "<style>"],
+    "must_exclude": [".grid-overlay", "#pen-cursor"]
+  }
+}

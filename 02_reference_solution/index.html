@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨潮工坊 InkTide Studio · 手绘插画 SVG 动画工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#stageSvg">跳转到插画舞台</a>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 28 C14 10, 24 32, 34 10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="32" cy="12" r="4" fill="currentColor" opacity="0.35"/>
+        </svg>
+        <div>
+          <h1>墨潮工坊 <span>InkTide Studio</span></h1>
+          <p>手绘插画 · 原生 SVG 描边生长与水彩晕染动画</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="theme-group" role="group" aria-label="主题配色切换">
+          <button class="theme-btn active" data-theme-choice="paper" title="宣纸暖白主题 (快捷键 T 循环)">宣纸</button>
+          <button class="theme-btn" data-theme-choice="indigo" title="靛蓝版画主题">靛蓝</button>
+          <button class="theme-btn" data-theme-choice="midnight" title="暮色荧光主题">暮色</button>
+        </div>
+        <button id="btnExport" class="btn btn-primary" title="导出当前帧为独立 SVG (E)">
+          <span aria-hidden="true">↓</span> 导出 SVG
+        </button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- Left: Gallery + Scene meta -->
+      <aside class="panel gallery-panel" aria-label="场景画廊">
+        <div class="panel-head">
+          <h2>场景画廊</h2>
+          <span class="badge">3 幅原创</span>
+        </div>
+        <div id="sceneGallery" class="scene-gallery" role="listbox" aria-label="选择插画场景"></div>
+        <div class="scene-brief">
+          <h3 id="sceneTitle">潮汐灯塔与归帆</h3>
+          <p id="sceneDesc"></p>
+          <dl class="scene-facts">
+            <div><dt>描边路径</dt><dd id="factPaths">—</dd></div>
+            <div><dt>可动图层</dt><dd id="factMotion">—</dd></div>
+            <div><dt>叙事时长</dt><dd>12.0 s</dd></div>
+          </dl>
+        </div>
+        <div class="shortcuts-card">
+          <h3>键盘快捷键</h3>
+          <ul>
+            <li><kbd>Space</kbd> 播放 / 暂停</li>
+            <li><kbd>R</kbd> 重播动画</li>
+            <li><kbd>←</kbd><kbd>→</kbd> 快退 / 快进 0.5s</li>
+            <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 切换场景</li>
+            <li><kbd>T</kbd> 切换配色主题</li>
+            <li><kbd>E</kbd> 导出独立 SVG</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Center: Stage + Timeline -->
+      <section class="stage-column">
+        <div class="stage-toolbar">
+          <div class="phase-pills" id="phasePills" aria-label="动画叙事阶段">
+            <button data-seek="0.3" class="phase-pill active">① 起稿勾线</button>
+            <button data-seek="4.6" class="phase-pill">② 水彩晕染</button>
+            <button data-seek="7.4" class="phase-pill">③ 光影生长</button>
+            <button data-seek="9.4" class="phase-pill">④ 万物呼吸</button>
+          </div>
+          <div class="stage-tools">
+            <label class="toggle-chip" title="显示画稿网格与辅助线">
+              <input type="checkbox" id="chkGrid" /> 辅助网格
+            </label>
+            <label class="toggle-chip" title="显示跟随笔尖的手绘钢笔">
+              <input type="checkbox" id="chkPen" checked /> 钢笔尖
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-frame" id="canvasFrame">
+          <div class="paper-grain" aria-hidden="true"></div>
+          <!-- SVG scene injected here -->
+          <div id="svgMount" class="svg-mount"></div>
+          <div id="tooltip" class="svg-tooltip" role="tooltip" hidden></div>
+          <div class="canvas-hud">
+            <span id="hudState" class="hud-state">就绪</span>
+            <span id="hudStats">0 路径 · 0 图层</span>
+          </div>
+        </div>
+
+        <div class="transport" aria-label="动画播放控制">
+          <div class="transport-buttons">
+            <button id="btnPlay" class="btn btn-play" aria-label="播放或暂停动画" title="播放/暂停 (Space)">
+              <span id="playIcon" aria-hidden="true">▶</span>
+            </button>
+            <button id="btnReplay" class="btn" title="从头重播 (R)" aria-label="重播">↺</button>
+          </div>
+          <div class="scrub-wrap">
+            <input type="range" id="scrubber" min="0" max="12" step="0.01" value="0" aria-label="动画进度拖动定位" />
+            <div class="scrub-ticks" aria-hidden="true">
+              <span style="left:0%">0s</span>
+              <span style="left:33.33%">勾线</span>
+              <span style="left:55%">上色</span>
+              <span style="left:78%">光影</span>
+              <span style="left:100%">12s</span>
+            </div>
+          </div>
+          <div class="time-readout"><span id="timeCurrent">0.00</span> / 12.00s</div>
+          <div class="speed-group" role="group" aria-label="播放倍速">
+            <button class="speed-btn" data-speed="0.5">0.5×</button>
+            <button class="speed-btn active" data-speed="1">1×</button>
+            <button class="speed-btn" data-speed="2">2×</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Properties -->
+      <aside class="panel props-panel" aria-label="属性与参数面板">
+        <div class="panel-head">
+          <h2>笔触与动态属性</h2>
+          <button id="btnResetParams" class="btn btn-small" title="恢复默认参数">重置</button>
+        </div>
+        <div class="sliders">
+          <div class="slider-row">
+            <label for="rngInk">墨线粗细 <output id="outInk">2.2</output></label>
+            <input type="range" id="rngInk" min="1" max="5" step="0.1" value="2.2" />
+          </div>
+          <div class="slider-row">
+            <label for="rngRough">手绘抖动强度 <output id="outRough">1.0</output></label>
+            <input type="range" id="rngRough" min="0" max="2.5" step="0.1" value="1.0" />
+          </div>
+          <div class="slider-row">
+            <label for="rngWash">水彩晕染浓度 <output id="outWash">85%</output></label>
+            <input type="range" id="rngWash" min="0.1" max="1" step="0.05" value="0.85" />
+          </div>
+          <div class="slider-row">
+            <label for="rngSway">呼吸摇摆幅度 <output id="outSway">1.0</output></label>
+            <input type="range" id="rngSway" min="0" max="2.5" step="0.1" value="1.0" />
+          </div>
+          <div class="slider-row">
+            <label for="rngParticles">萤火 / 光点密度 <output id="outParticles">28</output></label>
+            <input type="range" id="rngParticles" min="0" max="60" step="2" value="28" />
+          </div>
+          <div class="slider-row">
+            <label for="rngWave">海浪 / 风场流速 <output id="outWave">1.0</output></label>
+            <input type="range" id="rngWave" min="0.2" max="2.5" step="0.1" value="1.0" />
+          </div>
+        </div>
+        <div class="layer-inspector">
+          <h3>图层检查器</h3>
+          <ul id="layerList" class="layer-list"></ul>
+        </div>
+        <div class="legend">
+          <h3>动画机制图例</h3>
+          <p><span class="dot dot-stroke"></span>stroke-dashoffset 墨线生长</p>
+          <p><span class="dot dot-wash"></span>渐变水彩淡入 + 缩放晕染</p>
+          <p><span class="dot dot-motion"></span>getPointAtLength 轨迹巡航</p>
+        </div>
+      </aside>
+    </main>
+    <footer class="statusbar">
+      <span id="liveStatus" aria-live="polite">墨潮工坊已就绪</span>
+      <span>零外部依赖 · 原生内联 SVG · 离线可运行</span>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

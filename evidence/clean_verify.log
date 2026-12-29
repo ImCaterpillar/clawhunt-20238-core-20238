@@ -1,81 +1,81 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+==============================================================================
+ClawHunt #11846 墨潮工坊 InkTide Studio — Playwright 自动化实测报告
+生成时间: 2026-12-29T14:01:41
+视口: 1280x800 | headless=True | 浏览器: Chromium
+==============================================================================
+[PASS] SVG root role=img & viewBox
+[PASS] SVG a11y <title>/<desc> first children
+[PASS] Defs gradients/filters/clipPath present
+[PASS] Semantic layer groups >= 6
+[PASS] 场景「潮汐灯塔与归帆」定量规模 — 墨线=42 (>=30), 水彩=10 (>=8), 运动体=4
+[PASS] 场景「潮汐灯塔与归帆」stroke-dashoffset 勾线推进 — t=0.8s dashoffset=291.1 -> t=12s dashoffset=0
+[PASS] 场景「窗台香草与午后猫」定量规模 — 墨线=131 (>=30), 水彩=17 (>=8), 运动体=5
+[PASS] 场景「窗台香草与午后猫」stroke-dashoffset 勾线推进 — t=0.8s dashoffset=704.7 -> t=12s dashoffset=0
+[PASS] 场景「浮世莲池与锦鲤」定量规模 — 墨线=35 (>=30), 水彩=8 (>=8), 运动体=3
+[PASS] 场景「浮世莲池与锦鲤」stroke-dashoffset 勾线推进 — t=0.8s dashoffset=42.0 -> t=12s dashoffset=0
+[PASS] 截图 01_lighthouse_sketch.png (勾线阶段 + 钢笔尖跟随)
+[PASS] 截图 02_lighthouse_watercolor.png (水彩晕染阶段)
+[PASS] 主题切换作用于 SVG 内部配色
+[PASS] 截图 03_lighthouse_midnight.png (暮色主题完整生命阶段)
+[PASS] 点击播放后 RAF 时间推进 — 0.000s -> 0.650s
+[PASS] 点击暂停后时间停止 — paused at 0.700s
+[PASS] 点击重播后重新播放且时间接近起点
+[PASS] 进度条 seek 拖动定位生效
+[PASS] 2x 倍速按钮生效
+[PASS] 抖动强度滑块实时作用于 SVG feDisplacementMap — scale=12
+[PASS] Tooltip 悬停显示说明
+[PASS] 截图 04_garden_tooltip.png (窗台香草与猫 + Tooltip + 图层检查器)
+[PASS] 键盘快捷键 '3' 切换到锦鲤场景
+[PASS] 键盘 ArrowLeft 步进 -0.5s
+[PASS] 截图 05_koi_indigo.png (靛蓝版画主题锦鲤池)
+[PASS] 导出 SVG 为独立矢量文件 — 文件名=inktide-lighthouse-paper-10.40s.svg, 大小=30618 bytes
+[PASS] 导出 SVG 脱离 HTML 独立浏览器打开正常渲染
+[PASS] 刷新后 localStorage 恢复偏好场景
+[PASS] 全程 0 console.error — 0 errors []
+[PASS] 全程 0 pageerror — 0 errors []
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+==============================================================================
+离线 Rubric 评分脚本执行 (03_acceptance_rubric/score_rubric.py)
+==============================================================================
+[True] R01 (deliverable) - 01_task_and_materials/brief.md 存在且包含至少三轮需求演进（第 0 轮、第 1 轮、第 2 轮）
+[True] R02 (deliverable) - 输入素材（reference_spec.json 与原创 reference_wireframe.svg）齐备
+[True] R03 (deliverable) - 参考成品含 index.html、styles.css 与独立 README 构建/启动说明
+[True] R04 (deliverable) - JS 模块数不少于 5 个（sceneData/svgScene/timeline/animations/controls/exportSvg/app）
+[True] R05 (deliverable) - 参考成品 HTML/CSS/JS 总代码行数不少于 900 行
+[True] R06 (deliverable) - 零外部 CDN 依赖（HTML/CSS 中无 http:// 或 https:// 外部资源引用）
+[True] R07 (deliverable) - 04_source_and_license 含 MIT LICENSE 与覆盖 AI 训练/评测/改写的来源授权说明
+[True] R08 (deliverable) - scenario_identity.json 指向 #11846、手绘插画动画且产品名为墨潮工坊 InkTide Studio
+[True] R09 (visual) - 原生内联 SVG 构建器包含完整 <svg>、viewBox（0 0 1200 760）、role='img' 与 aria-labelledby
+[True] R10 (visual) - SVG 含 <title> 与 <desc> 无障碍文本并插入为根节点最前子元素
+[True] R11 (visual) - <defs> 内包含 linearGradient、radialGradient、feTurbulence + feDisplacementMap、feDropShadow 与 clipPath
+[True] R12 (visual) - SVG 按语义划分为至少 6 个独立 <g> 图层（bg/wash/ink/detail/life/motion/overlay）
+[True] R13 (visual) - 提供 3 幅原创场景（潮汐灯塔与归帆、窗台香草与午后猫、浮世莲池与锦鲤），每幅墨线路径 ≥30 条
+[True] R14 (visual) - 每幅场景水彩晕染形体（.wash-shape）不少于 8 个
+[True] R15 (visual) - 所有墨线 stroke-linecap 为 round（通过 CSS .ink-stroke 统一设置）
+[True] R16 (visual) - 作品为纯矢量路径（svgScene.js 与 index.html 不含 <image> 位图标签或 data:image/png 冒充矢量）
+[True] R17 (animation) - stroke-dasharray / stroke-dashoffset 用于勾线生长动画，且 stroke-dashoffset 随时间推进减小至 0
+[True] R18 (animation) - 使用 getTotalLength() 动态测量路径长度以保证闭合与曲线都能完整描绘
+[True] R19 (animation) - 水彩晕染在 4.2s 之后按错峰时序进行透明度与缩放过渡
+[True] R20 (animation) - 运动轨迹通过 SVGGeometryElement.getPointAtLength 计算坐标，并配合轨迹切线角旋转运动体
+[True] R21 (animation) - 灯塔光束（#lh-beam-group）在 7s 后渐亮并绕灯室 (280, 182) 旋转
+[True] R22 (animation) - 存在原生 CSS @keyframes（floatBob / pulseGlow / gentleSway）并可通过 data-css-anim 暂停
+[True] R23 (animation) - 主时钟由 requestAnimationFrame 驱动（timeline.js），时间推进符合倍速
+[True] R24 (function) - 支持播放、暂停、从头重播（replay 归零并播放）
+[True] R25 (function) - 支持进度条拖动定位 seek（范围 0-12s）及阶段胶囊点击跳转
+[True] R26 (function) - 支持 0.5× / 1× / 2× 倍速切换
+[True] R27 (function) - 支持 3 套完整主题配色（paper 宣纸 / indigo 靛蓝 / midnight 暮色）切换并作用于整张 SVG
+[True] R28 (function) - 属性面板具备 6 个实时参数滑块（墨线/抖动/水彩/摇摆/光点/流速）及一键重置
+[True] R29 (function) - 支持 Blob 下载独立可用 .svg 文件（exportSvg.js 内联 dashoffset/opacity、含 <style>、剔除网格与笔尖）
+[True] R30 (function) - 具备 tooltip 悬停/聚焦提示（[data-tip]）与图层检查器列表
+[True] R31 (function) - 支持完整键盘快捷键（Space/R/ArrowLeft/ArrowRight/1/2/3/T/E）
+[True] R32 (function) - 使用 localStorage 持久化用户偏好（主题、场景、滑块参数），并有撤销/重置机制
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+SCORE: 32/32  ALL_TRUE=True
+[PASS] score_rubric.py 退出码为 0
+[PASS] scenario uniqueness & identity check for #11846 (墨潮工坊 InkTide Studio — 手绘钢笔与水彩插画动画工作台)
+[PASS] verify_uniqueness.py 退出码为 0
+[PASS] evidence/ 下高清 PNG 数量在 4~6 张且每张 >20KB — 01_lighthouse_sketch.png=199036B, 02_lighthouse_watercolor.png=286730B, 03_lighthouse_midnight.png=328372B, 04_garden_tooltip.png=305718B, 05_koi_indigo.png=279114B
 
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+==============================================================================
+FINAL RESULT: ALL CHECKS PASSED | RUBRIC 32/32 True | 0 Console Errors | 0 Page Errors
+==============================================================================

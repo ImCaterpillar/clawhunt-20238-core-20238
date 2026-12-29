@@ -1,0 +1,13 @@
+{
+  "storyboard": [
+    {"key": "01_sketch", "range": "0.0s - 4.4s", "caption": "起稿勾线：钢笔尖沿路径移动，墨线通过 stroke-dashoffset 从 0% 长到 100%"},
+    {"key": "02_wash", "range": "4.4s - 7.2s", "caption": "水彩晕染：水彩形体以渐变透明度和缩放淡入，叠加纸纹置换滤镜"},
+    {"key": "03_light", "range": "7.2s - 9.2s", "caption": "光影生长：灯塔光束渐亮并扫动 / 窗光斜照 / 池面流萤渐亮"},
+    {"key": "04_life", "range": "9.2s - 12.0s", "caption": "万物呼吸：运动体沿轨迹巡航，猫尾摇摆、锦鲤摆尾、莲花绽放"}
+  ],
+  "palette_tokens": {
+    "paper": {"background": "#fbf7ee", "ink": "#2a2622", "accent": "#c25436", "secondary": "#2f6f7e"},
+    "indigo": {"background": "#f4efe2", "ink": "#1b2c4b", "accent": "#d46a3b", "secondary": "#234b70"},
+    "midnight": {"background": "#172533", "ink": "#dcefe9", "accent": "#68e2b5", "secondary": "#2c7286"}
+  }
+}
