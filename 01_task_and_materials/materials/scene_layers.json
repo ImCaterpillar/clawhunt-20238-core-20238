@@ -1,0 +1,137 @@
+{
+  "canvas": {
+    "width": 1200,
+    "height": 720,
+    "viewBox": "0 0 1200 720"
+  },
+  "seed": 20261229,
+  "layers": [
+    {
+      "id": "layer-paper",
+      "order": 1,
+      "parallax": 0.0,
+      "label": "宣纸纹理底",
+      "motion": "static-grain"
+    },
+    {
+      "id": "layer-sky",
+      "order": 2,
+      "parallax": 0.05,
+      "label": "渐变天空与纸纹晕染",
+      "motion": "palette-lerp"
+    },
+    {
+      "id": "layer-moon",
+      "order": 3,
+      "parallax": 0.08,
+      "label": "月轮与月晕",
+      "motion": "breathing-halo"
+    },
+    {
+      "id": "layer-clouds",
+      "order": 4,
+      "parallax": 0.12,
+      "label": "水墨流云",
+      "motion": "drift-x"
+    },
+    {
+      "id": "layer-mountains-far",
+      "order": 5,
+      "parallax": 0.18,
+      "label": "远山淡墨层",
+      "motion": "parallax"
+    },
+    {
+      "id": "layer-mountains-near",
+      "order": 6,
+      "parallax": 0.28,
+      "label": "近山礁石层",
+      "motion": "parallax"
+    },
+    {
+      "id": "layer-lighthouse",
+      "order": 7,
+      "parallax": 0.3,
+      "label": "灯塔与旋转光束",
+      "motion": "beam-sweep"
+    },
+    {
+      "id": "layer-tide-back",
+      "order": 8,
+      "parallax": 0.4,
+      "label": "远景潮水波带",
+      "motion": "wave-sine"
+    },
+    {
+      "id": "layer-tide-mid",
+      "order": 9,
+      "parallax": 0.55,
+      "label": "中景碎浪与泡沫",
+      "motion": "wave-sine"
+    },
+    {
+      "id": "layer-boat",
+      "order": 10,
+      "parallax": 0.62,
+      "label": "纸折渔船与灯影",
+      "motion": "buoyancy-rock"
+    },
+    {
+      "id": "layer-tide-front",
+      "order": 11,
+      "parallax": 0.75,
+      "label": "近岸涌浪与飞沫粒子",
+      "motion": "wave-sine-spray"
+    },
+    {
+      "id": "layer-island-foreground",
+      "order": 12,
+      "parallax": 0.88,
+      "label": "前景岛岸与柳树",
+      "motion": "willow-sway"
+    },
+    {
+      "id": "layer-fox",
+      "order": 13,
+      "parallax": 0.9,
+      "label": "礁石上的小狐狸",
+      "motion": "tail-wag-blink"
+    },
+    {
+      "id": "layer-kite",
+      "order": 14,
+      "parallax": 0.95,
+      "label": "燕形纸鸢与飘带",
+      "motion": "figure8-tether"
+    },
+    {
+      "id": "layer-birds",
+      "order": 15,
+      "parallax": 0.7,
+      "label": "归巢鸟群（扑翼）",
+      "motion": "flock-flap"
+    },
+    {
+      "id": "layer-lanterns",
+      "order": 16,
+      "parallax": 0.65,
+      "label": "升空许愿天灯",
+      "motion": "buoyant-rise-flicker"
+    },
+    {
+      "id": "layer-ink-overlay",
+      "order": 17,
+      "parallax": 0.0,
+      "label": "手绘墨线抖动层",
+      "motion": "boil-reseed"
+    }
+  ],
+  "interactables": [
+    "layer-lighthouse",
+    "layer-boat",
+    "layer-fox",
+    "layer-kite",
+    "layer-moon",
+    "layer-lanterns"
+  ]
+}

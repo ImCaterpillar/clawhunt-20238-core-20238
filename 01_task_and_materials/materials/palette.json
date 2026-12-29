@@ -1,0 +1,55 @@
+{
+  "palettes": [
+    {
+      "id": "amber-dusk",
+      "name": "暮潮琥珀 · Amber Dusk",
+      "paper": "#f4ead5",
+      "ink": "#233038",
+      "skyTop": "#d9825b",
+      "skyMid": "#edb57e",
+      "skyBottom": "#f5dec0",
+      "moon": "#fff3d6",
+      "seaDeep": "#2e5861",
+      "seaMid": "#477f83",
+      "seaFoam": "#d8ece4",
+      "landFar": "#5c6f6c",
+      "landNear": "#2c4645",
+      "accent": "#e46f45",
+      "lantern": "#ffd166"
+    },
+    {
+      "id": "midnight-tide",
+      "name": "子夜蓝潮 · Midnight Tide",
+      "paper": "#e8e4da",
+      "ink": "#182432",
+      "skyTop": "#172a46",
+      "skyMid": "#2d4a6e",
+      "skyBottom": "#6f89a0",
+      "moon": "#f4f1de",
+      "seaDeep": "#10253b",
+      "seaMid": "#244c66",
+      "seaFoam": "#a8d5da",
+      "landFar": "#253b4d",
+      "landNear": "#132331",
+      "accent": "#f4a261",
+      "lantern": "#ffb703"
+    },
+    {
+      "id": "celadon-dawn",
+      "name": "晨雾青釉 · Celadon Dawn",
+      "paper": "#f3efe6",
+      "ink": "#253b3a",
+      "skyTop": "#8ab8b2",
+      "skyMid": "#c9dfd4",
+      "skyBottom": "#f7efe1",
+      "moon": "#fffaf0",
+      "seaDeep": "#356f6c",
+      "seaMid": "#5d9c95",
+      "seaFoam": "#eef8f2",
+      "landFar": "#6d8e82",
+      "landNear": "#355950",
+      "accent": "#d97b59",
+      "lantern": "#ffe08a"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360">
+  <rect width="1280" height="360" fill="#efe5cf"/>
+  <text x="24" y="40" font-family="serif" font-size="24" font-weight="bold" fill="#233038">《纸间潮汐》四幕动态分镜脚本（24s 无缝循环）</text>
+  <g transform="translate(24,70)">
+      <rect x="0" y="0" width="288" height="200" rx="8" fill="#f7efe0" stroke="#2b3a3f" stroke-width="2"/>
+      <circle cx="225" cy="48" r="20" fill="#f2c879" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M0,130 Q70,105 145,126 T288,122 L288,200 L0,200 Z" fill="#7ea8a4" opacity="0.65"/>
+      <path d="M0,152 Q90,134 180,150 T288,146 L288,200 L0,200 Z" fill="#3d7378" opacity="0.8"/>
+      <path d="M32,130 L40,58 L56,58 L64,130 Z" fill="#e8dcc4" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M52,62 L180,28 L52,78 Z" fill="#ffe6a3" opacity="0.35"/>
+      <ellipse cx="100" cy="95" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="134" cy="81" rx="5" ry="7" fill="#e46f45" opacity="0.85"/>
+      <text x="12" y="228" font-family="serif" font-size="17" font-weight="bold" fill="#233038">01 潮起 · 天灯初放</text>
+      <text x="12" y="252" font-family="sans-serif" font-size="12" fill="#5d686b">0s - 7s 潮位基准，首批3盏灯</text>
+    </g><g transform="translate(336,70)">
+      <rect x="0" y="0" width="288" height="200" rx="8" fill="#f7efe0" stroke="#2b3a3f" stroke-width="2"/>
+      <circle cx="213" cy="48" r="20" fill="#f2c879" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M0,130 Q70,101 145,126 T288,122 L288,200 L0,200 Z" fill="#7ea8a4" opacity="0.65"/>
+      <path d="M0,152 Q90,137 180,150 T288,146 L288,200 L0,200 Z" fill="#3d7378" opacity="0.8"/>
+      <path d="M32,130 L40,58 L56,58 L64,130 Z" fill="#e8dcc4" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M52,62 L198,40 L52,78 Z" fill="#ffe6a3" opacity="0.50"/>
+      <ellipse cx="108" cy="85" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="142" cy="71" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="176" cy="57" rx="5" ry="7" fill="#e46f45" opacity="0.85"/>
+      <text x="12" y="228" font-family="serif" font-size="17" font-weight="bold" fill="#233038">02 风信 · 燕鸢穿云</text>
+      <text x="12" y="252" font-family="sans-serif" font-size="12" fill="#5d686b">7s - 13s 风速增强，纸鸢摆动</text>
+    </g><g transform="translate(648,70)">
+      <rect x="0" y="0" width="288" height="200" rx="8" fill="#f7efe0" stroke="#2b3a3f" stroke-width="2"/>
+      <circle cx="201" cy="48" r="20" fill="#f2c879" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M0,130 Q70,97 145,126 T288,122 L288,200 L0,200 Z" fill="#7ea8a4" opacity="0.65"/>
+      <path d="M0,152 Q90,140 180,150 T288,146 L288,200 L0,200 Z" fill="#3d7378" opacity="0.8"/>
+      <path d="M32,130 L40,58 L56,58 L64,130 Z" fill="#e8dcc4" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M52,62 L216,52 L52,78 Z" fill="#ffe6a3" opacity="0.65"/>
+      <ellipse cx="116" cy="75" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="150" cy="61" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="184" cy="47" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="218" cy="33" rx="5" ry="7" fill="#e46f45" opacity="0.85"/>
+      <text x="12" y="228" font-family="serif" font-size="17" font-weight="bold" fill="#233038">03 月涌 · 灯塔引航</text>
+      <text x="12" y="252" font-family="sans-serif" font-size="12" fill="#5d686b">13s - 19s 潮涌峰值，光束脉冲</text>
+    </g><g transform="translate(960,70)">
+      <rect x="0" y="0" width="288" height="200" rx="8" fill="#f7efe0" stroke="#2b3a3f" stroke-width="2"/>
+      <circle cx="189" cy="48" r="20" fill="#f2c879" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M0,130 Q70,93 145,126 T288,122 L288,200 L0,200 Z" fill="#7ea8a4" opacity="0.65"/>
+      <path d="M0,152 Q90,143 180,150 T288,146 L288,200 L0,200 Z" fill="#3d7378" opacity="0.8"/>
+      <path d="M32,130 L40,58 L56,58 L64,130 Z" fill="#e8dcc4" stroke="#2b3a3f" stroke-width="1.5"/>
+      <path d="M52,62 L234,64 L52,78 Z" fill="#ffe6a3" opacity="0.80"/>
+      <ellipse cx="124" cy="65" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="158" cy="51" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="192" cy="37" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="226" cy="23" rx="5" ry="7" fill="#e46f45" opacity="0.85"/><ellipse cx="260" cy="9" rx="5" ry="7" fill="#e46f45" opacity="0.85"/>
+      <text x="12" y="228" font-family="serif" font-size="17" font-weight="bold" fill="#233038">04 归汐 · 月晕归港</text>
+      <text x="12" y="252" font-family="sans-serif" font-size="12" fill="#5d686b">19s - 24s 归港回落，循环复位</text>
+    </g>
+  <text x="24" y="338" font-family="serif" font-size="14" fill="#5d686b">手绘淡彩分镜参考 · 原创矢量绘制 · 对应 motion_cues.json 时间轴关键节点</text>
+</svg>
