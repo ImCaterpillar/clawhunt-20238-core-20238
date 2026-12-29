@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseForge Studio · 脉冲声场音乐可视化引擎</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-palette="neon">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PF</div>
+      <div>
+        <h1>PulseForge Studio</h1>
+        <p>脉冲声场 · 实时音乐可视化与合成工作站</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="engine-status"><i></i>引擎就绪</span>
+      <button id="btn-upload" class="btn ghost">导入本地音频</button>
+      <input type="file" id="file-input" accept="audio/*" hidden>
+      <button id="btn-export" class="btn ghost">导出当前帧 PNG</button>
+      <button id="btn-fullscreen" class="btn primary">全屏舞台</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar left-panel">
+      <section class="panel">
+        <div class="panel-head"><h2>曲目库</h2><span class="tag">Web Audio 实时合成</span></div>
+        <div id="track-list" class="track-list"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>频段能量监测</h2><span class="mono" id="dom-freq">0 Hz</span></div>
+        <div class="band-meter"><label>低频 Bass</label><div class="meter"><div id="meter-bass"></div></div><b id="val-bass">0%</b></div>
+        <div class="band-meter"><label>中频 Mid</label><div class="meter"><div id="meter-mid"></div></div><b id="val-mid">0%</b></div>
+        <div class="band-meter"><label>高频 Treble</label><div class="meter"><div id="meter-treble"></div></div><b id="val-treble">0%</b></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>配色主题</h2></div>
+        <div class="palette-row">
+          <button class="palette-btn active" data-pal="neon"><i style="background:linear-gradient(135deg,#00f5d4,#ff2e93)"></i>霓虹赛博</button>
+          <button class="palette-btn" data-pal="solar"><i style="background:linear-gradient(135deg,#ffb703,#fb5607)"></i>落日熔金</button>
+          <button class="palette-btn" data-pal="aurora"><i style="background:linear-gradient(135deg,#4cc9f0,#7209b7)"></i>极光紫蓝</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="viz-canvas" width="1280" height="800"></canvas>
+        <div class="stage-overlay top-left">
+          <span class="mode-badge" id="mode-badge">径向脉冲 · RADIAL PULSE</span>
+          <h2 id="stage-title">Neon Horizon</h2>
+          <p id="stage-sub">Synthwave · 118 BPM · 调性 A Minor</p>
+        </div>
+        <div class="stage-overlay bottom-left" id="osd-stats">
+          <span>FPS <b id="stat-fps">60</b></span>
+          <span>峰值 <b id="stat-peak">-12.0 dB</b></span>
+          <span>粒子 <b id="stat-particles">0</b></span>
+        </div>
+      </div>
+      <div class="transport panel">
+        <button id="btn-play" class="play-btn" aria-label="播放或暂停">▶</button>
+        <div class="transport-center">
+          <div class="track-line"><strong id="now-title">Neon Horizon</strong><span class="mono" id="time-label">00:00 / 00:32</span></div>
+          <input type="range" id="seek-bar" min="0" max="1000" value="0">
+          <div class="mode-tabs" id="mode-tabs">
+            <button class="active" data-mode="radial">环形脉冲</button>
+            <button data-mode="bars">频谱矩阵</button>
+            <button data-mode="wave">流光波形</button>
+            <button data-mode="particles">粒子星云</button>
+          </div>
+        </div>
+        <div class="volume-box">
+          <label>音量</label>
+          <input type="range" id="vol-slider" min="0" max="100" value="65">
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar right-panel">
+      <section class="panel">
+        <div class="panel-head"><h2>视觉参数调音台</h2><button id="btn-reset" class="link-btn">恢复默认</button></div>
+        <label class="slider-row">频谱灵敏度 <output id="out-gain">1.4</output><input type="range" id="ctl-gain" min="0.5" max="3" step="0.1" value="1.4"></label>
+        <label class="slider-row">平滑阻尼 <output id="out-smooth">0.78</output><input type="range" id="ctl-smooth" min="0.3" max="0.92" step="0.01" value="0.78"></label>
+        <label class="slider-row">发光强度 <output id="out-glow">22</output><input type="range" id="ctl-glow" min="0" max="50" step="1" value="22"></label>
+        <label class="slider-row">几何缩放 <output id="out-scale">1.0</output><input type="range" id="ctl-scale" min="0.5" max="1.8" step="0.05" value="1"></label>
+        <label class="toggle-row">镜像对称增益 <input type="checkbox" id="ctl-mirror" checked></label>
+        <label class="toggle-row">节拍冲击波环 <input type="checkbox" id="ctl-shock" checked></label>
+        <label class="toggle-row">性能数据浮层 <input type="checkbox" id="ctl-osd" checked></label>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>实时频响分布</h2><span class="tag">FFT 2048</span></div>
+        <canvas id="mini-spectrum" width="320" height="120"></canvas>
+      </section>
+      <section class="panel scene-note">
+        <h3>设计说明</h3>
+        <p>所有内置曲目由 Web Audio 振荡器与噪声缓冲实时合成，经 AnalyserNode 提取真实 FFT 频谱与波形数据驱动 Canvas 渲染，无需任何外部音频或网络请求。</p>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

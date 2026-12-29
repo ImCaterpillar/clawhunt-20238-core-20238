@@ -1,0 +1,23 @@
+{
+  "problem_id": 12454,
+  "platform_problem_code": "#03443",
+  "scene": "音乐可视化",
+  "task_type": "B1 Visual Coding 代码生成视频 / 代码生成可交互网页",
+  "difficulty": "medium",
+  "product_name": "PulseForge Studio",
+  "product_subtitle": "脉冲声场 · 实时音乐可视化与合成工作站",
+  "theme_colors": {
+    "default_palette": "霓虹赛博 Neon Cyber",
+    "primary_hex": "#00f5d4",
+    "secondary_hex": "#ff2e93",
+    "background_hex": "#070a14"
+  },
+  "layout_signature": "三栏专业音频工作站布局：左侧曲目库与频段监测/配色，中间 16:10 沉浸式 Canvas 舞台与底部传输控制条（播放/进度/4 模式切换/音量），右侧视觉参数调音台与实时 FFT 频响图",
+  "unique_features": [
+    "Web Audio API 四轨原创程序化合成器（无需外部音频素材）",
+    "4 种 Canvas 2D 渲染模式：环形脉冲、频谱矩阵、流光波形、粒子星云",
+    "3 套主题色板与节拍冲击波环、镜像增益、粒子星云联动",
+    "支持本地音频文件导入分析与当前画布帧 PNG 导出"
+  ],
+  "declaration": "本题包为订单 #12454（#03443）专属原创制作，不复用其他订单的场景与产品名称。"
+}

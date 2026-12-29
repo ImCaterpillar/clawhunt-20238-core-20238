@@ -1,0 +1,6 @@
+[
+  { "id": "neon", "title": "Neon Horizon", "genre": "Synthwave", "bpm": 118, "duration": 32, "root": 110.0, "scale": [0, 3, 5, 7, 10, 12, 15, 14], "prog": [0, 8, 3, 10], "wave": "sawtooth", "keyLabel": "A Minor" },
+  { "id": "aurora", "title": "Crystal Aurora", "genre": "Melodic House", "bpm": 124, "duration": 32, "root": 130.81, "scale": [0, 2, 4, 7, 9, 12, 14, 16], "prog": [0, 7, 5, 10], "wave": "triangle", "keyLabel": "C Major" },
+  { "id": "cyber", "title": "Cyber Drift", "genre": "Dark Electro", "bpm": 132, "duration": 32, "root": 98.0, "scale": [0, 2, 3, 7, 8, 10, 12, 15], "prog": [0, 3, 7, 10], "wave": "sawtooth", "keyLabel": "G Minor" },
+  { "id": "lunar", "title": "Lunar Echo", "genre": "Ambient Downtempo", "bpm": 96, "duration": 32, "root": 146.83, "scale": [0, 2, 3, 5, 7, 10, 12, 14], "prog": [0, 5, 3, 10], "wave": "sine", "keyLabel": "D Dorian" }
+]

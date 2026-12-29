@@ -1,0 +1,28 @@
+[True] STR01: 题包根目录包含 01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license 四个目录
+[True] STR02: scenario_identity.json 存在且 problem_id 为 12454、场景包含音乐可视化
+[True] STR03: 01_task_and_materials/brief.md 记录两轮需求演进且长度大于 1500 字符
+[True] STR04: 参考成品不引用任何外部 http(s) CDN 脚本或样式资源
+[True] LIC01: 04_source_and_license 授权文档明确覆盖 AI 模型训练与改写加工
+[True] VIS01: 1280x800 下三栏工作台布局正确呈现（左栏、中央舞台、右栏同时可见）
+[True] VIS02: 主 Canvas 非空白渲染（采样像素颜色种类 > 30）
+[True] VIS03: 页面背景为深色科技风且主强调色变量随主题切换改变
+[True] VIS04: 曲目列表渲染出至少 4 张曲目卡片且默认高亮第一张
+[True] VIS05: 中央舞台展示曲目名称与 BPM 元信息徽标
+[True] FUN01: 点击播放按钮后 Web Audio 引擎进入 playing=True 状态且按钮图标变为暂停态
+[True] FUN02: 播放 1.2 秒后播放进度 position > 0 且时间标签发生更新
+[True] FUN03: 再次点击播放按钮或按空格键可暂停，playing=False 且进度停止增长
+[True] FUN04: 切换至第 2 首曲目 Crystal Aurora 后舞台标题、卡片 active 态同步更新
+[True] FUN05: 切换 4 种可视化模式（radial/bars/wave/particles）后内部 mode 与顶部徽标文案同步变化
+[True] FUN06: 切换 3 套配色主题（neon/solar/aurora）后 body data-palette 与渲染器 palette 同步更新
+[True] FUN07: 拖动灵敏度滑块至 2.5 后 output 文本显示 2.5 且渲染参数 gain=2.5
+[True] FUN08: 拖动发光强度滑块至 45 后渲染参数 glow=45
+[True] FUN09: 取消勾选「性能数据浮层」后左下角性能浮层隐藏
+[True] FUN10: 点击恢复默认按钮后 gain 恢复 1.4、性能浮层重新显示
+[True] FUN11: 调整音量滑块至 30 后 Web Audio master gain 参数目标值更新且 engine.volume=0.3
+[True] FUN12: 拖动进度条至 50% 后播放位置偏移至约 16 秒（±3 秒）
+[True] QUA01: 播放状态下 FFT 频谱平滑数组非全零（至少 50 个 bin 值大于 0.02）
+[True] QUA02: 实时频段监测数值中 Bass/Mid/Treble 至少一项大于 5%
+[True] QUA03: 主导频率读数大于 20Hz 且峰值电平 dB 高于 -60
+[True] QUA04: 主画布在 1280x800 视口下渲染宽度不小于 500 像素且高度不小于 350 像素
+[True] QUA05: 核心交互全流程浏览器 console.error 与 pageerror 计数均为 0
+SCORE: 27/27 | ALL_PASS=True

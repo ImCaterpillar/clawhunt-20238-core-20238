@@ -1,0 +1,33 @@
+{
+  "product": "PulseForge Studio",
+  "problem_id": 12454,
+  "criteria": [
+    { "id": "STR01", "description": "题包根目录包含 01_task_and_materials、02_reference_solution、03_acceptance_rubric、04_source_and_license 四个目录" },
+    { "id": "STR02", "description": "scenario_identity.json 存在且 problem_id 为 12454、场景包含音乐可视化" },
+    { "id": "STR03", "description": "01_task_and_materials/brief.md 记录两轮需求演进且长度大于 1500 字符" },
+    { "id": "STR04", "description": "参考成品不引用任何外部 http(s) CDN 脚本或样式资源" },
+    { "id": "LIC01", "description": "04_source_and_license 授权文档明确覆盖 AI 模型训练与改写加工" },
+    { "id": "VIS01", "description": "1280x800 下三栏工作台布局正确呈现（左栏、中央舞台、右栏同时可见）" },
+    { "id": "VIS02", "description": "主 Canvas 非空白渲染（采样像素颜色种类 > 30）" },
+    { "id": "VIS03", "description": "页面背景为深色科技风且主强调色变量随主题切换改变" },
+    { "id": "VIS04", "description": "曲目列表渲染出至少 4 张曲目卡片且默认高亮第一张" },
+    { "id": "VIS05", "description": "中央舞台展示曲目名称与 BPM 元信息徽标" },
+    { "id": "FUN01", "description": "点击播放按钮后 Web Audio 引擎进入 playing=True 状态且按钮图标变为暂停态" },
+    { "id": "FUN02", "description": "播放 1.2 秒后播放进度 position > 0 且时间标签发生更新" },
+    { "id": "FUN03", "description": "再次点击播放按钮或按空格键可暂停，playing=False 且进度停止增长" },
+    { "id": "FUN04", "description": "切换至第 2 首曲目 Crystal Aurora 后舞台标题、卡片 active 态同步更新" },
+    { "id": "FUN05", "description": "切换 4 种可视化模式（radial/bars/wave/particles）后内部 mode 与顶部徽标文案同步变化" },
+    { "id": "FUN06", "description": "切换 3 套配色主题（neon/solar/aurora）后 body data-palette 与渲染器 palette 同步更新" },
+    { "id": "FUN07", "description": "拖动灵敏度滑块至 2.5 后 output 文本显示 2.5 且渲染参数 gain=2.5" },
+    { "id": "FUN08", "description": "拖动发光强度滑块至 45 后渲染参数 glow=45" },
+    { "id": "FUN09", "description": "取消勾选「性能数据浮层」后左下角性能浮层隐藏" },
+    { "id": "FUN10", "description": "点击恢复默认按钮后 gain 恢复 1.4、性能浮层重新显示" },
+    { "id": "FUN11", "description": "调整音量滑块至 30 后 Web Audio master gain 参数目标值更新且 engine.volume=0.3" },
+    { "id": "FUN12", "description": "拖动进度条至 50% 后播放位置偏移至约 16 秒（±3 秒）" },
+    { "id": "QUA01", "description": "播放状态下 FFT 频谱平滑数组非全零（至少 50 个 bin 值大于 0.02）" },
+    { "id": "QUA02", "description": "实时频段监测数值中 Bass/Mid/Treble 至少一项大于 5%" },
+    { "id": "QUA03", "description": "主导频率读数大于 20Hz 且峰值电平 dB 高于 -60" },
+    { "id": "QUA04", "description": "主画布在 1280x800 视口下渲染宽度不小于 500 像素且高度不小于 350 像素" },
+    { "id": "QUA05", "description": "核心交互全流程浏览器 console.error 与 pageerror 计数均为 0" }
+  ]
+}
