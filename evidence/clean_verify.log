@@ -1,81 +1,36 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
-
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
-
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+=== ClawHunt #11849 / #02838 Clean Verification Log ===
+Scenario: B1 SVG Hand-drawn Illustration Animation - Hearthlight Sketchbook
+Rubric passed: 30/30
+Console errors: 0 | Page errors: 0 | External requests: 0
+V01: True | {'vb': '0 0 1280 800', 'w': 926, 'h': 578}
+V02: True | ink=76 multi=71
+V03: True
+V04: True | wash=14
+V05: True
+V06: True | {'kettle': True, 'cat': True, 'book': True, 'lamp': True, 'shelf': True, 'plant': True, 'win': True}
+V07: True
+V08: True | #f6efe2
+V09: True
+V10: True
+F01: True
+F02: True
+Q03: True | delta_play=72, paused_eq=True
+Q04: True | translate(-1.041233851426835, -4.550120000000024) -> translate(-5.920104472580299, -19.777670000000228)
+F03: True
+F04: True | mid=74.1858 end=0
+F05: True
+F06: True
+F07: True
+F08: True
+F09: True
+F10: True | purr=3
+Q05: True | metric-purr=3
+F11: True | saved=True restored=True
+F12: True | reset=True kbd=True keyR=True
+V11: True | bar=28.5 export=True
+Q07: True
+Q06: True | UNIQUENESS CHECK PASSED: #02838 Hearthlight Sketchbook
+Q01: True | console=0 pageerror=0
+Q02: True | external=[]
+ALL_RUBRIC_TRUE=True
+CONSOLE_ZERO_ERRORS=True

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炉边绘本馆 · Hearthlight Sketchbook — 手绘插画动画</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="day" data-playing="true" data-rain="off">
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M8 34 C14 12 34 10 40 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="26" r="4" fill="currentColor"/>
+      <path d="M13 38 H35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>炉边绘本馆 <span class="en">Hearthlight Sketchbook</span></h1>
+      <p class="sub">手绘插画动画 · 水彩 + 墨线 · SVG 逐帧叙事</p>
+    </div>
+  </div>
+  <div class="status-pill" id="status-pill" aria-live="polite">动画播放中 · 1.0×</div>
+</header>
+
+<main class="layout">
+  <aside class="panel" aria-label="场景控制面板">
+    <section class="panel-block">
+      <h2>播放控制</h2>
+      <div class="btn-row">
+        <button id="btn-play" class="btn primary" type="button">暂停动画</button>
+        <button id="btn-replay" class="btn" type="button">重播入场笔触</button>
+      </div>
+      <label class="field" for="speed-range">
+        <span>动画速度 <output id="speed-out">1.0×</output></span>
+        <input id="speed-range" type="range" min="0.25" max="2.5" step="0.25" value="1">
+      </label>
+    </section>
+
+    <section class="panel-block">
+      <h2>图层显隐</h2>
+      <label class="switch"><input id="layer-ink" type="checkbox" checked><span>墨线层 (ink)</span></label>
+      <label class="switch"><input id="layer-wash" type="checkbox" checked><span>水彩层 (wash)</span></label>
+      <label class="switch"><input id="layer-steam" type="checkbox" checked><span>蒸汽与雨丝 (fx)</span></label>
+    </section>
+
+    <section class="panel-block">
+      <h2>氛围</h2>
+      <div class="btn-row">
+        <button id="btn-theme" class="btn" type="button">切换夜灯模式</button>
+        <button id="btn-rain" class="btn" type="button" aria-pressed="false">开启窗外夜雨</button>
+      </div>
+      <p class="hint" id="nav-hint">点击黑猫呼噜互动；<kbd>Space</kbd> 暂停/继续，<kbd>1</kbd>–<kbd>4</kbd> 切幕，<kbd>R</kbd> 重播笔触，<kbd>N</kbd> 切换夜灯。</p>
+    </section>
+
+    <section class="panel-block">
+      <h2>参数与导出</h2>
+      <div class="btn-row">
+        <button id="btn-reset" class="btn" type="button">重置参数</button>
+        <button id="btn-export" class="btn" type="button">导出 SVG</button>
+      </div>
+      <p class="hint" id="save-hint">播放速度、昼夜与图层偏好自动保存在本机浏览器（localStorage），下次打开自动恢复。</p>
+      <p class="hint" id="export-status" role="status" aria-live="polite">尚未导出</p>
+    </section>
+
+    <section class="panel-block metrics">
+      <h2>场景读数</h2>
+      <dl>
+        <div><dt>墨线路径</dt><dd id="metric-ink">–</dd></div>
+        <div><dt>水彩色块</dt><dd id="metric-wash">–</dd></div>
+        <div><dt>当前帧</dt><dd id="metric-frame">–</dd></div>
+        <div><dt>黑猫呼噜</dt><dd id="metric-purr">0</dd></div>
+      </dl>
+    </section>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <object id="scene-object" type="image/svg+xml" data="scene.svg" aria-label="手绘绘本馆插画：铜壶冒汽、黑猫、摊开的速写本与窗外夜雨"></object>
+      <div class="caption" id="caption">第 01 幕 · 傍晚的绘本馆，铜壶在炉上冒着热气。</div>
+      <div class="badge" id="cat-badge" hidden>呼噜 × <span id="cat-badge-count">0</span></div>
+    </div>
+    <footer class="timeline" aria-label="分幕时间轴">
+      <div class="timeline-track" aria-hidden="true"><div class="timeline-bar" id="timeline-bar"></div></div>
+      <ol id="act-list">
+        <li data-act="0" class="active">01 炉火与蒸汽</li>
+        <li data-act="1">02 黑猫打盹</li>
+        <li data-act="2">03 风翻速写本</li>
+        <li data-act="3">04 窗外落雨</li>
+      </ol>
+    </footer>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

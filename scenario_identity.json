@@ -1,0 +1,10 @@
+{
+  "problem_id": "#02838",
+  "platform_order_id": 11849,
+  "scenario_name": "手绘插画动画 · 炉边绘本馆",
+  "product_name": "炉边绘本馆 Hearthlight Sketchbook",
+  "theme_palette": ["#f6efe2", "#3e2b22", "#c96f53", "#5f8a8b", "#f4b942", "#2b2432"],
+  "layout_signature": "左侧 268px 木质纸色控制面板 + 右侧 16:10 内联 SVG 舞台（窗棂/书架/铜壶/黑猫/吊灯/速写本/绿植） + 底部四幕时间轴",
+  "unique_motifs": ["冒蒸汽铜壶", "摇尾巴黑猫呼噜计数", "翻页速写本", "水彩晕染 feDisplacementMap", "铅笔逐笔入场重播", "夜雨窗景"],
+  "uniqueness_statement": "本作品围绕 #02838 / ClawHunt 订单 #11849 独立设计，角色组合（铜壶+黑猫+速写本+吊灯+绘本馆窗台）、色板、构图与四幕交互均为单题专属原创，与其他 B1 场景（房产、迷宫、图表、游戏等）完全不同。"
+}

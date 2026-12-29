@@ -1,0 +1,33 @@
+{
+  "project_name": "炉边绘本馆 Hearthlight Sketchbook",
+  "client_persona": "独立童书插画工作室 / 秋季绘本市集策展组",
+  "commission_code": "#02838-HEARTH",
+  "seed": 2838,
+  "palette": {
+    "paper_day": "#f6efe2",
+    "paper_night": "#2b2432",
+    "ink_day": "#3e2b22",
+    "ink_night": "#f3e6cf",
+    "terracotta": "#c96f53",
+    "sage_teal": "#5f8a8b",
+    "lamp_amber": "#f4b942"
+  },
+  "required_subjects": [
+    "木窗框与窗棂",
+    "窗台书架与彩色书脊",
+    "木柜台",
+    "冒蒸汽的铜壶",
+    "翻开的速写本（可翻页）",
+    "吊灯（暖光光晕与光芒线）",
+    "黑猫（可点击、摇尾巴）",
+    "绿植盆栽",
+    "窗外雨丝（可开关）"
+  ],
+  "acts": [
+    "炉火与蒸汽",
+    "黑猫打盹",
+    "风翻速写本",
+    "窗外落雨"
+  ],
+  "speed_range": { "min": 0.25, "max": 2.5, "step": 0.25, "default": 1.0 }
+}
