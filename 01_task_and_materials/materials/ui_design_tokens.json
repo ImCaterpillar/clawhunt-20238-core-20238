@@ -1,0 +1,14 @@
+{
+  "palette": {
+    "background_deep": "#060b17",
+    "panel_surface": "#0d172a",
+    "accent_cyan": "#38bdf8",
+    "core_amber": "#fbbf24",
+    "portal_violet": "#a78bfa",
+    "exit_green": "#34d399",
+    "text_primary": "#e2e8f0"
+  },
+  "radius_px": { "card": 13, "button": 8, "pill": 999 },
+  "font_stack": "\"Segoe UI\", \"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+  "theme_name": "深空星渊指挥舱（Space Mission Control）"
+}

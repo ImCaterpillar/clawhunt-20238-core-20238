@@ -1,0 +1,12 @@
+{
+  "problem_id": 10197,
+  "original_problem_code": "#01270",
+  "scenario": "迷宫寻路",
+  "task_type": "B1 Visual Coding 网页游戏（困难）",
+  "unique_product_name": "星渊回廊 · Aether Labyrinth",
+  "theme": "深空遗迹迷宫寻路与寻路算法可视化指挥舱",
+  "signature_palette": ["#060b17", "#38bdf8", "#fbbf24", "#a78bfa", "#34d399"],
+  "layout_signature": "三栏深空指挥舱：左种子/算法引擎，中 Canvas 星图与方向控制，右遥测/星核充能/航行日志",
+  "unique_mechanics": ["种子化 braid 环路编织迷宫", "3 枚能量星核解锁出口星门", "成对量子跃迁门带冷却防抖动", "A*/BFS/DFS/Dijkstra 生成器可视化与一键节点扩展基准对比"],
+  "uniqueness_statement": "本作品专为订单 #10197（迷宫寻路 #01270）原创设计，产品名、星核锁门+量子跃迁+算法实验室组合机制与配色布局均为本单专属，不与其他订单复用题包。"
+}

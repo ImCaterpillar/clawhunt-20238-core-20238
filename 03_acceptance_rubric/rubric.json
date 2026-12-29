@@ -1,0 +1,33 @@
+{
+  "rubric_id": "b1-10197-maze-labyrinth-v1",
+  "scenario": "迷宫寻路 Visual Coding 网页游戏（困难 #01270）",
+  "scoring": "每条为布尔判据（是=True/否=False），全部 28 条通过即满分 28/28。score_rubric.py 对静态文件、JS 模块语法/算法逻辑及（可选）Playwright 实测结果进行可重复判定。",
+  "criteria": [
+    { "id": "VIS-01", "dimension": "visual", "description": "页面采用深空主题背景（#060b17 系）与青蓝强调色 #38bdf8，非默认黑白裸页面" },
+    { "id": "VIS-02", "dimension": "visual", "description": "采用三栏指挥舱布局（左种子/算法面板、中央迷宫主舞台、右遥测/星核/日志面板）" },
+    { "id": "VIS-03", "dimension": "visual", "description": "迷宫使用 HTML5 Canvas 渲染并包含图例（探索者/出口星门/能量星核/量子跃迁门/搜索节点）" },
+    { "id": "VIS-04", "dimension": "visual", "description": "提供任务简报弹窗与通关结算弹窗，均含打开与关闭交互逻辑" },
+    { "id": "VIS-05", "dimension": "visual", "description": "提供星核充能槽（Ⅰ/Ⅱ/Ⅲ）与已回收高亮样式 .core-slot.filled" },
+    { "id": "VIS-06", "dimension": "visual", "description": "提供视觉动效（按钮过渡 transition 与弹窗 pop 动画 @keyframes）" },
+    { "id": "FUN-01", "dimension": "function", "description": "支持通过数字输入框指定随机种子并点击生成对应迷宫" },
+    { "id": "FUN-02", "dimension": "function", "description": "支持 15×15、25×25、33×33 三档迷宫规模切换按钮" },
+    { "id": "FUN-03", "dimension": "function", "description": "支持键盘 WASD/方向键移动探索者并具备墙体碰撞阻挡逻辑" },
+    { "id": "FUN-04", "dimension": "function", "description": "提供可点击的方向控制按钮（data-dir 上下左右）触发移动" },
+    { "id": "FUN-05", "dimension": "function", "description": "必须收集全部 3 枚能量星核才能解锁出口，未集齐到出口给出提示且不胜利" },
+    { "id": "FUN-06", "dimension": "function", "description": "实现成对量子跃迁门传送机制且带防连续回弹冷却保护（lastJumpCooldown）" },
+    { "id": "FUN-07", "dimension": "function", "description": "提供战争迷雾开关（toggle-fog）且控制 Canvas 可见性渲染" },
+    { "id": "FUN-08", "dimension": "function", "description": "提供最短路径提示开关（toggle-hint），开启时绘制绿色虚线引导路径" },
+    { "id": "FUN-09", "dimension": "function", "description": "支持重置本局与生成新随机星图按钮" },
+    { "id": "FUN-10", "dimension": "function", "description": "实时维护并展示移动步数、已开拓区域、跃迁次数、路线效率与航行日志" },
+    { "id": "FUN-11", "dimension": "function", "description": "提供 A*、BFS、DFS、Dijkstra 四种寻路算法切换按钮" },
+    { "id": "FUN-12", "dimension": "function", "description": "算法可视化支持连续运行、单步执行、清除覆盖层与 5 档速度滑块" },
+    { "id": "FUN-13", "dimension": "function", "description": "提供一键 A* vs BFS 基准对比按钮并更新对比条形图宽度与数值" },
+    { "id": "QTY-01", "dimension": "quantitative", "description": "对同一 seed 多次调用 generateMaze 产生完全一致的墙体数组、出口与星核坐标（确定性）" },
+    { "id": "QTY-02", "dimension": "quantitative", "description": "25×25 困难迷宫 braid 环路机制使墙体开放度高于完美迷宫，且从起点到出口的最短路径真实存在（步数 > 0）" },
+    { "id": "QTY-03", "dimension": "quantitative", "description": "A*、BFS 与 Dijkstra 在同一地图上求得的起点到出口最短路径步数完全一致" },
+    { "id": "QTY-04", "dimension": "quantitative", "description": "迷宫包含恰好 3 枚能量星核（索引不重复）以及成对配对的量子跃迁门（每对 2 个不同索引）" },
+    { "id": "QTY-05", "dimension": "quantitative", "description": "迷宫所有格子均可达（连通性检查：BFS 可达格数 === w*h）" },
+    { "id": "ENG-01", "dimension": "engineering", "description": "参考成品零外部 CDN/网络脚本/样式依赖（无 http:// 或 https:// 外链 script/link），离线可运行" },
+    { "id": "ENG-02", "dimension": "engineering", "description": "全部原生 ES Module JS 语法有效（通过 node --check 或等效解析）且 Playwright 实测核心交互控制台 0 报错、pageerror 0" }
+  ]
+}
