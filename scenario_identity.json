@@ -1,0 +1,18 @@
+{
+  "problem_id": 12458,
+  "scenario_number": "#03447",
+  "scenario_name": "音乐可视化 (Music Visualization)",
+  "task_type": "B1 Visual Coding 代码生成视频",
+  "difficulty": "hard",
+  "unique_product_name": "PulseForge Studio",
+  "track_title": "Aurora Pulse",
+  "bpm": 124,
+  "primary_colors": ["#00f0ff", "#7b2cff", "#ff6b1a"],
+  "distinctive_features": [
+    "深空霓虹三栏工作台布局（左侧 282px 控制面板 + 16:9 1280x720 主画布 + 底部走带）",
+    "轨道频谱 Orbit / 波形隧道 Wave / 粒子星云 Nebula 三模态 Canvas 渲染",
+    "Web Audio 实时合成 124 BPM Kick/Hat/Saw Bass，无任何外部音频采样",
+    "canvas.captureStream(30) + MediaRecorder 实时渲染导出 4 秒 WebM 视频"
+  ],
+  "authoring_statement": "本作品为本订单与场景 #03447 专属原创，不与其他订单题包重复。"
+}
