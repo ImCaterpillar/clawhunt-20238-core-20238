@@ -1,0 +1,25 @@
+{
+  "problem_id": "#14372",
+  "internal_problem_code": "#05360",
+  "scene": "动效复刻",
+  "category": "B1 Visual Coding 参考设计复刻",
+  "difficulty": "困难",
+  "product_name": "AURELIA / KINETIC STAGE 05360",
+  "brand": "AURELIA KINETICS",
+  "domain": "先锋电子音乐与空间艺术厂牌发布秀主舞台 2600 粒子流场编队与 16 秒关键帧主时间轴动效复刻",
+  "unique_signature": "2600-particle-deterministic-four-form-morph-helix-torus-glyph-supernova-master-timeline-16s-stagger-0.35s-six-keyframes-scrub-camera-bloom-shockwave-console",
+  "theme_colors": {
+    "background": "#07080D",
+    "primary": "#00F0FF",
+    "secondary": "#7B61FF",
+    "accent": "#FF2E93",
+    "warm": "#FFB800"
+  },
+  "layout_features": [
+    "全屏 Canvas 2D 粒子流场舞台（中心无遮挡）",
+    "顶部左/右悬浮 HUD 品牌与实时指标徽章",
+    "左侧形态直达与控制滑块玻璃拟态控制台",
+    "底部 16 秒主时间轴含 6 个关键帧标记点与可拖动 scrub 轨道"
+  ],
+  "original_work_statement": "本作品为本单（#14372 / 客户内部编号 #05360）单题专属原创设计与代码实现，与仓库内或历史任何其它订单场景、布局与产品名均不重复。"
+}
