@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Labyrinth · 星穹迷宫 — 寻路与星髓收集</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true"></div>
+        <div>
+          <h1>AETHER LABYRINTH <span class="cn">星穹迷宫</span></h1>
+          <p class="subtitle">深空遗迹寻路协议 · Procedural Maze &amp; Pathfinding Lab</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <label class="field">
+          <span>随机种子</span>
+          <input id="seedInput" type="text" value="AETHER-1269" maxlength="32" autocomplete="off" />
+        </label>
+        <button id="applySeedBtn" class="btn btn-ghost" type="button">生成种子</button>
+        <button id="randomBtn" class="btn btn-ghost" type="button">随机新迷宫</button>
+        <div class="segmented" role="group" aria-label="难度选择">
+          <button class="seg-btn" data-diff="normal" type="button">标准 21</button>
+          <button class="seg-btn active" data-diff="hard" type="button">困难 31</button>
+          <button class="seg-btn" data-diff="nightmare" type="button">梦魇 41</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="stage-panel">
+        <div class="stage-hud">
+          <div class="hud-chip"><span class="dot dot-cyan"></span>区域 <strong id="gridSizeLabel">31 × 31</strong></div>
+          <div class="hud-chip"><span class="dot dot-amber"></span>星髓碎片 <strong id="shardHud">0 / 3</strong></div>
+          <div class="hud-chip">步数 <strong id="stepsHud">0</strong></div>
+          <div class="hud-chip">用时 <strong id="timeHud">00:00</strong></div>
+          <div id="exitStatus" class="status-pill locked">出口未激活 · 收集星髓</div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="mazeCanvas" width="960" height="760"></canvas>
+          <div class="toast" id="toast"></div>
+          <div class="legend">
+            <span><i class="sw sw-player"></i>探路者</span>
+            <span><i class="sw sw-shard"></i>星髓碎片</span>
+            <span><i class="sw sw-exit"></i>星门出口</span>
+            <span><i class="sw sw-wisp"></i>巡逻哨兵</span>
+            <span><i class="sw sw-hint"></i>最优提示路径</span>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <div class="dpad" aria-label="方向控制">
+            <button class="dpad-btn up" data-dir="up" type="button" aria-label="向上移动">▲</button>
+            <button class="dpad-btn left" data-dir="left" type="button" aria-label="向左移动">◀</button>
+            <button class="dpad-btn center" id="hintBtn" type="button" title="显示通往目标的最优路径">✦<small id="hintCount">3</small></button>
+            <button class="dpad-btn right" data-dir="right" type="button" aria-label="向右移动">▶</button>
+            <button class="dpad-btn down" data-dir="down" type="button" aria-label="向下移动">▼</button>
+          </div>
+          <div class="control-notes">
+            <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或 <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> 移动 · 支持长按连走</p>
+            <p>出口需集齐 <strong>3 枚星髓碎片</strong> 方可解锁；避开往返巡逻的<strong>哨兵光灵</strong>，触碰将被折跃回起点并 +5 步惩罚。</p>
+          </div>
+          <div class="quick-actions">
+            <button id="fogToggle" class="btn btn-toggle active" type="button">战争迷雾：开</button>
+            <button id="minimapToggle" class="btn btn-toggle active" type="button">小地图：开</button>
+            <button id="resetPosBtn" class="btn btn-ghost" type="button">重置位置</button>
+          </div>
+        </div>
+
+        <div class="minimap-card" id="minimapCard">
+          <div class="minimap-head">探索雷达 · <span id="exploredPct">0%</span> 已探索</div>
+          <canvas id="minimapCanvas" width="180" height="180"></canvas>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card solver-card">
+          <div class="card-title">
+            <h2>寻路算法实验室</h2>
+            <span class="badge">Pathfinding Lab</span>
+          </div>
+          <p class="card-desc">在真实迷宫拓扑上运行搜索算法，观察前沿扩散与最优/搜索路径绘制。</p>
+          <div class="algo-tabs" role="tablist">
+            <button class="algo-btn active" data-algo="bfs" type="button">BFS 广度优先</button>
+            <button class="algo-btn" data-algo="dfs" type="button">DFS 深度优先</button>
+            <button class="algo-btn" data-algo="astar" type="button">A* 启发搜索</button>
+          </div>
+          <div class="solver-controls">
+            <button id="runSolverBtn" class="btn btn-primary" type="button">▶ 运行演示</button>
+            <button id="stepSolverBtn" class="btn btn-ghost" type="button">单步推进</button>
+            <button id="clearSolverBtn" class="btn btn-ghost" type="button">清除覆盖</button>
+          </div>
+          <label class="speed-row">演示速度 <input id="speedRange" type="range" min="1" max="10" value="6" /><span id="speedLabel">6x</span></label>
+          <div class="algo-stats">
+            <div><span>算法模式</span><strong id="statAlgo">BFS</strong></div>
+            <div><span>访问节点</span><strong id="statVisited">0</strong></div>
+            <div><span>路径长度</span><strong id="statPath">0</strong></div>
+            <div><span>计算耗时</span><strong id="statTime">0.00 ms</strong></div>
+          </div>
+          <p class="algo-note" id="algoNote">目标：从当前位置自动寻路至 <strong>最近的未收集星髓</strong>（全部集齐后寻路至出口）。BFS 保证最少步数。</p>
+        </section>
+
+        <section class="card mission-card">
+          <div class="card-title"><h2>星髓碎片信标</h2><span class="badge violet" id="solverStatusBadge">探索中</span></div>
+          <ul class="shard-list" id="shardList"></ul>
+        </section>
+
+        <section class="card log-card">
+          <div class="card-title"><h2>航行日志</h2><button id="clearLogBtn" class="link-btn" type="button">清空</button></div>
+          <ul id="eventLog" class="event-log"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+    <div class="modal">
+      <div class="win-emblem">✦</div>
+      <h2 id="winTitle">星门跃迁成功</h2>
+      <p class="win-sub">你已完成本次星穹迷宫探索协议</p>
+      <div class="rank-badge" id="winRank">S</div>
+      <div class="win-grid">
+        <div><span>通关用时</span><strong id="winTime">00:00</strong></div>
+        <div><span>总步数</span><strong id="winSteps">0</strong></div>
+        <div><span>理论最短参考</span><strong id="winOptimal">0</strong></div>
+        <div><span>寻路效率</span><strong id="winEfficiency">100%</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="playAgainBtn" class="btn btn-primary" type="button">再来一局（新种子）</button>
+        <button id="replaySameBtn" class="btn btn-ghost" type="button">重跑当前迷宫</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

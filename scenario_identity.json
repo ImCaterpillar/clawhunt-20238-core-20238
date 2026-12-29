@@ -1,0 +1,9 @@
+{
+  "problem_id": "#01269",
+  "clawhunt_order_id": 10196,
+  "scenario_name": "迷宫寻路 · Visual Coding 网页游戏（科幻星髓收集 + 寻路算法实验室）",
+  "product_name": "Aether Labyrinth · 星穹迷宫",
+  "theme_colors": {"background": "#070b14", "primary_cyan": "#38bdf8", "accent_violet": "#a78bfa", "shard_amber": "#fbbf24"},
+  "layout_signature": "Left canvas stage with fog-of-war lighting + right glassmorphism sidebar containing mission HUD, minimap and BFS/DFS/A* solver lab",
+  "unique_marker": "CLAWHUNT-10196-B1-MAZE-AETHER"
+}

@@ -1,0 +1,15 @@
+{
+  "seed": "AETHER-1269",
+  "width": 31,
+  "height": 31,
+  "braid_ratio": 0.08,
+  "shards_required": 3,
+  "start": [1, 1],
+  "exit_rule": "farthest odd cell from start via BFS",
+  "shard_rule": "3 mutually distant dead-end or corridor cells at BFS distance >= 12 from start and exit",
+  "difficulties": {
+    "normal": {"width": 21, "height": 21, "wisps": 2},
+    "hard": {"width": 31, "height": 31, "wisps": 4},
+    "nightmare": {"width": 41, "height": 41, "wisps": 6}
+  }
+}
