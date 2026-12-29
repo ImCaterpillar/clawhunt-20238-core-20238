@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栖庭 Qianting · 房产中介选房与客需匹配工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="#C58B3C"/>
+        <path d="M9 20 L20 10 L31 20" stroke="#16382D" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M13 18 V30 H27 V18" stroke="#16382D" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div><h1>栖庭 Qianting</h1><p>房产中介选房与客需匹配工作台 · #00344</p></div>
+    </div>
+    <div class="top-search">
+      <span class="search-icon">⌕</span>
+      <input type="search" id="search-input" placeholder="搜索小区、标题或房源编号…  快捷键 /" aria-label="搜索房源">
+      <kbd>/</kbd>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-top-toggle" id="btn-fav-only" data-testid="fav-only">★ 只看收藏 <span id="fav-count-pill">0</span></button>
+      <button class="btn btn-top-ghost" id="btn-open-import">导入</button>
+      <button class="btn btn-gold" id="btn-export-csv" data-testid="export-csv">导出 CSV</button>
+      <button class="btn btn-top-ghost" id="btn-export-json">导出 JSON</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <section class="side-section">
+        <h3>客户匹配模式 <span class="hint-dot" title="选择客户后按预算/区位/户型/通勤打分">i</span></h3>
+        <label class="field-label" for="client-select">目标客户画像</label>
+        <select id="client-select" data-testid="client-select"><option value="">不启用 · 通用选房模式</option></select>
+        <div id="client-summary" class="client-summary">选择客户后开启 0–100 匹配度打分与排序。</div>
+      </section>
+      <section class="side-section">
+        <h3>多维房源筛选</h3>
+        <label class="field-label">业务类型</label>
+        <div class="chip-group" id="biz-chips">
+          <button class="chip active" data-biz="all">全部</button>
+          <button class="chip" data-biz="resale">二手房</button>
+          <button class="chip" data-biz="new">新房</button>
+          <button class="chip" data-biz="rent">租赁</button>
+        </div>
+        <label class="field-label" for="district-select">城区</label>
+        <select id="district-select">
+          <option value="all">全部城区</option>
+          <option value="滨江区">滨江区</option><option value="西湖区">西湖区</option>
+          <option value="拱墅区">拱墅区</option><option value="上城区">上城区</option>
+          <option value="余杭区">余杭区</option><option value="萧山区">萧山区</option>
+        </select>
+        <label class="field-label">室数</label>
+        <div class="chip-group" id="room-chips">
+          <button class="chip active" data-rooms="all">不限</button>
+          <button class="chip" data-rooms="1">1室</button>
+          <button class="chip" data-rooms="2">2室</button>
+          <button class="chip" data-rooms="3">3室</button>
+          <button class="chip" data-rooms="4+">4室+</button>
+        </div>
+        <label class="field-label">价格区间 <span id="price-hint">（万元）</span></label>
+        <div class="range-inputs">
+          <input type="number" id="price-min" placeholder="最低" min="0">
+          <span>—</span>
+          <input type="number" id="price-max" placeholder="最高" min="0">
+        </div>
+        <label class="field-label" for="subway-select">地铁距离上限</label>
+        <select id="subway-select">
+          <option value="all">不限距离</option>
+          <option value="500">500 米内</option><option value="800">800 米内</option>
+          <option value="1200">1200 米内</option><option value="2000">2000 米内</option>
+        </select>
+        <label class="field-label" for="tag-select">特色标签</label>
+        <select id="tag-select">
+          <option value="all">全部标签</option><option value="近地铁">近地铁</option>
+          <option value="电梯房">电梯房</option><option value="南北通透">南北通透</option>
+          <option value="拎包入住">拎包入住</option><option value="满五唯一">满五唯一</option>
+          <option value="学区房">学区房</option><option value="业主急售">业主急售</option>
+        </select>
+        <button class="btn btn-outline btn-block" id="btn-reset-filters">重置全部筛选</button>
+      </section>
+      <section class="side-section shortcuts-card">
+        <h3>键盘快捷键</h3>
+        <p><kbd>/</kbd> 聚焦搜索　<kbd>Esc</kbd> 关闭面板</p>
+        <p><kbd>1</kbd> 卡片　<kbd>2</kbd> 表格　<kbd>3</kbd> 看板</p>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <section class="kpi-row" id="kpi-row">
+        <div class="kpi-card"><div class="kpi-label">当前筛选房源</div><div class="kpi-value" id="kpi-count">0</div><div class="kpi-sub" id="kpi-total-sub">共 48 套底仓</div></div>
+        <div class="kpi-card"><div class="kpi-label" id="kpi-avg-label">买卖平均挂牌单价</div><div class="kpi-value" id="kpi-avg">—</div><div class="kpi-sub">元/㎡（不含租赁）</div></div>
+        <div class="kpi-card"><div class="kpi-label" id="kpi-third-label">平均客需匹配度</div><div class="kpi-value" id="kpi-match">—</div><div class="kpi-sub" id="kpi-third-sub">未启用客户模式时显示急售占比</div></div>
+        <div class="kpi-card kpi-gold"><div class="kpi-label">我的收藏与对比篮</div><div class="kpi-value"><span id="kpi-fav">0</span><small> / </small><span id="kpi-cmp">0</span></div><div class="kpi-sub">收藏套数 / 对比篮（上限 4 套）</div></div>
+      </section>
+
+      <section class="charts-row">
+        <div class="panel chart-panel"><div class="panel-head"><h3>各城区挂牌均价对比</h3><span class="panel-note">点击柱子可筛选城区</span></div><div id="chart-district"></div></div>
+        <div class="panel chart-panel"><div class="panel-head"><h3>房源状态分布</h3></div><div id="chart-status"></div></div>
+        <div class="panel chart-panel"><div class="panel-head"><h3>价格 - 面积分布</h3><span class="panel-note">点击圆点查看详情</span></div><div id="chart-scatter"></div></div>
+      </section>
+
+      <section class="list-toolbar panel">
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" data-view="card" data-testid="view-card">▦ 卡片视图</button>
+          <button class="view-tab" data-view="table" data-testid="view-table">☰ 表格视图</button>
+          <button class="view-tab" data-view="kanban" data-testid="view-kanban">▤ 经纪人看板</button>
+        </div>
+        <div class="toolbar-right">
+          <span class="result-count" id="result-count">共 0 套</span>
+          <select id="sort-select" data-testid="sort-select" aria-label="排序方式">
+            <option value="featured">综合推荐</option><option value="match">匹配分优先</option>
+            <option value="price">价格</option><option value="unit">单价</option>
+            <option value="area">面积</option><option value="subway">地铁距离</option><option value="views">关注度</option>
+          </select>
+          <button class="btn btn-sm btn-outline" id="btn-sort-dir" title="切换升降序">降序 ↓</button>
+        </div>
+      </section>
+
+      <section id="listings-container" class="listings-container" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <!-- 详情抽屉 -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="detail-drawer" data-testid="detail-drawer" aria-label="房源详情抽屉" hidden></aside>
+
+  <!-- 对比浮条与对比弹窗 -->
+  <div class="compare-bar" id="compare-bar" hidden>
+    <div class="compare-chips" id="compare-chips"></div>
+    <div class="compare-bar-actions">
+      <button class="btn btn-sm btn-outline" id="btn-clear-compare">清空</button>
+      <button class="btn btn-sm btn-gold" id="btn-open-compare" data-testid="open-compare">并排对比</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="compare-modal" hidden>
+    <div class="modal modal-wide">
+      <div class="modal-head"><h3>多房源并排对比</h3><button class="icon-btn" id="btn-close-compare">✕</button></div>
+      <div id="compare-content"></div>
+    </div>
+  </div>
+
+  <!-- 数据导入弹窗 -->
+  <div class="modal-backdrop" id="import-modal" hidden>
+    <div class="modal">
+      <div class="modal-head"><h3>导入房源数据（JSON）</h3><button class="icon-btn" id="btn-close-import">✕</button></div>
+      <p class="modal-desc">支持上传 JSON 文件或直接粘贴 JSON 数组。导入记录将与本地底仓合并并持久化保存；格式错误会给出具体提示且不会污染原数据。</p>
+      <div class="import-file-row"><input type="file" id="import-file" accept=".json,application/json"><button class="btn btn-sm btn-outline" id="btn-load-sample">填入示例 JSON</button></div>
+      <textarea id="import-textarea" rows="8" placeholder='[{"id":"IMP-001","title":"示例房源","district":"滨江区","biz_type":"resale","rooms":3,"area_sqm":110,"price_wan":500}]'></textarea>
+      <div class="import-msg" id="import-msg"></div>
+      <div class="modal-foot"><button class="btn btn-outline" id="btn-cancel-import">取消</button><button class="btn btn-primary" id="btn-submit-import" data-testid="submit-import">校验并导入</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data/bundle.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
-MIT License (with Explicit AI Training, Evaluation, and Derivative Works Authorization)
+MIT License
 
-Copyright (c) 2026 ClawHunt B5 Benchmark Contributors
+Copyright (c) 2026 ClawHunt Order #8626 — Qianting Real Estate Workbench Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -11,16 +11,6 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
-
-ADDITIONAL GRANT: The authors and rights holders explicitly authorize the use,
-reproduction, and modification of the Software (code, specifications, tests,
-and generated solutions) for artificial intelligence model training,
-fine-tuning, reinforcement learning, benchmark construction, and automated
-evaluation purposes, without restriction on derivative works.
-
-Source provenance: 100% originally authored for this benchmark task by senior
-engineers; no third-party proprietary code, production datasets, credentials,
-or personal information are included.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

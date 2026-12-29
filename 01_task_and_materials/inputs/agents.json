@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AG01",
+    "name": "林知夏",
+    "title": "资深置业顾问",
+    "district": "滨江区",
+    "deals": 34,
+    "rating": 4.9
+  },
+  {
+    "id": "AG02",
+    "name": "周予安",
+    "title": "豪宅经纪专家",
+    "district": "西湖区",
+    "deals": 41,
+    "rating": 4.95
+  },
+  {
+    "id": "AG03",
+    "name": "陈牧野",
+    "title": "片区店长",
+    "district": "拱墅区",
+    "deals": 52,
+    "rating": 4.88
+  },
+  {
+    "id": "AG04",
+    "name": "苏晚晴",
+    "title": "置业顾问",
+    "district": "上城区",
+    "deals": 27,
+    "rating": 4.82
+  },
+  {
+    "id": "AG05",
+    "name": "何景行",
+    "title": "新房渠道经理",
+    "district": "余杭区",
+    "deals": 46,
+    "rating": 4.91
+  },
+  {
+    "id": "AG06",
+    "name": "沈南乔",
+    "title": "租赁业务主管",
+    "district": "萧山区",
+    "deals": 63,
+    "rating": 4.87
+  }
+]

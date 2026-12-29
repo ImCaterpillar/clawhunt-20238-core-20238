@@ -1,0 +1,24 @@
+{
+  "seed": 20268626,
+  "scenario_id": "#00344",
+  "problem_id": 8626,
+  "generated_by": "01_task_and_materials/generate_seed.py",
+  "listing_count": 48,
+  "districts": [
+    "滨江区",
+    "西湖区",
+    "拱墅区",
+    "上城区",
+    "余杭区",
+    "萧山区"
+  ],
+  "district_base_unit": {
+    "滨江区": 46500,
+    "西湖区": 52800,
+    "拱墅区": 39800,
+    "上城区": 48600,
+    "余杭区": 31200,
+    "萧山区": 28500
+  },
+  "note": "All listings, people and metrics are synthetic and do not correspond to real properties or individuals."
+}

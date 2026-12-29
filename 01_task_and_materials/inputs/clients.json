@@ -1,0 +1,114 @@
+[
+  {
+    "id": "C01",
+    "name": "张先生（改善置换）",
+    "purpose": "buy",
+    "budget_max_wan": 780,
+    "districts": [
+      "滨江区",
+      "西湖区"
+    ],
+    "min_rooms": 3,
+    "min_area": 105,
+    "max_subway_m": 1000,
+    "decor_pref": "精装修"
+  },
+  {
+    "id": "C02",
+    "name": "刘女士（学区刚需）",
+    "purpose": "buy",
+    "budget_max_wan": 460,
+    "districts": [
+      "西湖区",
+      "拱墅区"
+    ],
+    "min_rooms": 2,
+    "min_area": 70,
+    "max_subway_m": 1200,
+    "decor_pref": "不限"
+  },
+  {
+    "id": "C03",
+    "name": "王先生（首套婚房）",
+    "purpose": "buy",
+    "budget_max_wan": 350,
+    "districts": [
+      "余杭区",
+      "萧山区"
+    ],
+    "min_rooms": 2,
+    "min_area": 80,
+    "max_subway_m": 800,
+    "decor_pref": "精装修"
+  },
+  {
+    "id": "C04",
+    "name": "赵女士（资产配置）",
+    "purpose": "buy",
+    "budget_max_wan": 1200,
+    "districts": [
+      "上城区",
+      "滨江区"
+    ],
+    "min_rooms": 4,
+    "min_area": 150,
+    "max_subway_m": 2000,
+    "decor_pref": "豪华装修"
+  },
+  {
+    "id": "C05",
+    "name": "孙先生（互联网通勤）",
+    "purpose": "rent",
+    "budget_max_wan": 0.85,
+    "districts": [
+      "滨江区",
+      "余杭区"
+    ],
+    "min_rooms": 1,
+    "min_area": 45,
+    "max_subway_m": 600,
+    "decor_pref": "精装修"
+  },
+  {
+    "id": "C06",
+    "name": "钱女士（家庭整租）",
+    "purpose": "rent",
+    "budget_max_wan": 1.2,
+    "districts": [
+      "萧山区",
+      "上城区"
+    ],
+    "min_rooms": 3,
+    "min_area": 95,
+    "max_subway_m": 1200,
+    "decor_pref": "不限"
+  },
+  {
+    "id": "C07",
+    "name": "吴先生（老城改善）",
+    "purpose": "buy",
+    "budget_max_wan": 620,
+    "districts": [
+      "拱墅区",
+      "上城区"
+    ],
+    "min_rooms": 3,
+    "min_area": 95,
+    "max_subway_m": 1500,
+    "decor_pref": "不限"
+  },
+  {
+    "id": "C08",
+    "name": "郑女士（地铁小户）",
+    "purpose": "rent",
+    "budget_max_wan": 0.55,
+    "districts": [
+      "拱墅区",
+      "余杭区"
+    ],
+    "min_rooms": 1,
+    "min_area": 35,
+    "max_subway_m": 500,
+    "decor_pref": "精装修"
+  }
+]

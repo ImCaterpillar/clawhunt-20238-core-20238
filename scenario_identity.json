@@ -1,0 +1,27 @@
+{
+  "problem_id": 8626,
+  "problem_ref": "#8626",
+  "scenario_id": "#00344",
+  "scenario_key": "real-estate-brokerage-qianting-00344",
+  "scenario_name": "房产中介 · 门店智能选房与客需匹配工作台",
+  "task_type": "B1 Visual Coding 网站开发",
+  "difficulty": "hard",
+  "product_name": "栖庭 Qianting 房产中介选房与客需匹配工作台",
+  "unique_features": {
+    "theme": "深墨绿 (#16382D / #0E261E) + 暖米白纸感 (#F5F2EB / #FBF9F4) + 铜金价格强调 (#C58B3C)",
+    "layout_signature": "顶部品牌栏(搜索+收藏开关+导入+导出CSV/JSON)；左侧客户画像匹配与多维筛选侧栏；右侧4 KPI卡+3联SVG图表(城区均价柱状/状态Donut/价格面积散点)+三视图(卡片/表格/经纪人看板)；右侧详情抽屉含SVG户型图+议价佣金滑块+状态流转+跟进时间线",
+    "exclusive_domain_mechanics": [
+      "四维客需匹配分（预算40+区位20+户型面积20+通勤品质20，超预算15%以外预算项归零，地铁1.5倍容忍带线性折半）",
+      "租赁与买卖双口径价格（元/月 vs 万元，半月租金佣金 vs 1.5%-2.5%买卖佣金率）",
+      "议价滑块0%-8%联动折后价/节省额/佣金并持久化到跟进时间线；最多4套房源并排对比篮"
+    ],
+    "synthetic_seed": 20268626,
+    "districts": ["滨江区", "西湖区", "拱墅区", "上城区", "余杭区", "萧山区"],
+    "listing_count": 48,
+    "rental_count": 12,
+    "agent_count": 6,
+    "client_profile_count": 8,
+    "rubric_rule_count": 32
+  },
+  "declaration": "本作品为订单 #8626（客户场景 #00344 房产中介·Visual Coding 网站开发·困难）专属原创设计与实现，产品名「栖庭 Qianting」、墨绿铜金视觉体系、客需匹配公式与数据结构均为本题独立定制，不与其它订单复用。"
+}

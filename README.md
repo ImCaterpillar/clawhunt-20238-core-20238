@@ -1,39 +1,78 @@
-# B5 微信小程序性能优化评测题包（异步竞态治理 + setData 合并）
+# ClawHunt #8626 · 房产中介 Visual Coding 网站开发题包（困难 · 客户场景 #00344）
 
-本仓库是一道完整的「微信小程序·性能优化」工程评测题包，纯自研、零外部 npm 依赖，开箱即可离线复验。
+**参考成品产品名**：栖庭 Qianting · 房产中介选房与客需匹配工作台
+**题包规格**：完整四部分同仓库交付；纯原生 HTML5 + CSS3 + 模块化 JavaScript（6 个核心源码文件合计 **1388 行**）；零外部 CDN / 零在线 API / 零 npm 依赖；支持完全断网本地 HTTP 运行。
 
-## 目录结构
-- `TASK.md`：题面说明、病灶背景、功能与性能验收契约。
-- `workspace/`：初始微信小程序工程（含 `Page`/`setData` 业务代码、WXML、模拟接口、纯函数 selector），保留 2 类真实病灶（乱序响应覆盖新数据、setData 碎片化）。
-- `solution/reference.patch`：参考解（单调递增请求序号 `_reqSeq` 丢弃过期响应 + 合并 setData）。
-- `solution/alternative.patch`：第二独立实现（不透明请求 token 身份比对 + 统一 `buildViewPatch` 视图补丁构建器），实现方式不同但同样满分通过。
-- `solution/make_patches.py`：用 Python `difflib.unified_diff` 生成标准 `a/workspace/... b/workspace/...` 相对路径补丁的脚本。
-- `verifier/wx_simulator.js`：零依赖微信小程序运行时沙箱，支持 `Page(opts)` 注册、`onLoad` 生命周期、路径 key（如 `orders[0].title`）的 `setData` 合并与视图快照、`setData` 调用计数统计。
-- `verifier/run_all.js`：独立验收脚本，覆盖初始渲染正确性、loading 状态机、刷新 setData 合并上限（≤2）、跨 Tab 乱序竞态、同 Tab 重叠请求不回退、冗余 Tab 点击无操作、空数据边界纯函数契约等 14 项断言。支持 `WORKSPACE_DIR` 环境变量指定被测目录（默认 `../workspace`）。
-- `verifier/mutants.js`：13 个变异体（去序号校验、硬编码空列表、拆散 setData、删守卫、改错状态文案、破坏 selector 计算等），验证全部被拒绝。
-- `evidence/clean_verify.log` 与 `evidence/*.png`：真实本地运行日志与结果图。
-- `Dockerfile`：`node:20-alpine` 离线运行镜像。
+---
 
-## 快速复验（本地，无需 npm install）
+## 一、四部分目录与订单 5 条验收标准对照
+
+| 目录 / 文件 | 内容说明 |
+| --- | --- |
+| `01_task_and_materials/` | **第 1 部分：原始需求与输入素材** —— `brief.md`（三轮真实委托需求演进：基础房源工作台 → 客源匹配与性价比图表 → 议价测算与对比篮）、`DATA_DICTIONARY.md`、`reference_wireframe.svg` 参考布局线框图、`inputs/`（48 套房源 `listings.json`、6 经纪人 `agents.json`、8 客户画像 `clients.json`、`dataset_meta.json`）与固定种子 `20268626` 的可复现脚本 `generate_seed.py` |
+| `02_reference_solution/` | **第 3 部分：参考成品** —— 完整可离线运行的原生 HTML5/CSS/模块化 JS（`index.html`、`styles.css`、`js/app.js`、`js/store.js`、`js/charts.js`、`js/views.js`、`data/bundle.js`）与运行说明 `README.md` |
+| `03_acceptance_rubric/` | **第 4 部分：验收 Rubric** —— `rubric.json`（**32 条严格「是/否」布尔判据**：视觉 V01–V08、功能 F01–F16、定量 Q01–Q08）与 `score_rubric.py`（Playwright Chromium 无头真实点击交互 + 独立 Python 定量公式交叉比对） |
+| `04_source_and_license/` | **素材来源与授权说明** —— `PROVENANCE_AND_LICENSE.md`（MIT License、100% 原创代码与内联 SVG、种子合成数据无隐私无凭证、明确授权覆盖 AI 训练与评测并允许改写加工）、`LICENSE`（MIT 全文） |
+| `scenario_identity.json` & `verify_uniqueness.py` | **单题专属身份标识与唯一性校验**（验收第 5 条：`problem_id=8626`、`scenario_id="#00344"`、专属产品名「栖庭 Qianting」、墨绿铜金视觉签名、专属匹配公式与种子） |
+| `evidence/` | **真实无头浏览器实测证据**：6 张 1280×800 PNG 高清截图（每张 >130KB）+ `clean_verify.log`（32/32 全 True、0 console error、0 pageerror）+ `rubric_results.json` |
+
+### 验收标准 5 条逐条满足情况
+1. **原始需求、输入素材、参考成品、rubric 四部分齐全，放一个目录/仓库**：见 `01_` ~ `04_` 四个一级目录及完整清单。
+2. **参考成品能在干净环境启动运行，与原始需求逐条对应，达可交付水准**：`python -m http.server` 即可离线运行，完整实现三轮 brief 全部 12 项功能与墨绿铜金高端地产视觉体系，核心代码 1388 行。
+3. **rubric 对视觉、功能、定量结果各有可判定（是/否）达标条件**：32 条布尔判据覆盖三类；定量项（匹配分、KPI 均价、筛选计数、折后议价等）由 `score_rubric.py` 内置的独立纯 Python 实现直接读取 `inputs/` 原始 JSON 复算并与 DOM 实际值比对。
+4. **附素材来源与授权说明（覆盖训练并允许改写）**：见 `04_source_and_license/PROVENANCE_AND_LICENSE.md` 与 MIT 全文 `LICENSE`。
+5. **属指定场景与题型，不与其他单重复**：`scenario_identity.json` + `verify_uniqueness.py`（10 项专属校验）确保本题身份唯一。
+
+---
+
+## 二、一键启动与离线验证命令
+
+### 1. 启动参考成品（无需联网）
 ```bash
-# 1. 初始未修复工程：预期退出码 1（FAIL）
-node verifier/run_all.js
-
-# 2. 干净副本打参考解补丁：预期退出码 0（PASS 14/14）
-cp -r workspace /tmp/ws-ref && git apply --directory=/ /dev/null 2>/dev/null || true
-# 在干净仓库根目录执行：
-git apply solution/reference.patch
-node verifier/run_all.js
-
-# 3. 验证第二实现 alternative.patch：同样退出码 0
-# 4. 运行变异测试：预期 13/13 rejected，退出码 0
-node verifier/mutants.js
+cd 02_reference_solution
+python -m http.server 8765
+# 打开 http://127.0.0.1:8765/index.html
 ```
-也可使用 `WORKSPACE_DIR=/abs/path/workspace node verifier/run_all.js` 在不修改当前目录的情况下测试任意候选实现。
 
-## 验收标准对应关系
-1. **完整性**：`TASK.md` + 初始 `workspace/` + 两份不同正确实现的 patch + 独立 `verifier/` 全部齐备。
-2. **环境独立稳定复现**：纯 Node.js（20+，本地 Node 24 实测）零第三方依赖，支持 Docker `node:20-alpine` 及 `--network none` 离线复现。
-3. **独立复核、覆盖功能/回归/性能/交互**：模拟器捕获真实 `setData` 调用序列与异步乱序响应，既断言功能与统计数据，也断言 setData 性能预算与 Tab 交互。
-4. **反作弊与多解兼容**：13 个变异体全被拒；`reference.patch`（序号守卫）与 `alternative.patch`（token 身份守卫 + 视图补丁构建函数）结构不同却均 14/14 通过。
-5. **来源与授权**：全部代码与测试为本题原创自研，采用 MIT License 发布，并明确授权用于 AI 模型训练、评测与改写加工（详见 `LICENSE`）。不含任何真实生产数据、个人隐私或有效凭证。
+### 2. 一键运行 32 项 Rubric 自动评分并重新生成证据（在仓库根目录运行）
+```bash
+python -X utf8 score_rubric.py
+# 或带日志与截图输出：
+python -X utf8 03_acceptance_rubric/score_rubric.py --capture --log evidence/clean_verify.log
+```
+退出码为 `0` 即代表 32 条判据全部判为 `True`。脚本全程使用 `headless=True` Chromium，不弹窗、不联网。
+
+### 3. 场景唯一性与数据可复现自检
+```bash
+python -X utf8 verify_uniqueness.py
+python -X utf8 01_task_and_materials/generate_seed.py
+```
+
+---
+
+## 三、交互功能清单（均可人工点击或自动测试复现）
+
+1. **数据规模**：48 套合成房源（买卖 36 套：二手房/新房；租赁 12 套），6 大城区、4 种状态全覆盖。
+2. **搜索与多维筛选**：关键词（小区/标题/编号/城区）、业务类型 Chip、城区下拉、室数 Chip、价格区间（买卖按万元、租赁自动切换元/月口径）、地铁距离上限、特色标签、只看收藏。
+3. **排序**：综合推荐、匹配分、价格、单价、面积、地铁距离、关注度，支持升序/降序切换。
+4. **三种视图**：卡片（参数化 SVG 建筑插画）、紧凑表格、按 6 位经纪人分栏的聚合看板。
+5. **详情抽屉**：SVG 户型平面图、8 项规格栅格、0–8% 议价滑块实时联动折后价/节省额/预估佣金、一键保存议价方案至跟进、4 档状态流转按钮、跟进备注添加。
+6. **客源匹配模式**：下拉选择 8 组客户画像后，按「预算40+区位20+户型面积20+通勤品质20」计算 0–100 分并显示彩色徽标，KPI 与 CSV 同步展示匹配分。
+7. **SVG 数据图表**：城区挂牌均价横向柱状图（点击柱子直接筛选该城区）、房源状态 Donut 图、价格-面积散点图（点击圆点打开详情）。
+8. **收藏与并排对比**：星标收藏 + 顶部「只看收藏」；勾选「对比」（上限 4 套，超出有 Toast 提示）弹出底部浮条与并排对比弹窗。
+9. **持久化**：筛选条件、视图模式、收藏、对比篮、状态覆盖、跟进备注、议价记录及导入的房源全部存入 `localStorage`，刷新后完整恢复。
+10. **导入/导出**：支持文件选择或粘贴 JSON（带字段级错误提示，非法数据不污染原仓库），导出当前筛选结果为带 UTF-8 BOM 的 CSV（Excel 直接可读）与 JSON。
+11. **键盘与边界状态**：`/` 聚焦搜索、`Esc` 关闭抽屉/弹窗、`1/2/3` 切视图；零结果展示专属 SVG 空状态插画与一键重置按钮。
+
+## 四、本机实测结论摘要（`evidence/clean_verify.log`）
+- Rubric：**32 / 32 True**（视觉 8/8、功能 16/16、定量 8/8）
+- 未捕获 `pageerror`：**0**；`console.error`：**0**
+- 6 张 1280×800 证据截图：
+  - `01_overview_card_dashboard.png`：默认卡片全景（KPI + 3 图表 + 卡片栅格）
+  - `02_client_match_mode.png`：客户画像匹配模式与匹配分排序
+  - `03_agent_kanban_board.png`：6 位经纪人分栏聚合看板
+  - `04_compare_modal.png`：多房源并排对比弹窗
+  - `05_detail_drawer_bargain.png`：详情抽屉（户型图 + 议价 5% 测算 + 状态流转）
+  - `06_rubric_score_report.png`：32 项 Rubric 全 PASS 报告卡
+
+授权：MIT License（见 `LICENSE` 与 `04_source_and_license/`），覆盖 AI 训练、评测与改写加工。

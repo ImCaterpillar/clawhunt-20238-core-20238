@@ -1,81 +1,44 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+=== Qianting (#00344 / Order #8626) Automated Rubric Verification ===
+Timestamp: 2026-12-29 14:04:23 (Playwright Chromium headless=True, viewport 1280x800)
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+[Visual (V01-V08)]
+  V01 = True  | 顶栏采用深墨绿渐变（#16382D / #0E261E 色值定义）且产品品牌「栖庭 Qianting」与专属标识可见
+  V02 = True  | 卡片、KPI、面板与按钮使用统一 CSS 自定义属性设计系统（:root 变量数 >= 20）与多层柔和阴影
+  V03 = True  | 默认卡片视图展示原创内联 SVG 建筑插画、业务类型徽标、状态徽标、标签与铜金价格强调
+  V04 = True  | 4 个 KPI 指标卡同排展示且数值与当前筛选结果实时一致
+  V05 = True  | 包含 3 个 SVG 数据图表：城区均价横向柱状图（6 根柱条）、状态分布环形图（stroke-dasharray 圆弧）与价格-面积散点图
+  V06 = True  | 详情抽屉展示原创 SVG 户型平面示意图（含客厅/主卧/厨房/阳台分区文字）与 8 项规格栅格
+  V07 = True  | 空筛选结果时展示专业 SVG 空状态插画、说明文案与「一键重置筛选条件」按钮
+  V08 = True  | 页面零外部 CDN/字体/图片/在线 API 引用（HTML/CSS/JS 源码无 http:// 或 https:// 外链资源）
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+[Functional (F01-F16)]
+  F01 = True  | 内置房源不少于 40 条，覆盖二手房、新房、租赁三类业务与 6 个城区
+  F02 = True  | 关键词搜索能按小区/编号/标题过滤房源（搜索「江南」或具体编号后结果全部匹配且数量减少）
+  F03 = True  | 业务类型、城区、室数多维筛选生效（例如选择「租赁」后所有卡片 biz-rent，选择「滨江区」后结果均属该区）
+  F04 = True  | 价格区间、地铁距离上限与标签下拉筛选生效且可组合过滤
+  F05 = True  | 排序功能（按价格排序 + 升/降序切换）改变结果顺序且数值单调递增/递减
+  F06 = True  | 支持卡片、表格、经纪人分组看板三种视图点击切换及键盘 1/2/3 快捷键切换
+  F07 = True  | 点击房源卡片可打开右侧详情抽屉，按 Esc 键关闭抽屉
+  F08 = True  | 收藏星标点击可切换收藏状态，「只看收藏」开关过滤后全部卡片为收藏项，刷新页面后收藏与筛选条件保持（localStorage 持久化）
+  F09 = True  | 详情抽屉内状态流转（转洽谈中 / 标记已签约 / 归档）实时更新房源状态并写入持久化
+  F10 = True  | 跟进备注表单可新增带看记录，时间线条目数增加且刷新后保留
+  F11 = True  | 议价测算器拖动滑块（如 5%）后实时更新折后价、节省额与预估佣金，保存方案可写入跟进时间线
+  F12 = True  | 勾选对比复选框弹出底部对比浮条（最多 4 套限制），点击并排对比展示多房源对比表格
+  F13 = True  | 选择客户画像开启匹配模式，卡片显示匹配分徽标且支持按匹配分排序
+  F14 = True  | 导入功能支持填入示例 JSON 校验并导入新增房源（导入后总数增加）；非法 JSON 或缺字段时显示错误提示且不崩溃
+  F15 = True  | 导出 CSV 按钮触发浏览器下载，文件名以 .csv 结尾、内容带 UTF-8 BOM 且包含表头与当前筛选结果行
+  F16 = True  | 键盘「/」快捷键聚焦搜索框；页面整个交互过程 0 未捕获 pageerror、0 console.error
 
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
+[Quantitative (Q01-Q08)]
+  Q01 = True  | 数据集定量核验：listings.json 共 48 条、租赁 12 条，状态覆盖 active/negotiating/contracted/archived 四类
+  Q02 = True  | 客户匹配分独立 Python 复算与前端页面数值交叉比对一致（抽取首套可见房源，误差 <= 0.05）
+  Q03 = True  | KPI「当前筛选房源」数值与列表实际渲染条数及 Python 独立筛选结果数量完全一致
+  Q04 = True  | 筛选「滨江区 + 3室」后的可见卡片数量与 Python 独立对原始 JSON 过滤结果数量完全一致
+  Q05 = True  | 买卖平均挂牌单价 KPI（kpi-avg）与 Python 计算当前可见买卖房源 unit_price 均值四舍五入后完全一致
+  Q06 = True  | 议价滑块设为 5% 时，折后价显示值与 Python 计算 price * 0.95 的结果误差 < 0.11（万元/元）
+  Q07 = True  | 对比表中的面积与单价数值与原始 JSON 中对应记录数值一致
+  Q08 = True  | 导入 1 条 price_wan=528 的新房源后，底仓合并总数从 48 变为 49 且新房源可在搜索中找到
 
-EXIT CODE: 0
+SUMMARY: 32/32 True
+Console errors: 0 -> []
+Page errors: 0 -> []
