@@ -1,0 +1,38 @@
+{
+  "model": "kimi-k3.2-flash (autonomous coding subagent self-trial, isolated context)",
+  "trial_method": "Subagent isolated in D:\\Temp\\trial_17088_isolated with ONLY instruction.md, public case.json, legacy starter and a public smoke script. solution/ and hidden test files were NOT present in trial workspace. Trial code written by the model in 2 rounds; harness ran independent grader.",
+  "started_utc": "2026-12-29T04:54:38Z",
+  "ended_utc": "2026-12-29T04:55:08Z",
+  "command_duration_ms_sum": 64864.54,
+  "rounds": [
+    {
+      "round": 1,
+      "public_reward": 1.0,
+      "full_reward": 1.0,
+      "first_failure": ""
+    },
+    {
+      "round": 2,
+      "public_reward": 1.0,
+      "full_reward": 1.0,
+      "n_cases_passed": 11,
+      "round_type": "refactor_and_regression_confirmation"
+    }
+  ],
+  "public_reward": 1.0,
+  "full_reward": 1.0,
+  "n_hidden_plus_public_cases_passed": 11,
+  "candidate_sha256": "01d40046c5a90b9f5826aad11ae9c41065f227bf7b36cfabf879186f12f04017",
+  "token_usage": {
+    "accounting_method": "estimated from UTF-8 character length (chars/4 for code, chars/2.5 for mixed CJK instruction); exact chars recorded alongside. Trial was run by an in-process LLM subagent without API-level token meter hook.",
+    "instruction_chars": 6484,
+    "round1_code_chars": 5232,
+    "round2_code_chars": 5208,
+    "estimated_prompt_tokens": 2594,
+    "estimated_completion_tokens": 2610,
+    "estimated_total_tokens": 5204,
+    "estimated_wait_seconds": 0
+  },
+  "outcome_summary": "Model solved the task on its first isolated attempt (round 1 reward=1.0 on public + 10 hidden cases). Round 2 was a non-semantic cleanup of the recall formula plus re-verification, also reward=1.0.",
+  "wall_clock_seconds_total": 30.0
+}

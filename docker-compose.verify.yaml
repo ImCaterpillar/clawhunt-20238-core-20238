@@ -1,0 +1,9 @@
+﻿services:
+  verify:
+    build:
+      context: ./environment
+    image: clawhunt-17088-verify:local
+    network_mode: none
+    volumes:
+      - ./:/pkg:ro
+    command: ["bash", "/pkg/verify.sh"]

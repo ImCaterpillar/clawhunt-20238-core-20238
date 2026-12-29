@@ -1,0 +1,173 @@
+{
+  "node": {
+    "min_nodes": 3,
+    "max_nodes": 64,
+    "node_base_qps": 800,
+    "max_shards_per_node": 6,
+    "max_scale_out_per_bucket": 8,
+    "max_scale_in_per_bucket": 4,
+    "node_cost_cents_per_min": 25
+  },
+  "slo": {
+    "min_recall_permille": 920,
+    "max_util_permille": 700,
+    "max_p99_us": 45000
+  },
+  "ann": {
+    "ef_ref": 64,
+    "ef_options": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "recall_base_permille": 860,
+    "recall_slope_permille_per_64": 22,
+    "recall_cap_permille": 965,
+    "ann_base_us": 6000,
+    "ann_ef_us_per_64": 900,
+    "queue_base_us": 30000
+  },
+  "cache": {
+    "cache_node_mem_mb": 512,
+    "max_cache_nodes": 8,
+    "cache_base_hit_permille": 550,
+    "cache_hit_slope_permille": 380,
+    "cache_max_hit_permille": 960
+  },
+  "index": {
+    "shard_count": 180,
+    "replicas": 1,
+    "doc_size_kb": 16
+  },
+  "service_id": "rec-shard_bound-203",
+  "buckets": [
+    {
+      "bucket_id": "b012",
+      "start_at": "2026-01-01T03:00:00Z",
+      "duration_minutes": 5,
+      "qps_search": 3757,
+      "qps_rec": 3589,
+      "hot_docs": 94904,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b005",
+      "start_at": "2026-01-01T01:15:00Z",
+      "duration_minutes": 30,
+      "qps_search": 5686,
+      "qps_rec": 2070,
+      "hot_docs": 163809,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b007",
+      "start_at": "2026-01-01T01:45:00Z",
+      "duration_minutes": 30,
+      "qps_search": 3442,
+      "qps_rec": 4855,
+      "hot_docs": 29191,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b000",
+      "start_at": "2026-01-01T00:00:00Z",
+      "duration_minutes": 10,
+      "qps_search": 1743,
+      "qps_rec": 1173,
+      "hot_docs": 139001,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b008",
+      "start_at": "2026-01-01T10:00:00+08:00",
+      "duration_minutes": 10,
+      "qps_search": 5877,
+      "qps_rec": 2856,
+      "hot_docs": 77946,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b009",
+      "start_at": "2026-01-01T02:15:00Z",
+      "duration_minutes": 10,
+      "qps_search": 1971,
+      "qps_rec": 1068,
+      "hot_docs": 109017,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b002",
+      "start_at": "2026-01-01T00:30:00Z",
+      "duration_minutes": 10,
+      "qps_search": 2938,
+      "qps_rec": 3962,
+      "hot_docs": 15816,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b004",
+      "start_at": "2026-01-01T01:00:00Z",
+      "duration_minutes": 15,
+      "qps_search": 1962,
+      "qps_rec": 1417,
+      "hot_docs": 155967,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b003",
+      "start_at": "2026-01-01T08:45:00+08:00",
+      "duration_minutes": 10,
+      "qps_search": 3818,
+      "qps_rec": 3632,
+      "hot_docs": 35144,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b006",
+      "start_at": "2026-01-01T01:30:00Z",
+      "duration_minutes": 5,
+      "qps_search": 4635,
+      "qps_rec": 1828,
+      "hot_docs": 139190,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b011",
+      "start_at": "2026-01-01T02:45:00Z",
+      "duration_minutes": 30,
+      "qps_search": 4957,
+      "qps_rec": 2155,
+      "hot_docs": 186511,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b013",
+      "start_at": "2026-01-01T11:15:00+08:00",
+      "duration_minutes": 10,
+      "qps_search": 2872,
+      "qps_rec": 1713,
+      "hot_docs": 21594,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b010",
+      "start_at": "2026-01-01T02:30:00Z",
+      "duration_minutes": 5,
+      "qps_search": 4937,
+      "qps_rec": 3102,
+      "hot_docs": 107303,
+      "skew_permille": 1000
+    },
+    {
+      "bucket_id": "b001",
+      "start_at": "2026-01-01T00:15:00Z",
+      "duration_minutes": 15,
+      "qps_search": 1236,
+      "qps_rec": 4193,
+      "hot_docs": 165872,
+      "skew_permille": 1000
+    }
+  ]
+}

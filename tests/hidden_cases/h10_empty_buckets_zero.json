@@ -1,0 +1,46 @@
+{
+  "node": {
+    "min_nodes": 3,
+    "max_nodes": 64,
+    "node_base_qps": 800,
+    "max_shards_per_node": 12,
+    "max_scale_out_per_bucket": 8,
+    "max_scale_in_per_bucket": 4,
+    "node_cost_cents_per_min": 25
+  },
+  "slo": {
+    "min_recall_permille": 920,
+    "max_util_permille": 700,
+    "max_p99_us": 45000
+  },
+  "ann": {
+    "ef_ref": 64,
+    "ef_options": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "recall_base_permille": 860,
+    "recall_slope_permille_per_64": 22,
+    "recall_cap_permille": 965,
+    "ann_base_us": 6000,
+    "ann_ef_us_per_64": 900,
+    "queue_base_us": 30000
+  },
+  "cache": {
+    "cache_node_mem_mb": 512,
+    "max_cache_nodes": 8,
+    "cache_base_hit_permille": 550,
+    "cache_hit_slope_permille": 380,
+    "cache_max_hit_permille": 960
+  },
+  "index": {
+    "shard_count": 24,
+    "replicas": 1,
+    "doc_size_kb": 16
+  },
+  "service_id": "rec-mixed-210",
+  "buckets": []
+}

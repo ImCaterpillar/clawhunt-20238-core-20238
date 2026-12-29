@@ -1,0 +1,263 @@
+{
+  "node": {
+    "min_nodes": 3,
+    "max_nodes": 64,
+    "node_base_qps": 800,
+    "max_shards_per_node": 12,
+    "max_scale_out_per_bucket": 8,
+    "max_scale_in_per_bucket": 4,
+    "node_cost_cents_per_min": 25
+  },
+  "slo": {
+    "min_recall_permille": 920,
+    "max_util_permille": 700,
+    "max_p99_us": 45000
+  },
+  "ann": {
+    "ef_ref": 64,
+    "ef_options": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "recall_base_permille": 860,
+    "recall_slope_permille_per_64": 22,
+    "recall_cap_permille": 965,
+    "ann_base_us": 6000,
+    "ann_ef_us_per_64": 900,
+    "queue_base_us": 30000
+  },
+  "cache": {
+    "cache_node_mem_mb": 512,
+    "max_cache_nodes": 8,
+    "cache_base_hit_permille": 550,
+    "cache_hit_slope_permille": 380,
+    "cache_max_hit_permille": 960
+  },
+  "index": {
+    "shard_count": 24,
+    "replicas": 1,
+    "doc_size_kb": 16
+  },
+  "service_id": "rec-mixed-205",
+  "buckets": [
+    {
+      "bucket_id": "b018",
+      "start_at": "2026-01-01T12:30:00+08:00",
+      "duration_minutes": 15,
+      "qps_search": 28645,
+      "qps_rec": 18869,
+      "hot_docs": 1294434,
+      "skew_permille": 1385
+    },
+    {
+      "bucket_id": "b017",
+      "start_at": "2026-01-01T04:15:00Z",
+      "duration_minutes": 15,
+      "qps_search": 18765,
+      "qps_rec": 31175,
+      "hot_docs": 1273386,
+      "skew_permille": 1473
+    },
+    {
+      "bucket_id": "b000",
+      "start_at": "2026-01-01T00:00:00Z",
+      "duration_minutes": 30,
+      "qps_search": 30469,
+      "qps_rec": 32573,
+      "hot_docs": 3048948,
+      "skew_permille": 1100
+    },
+    {
+      "bucket_id": "b011",
+      "start_at": "2026-01-01T02:45:00Z",
+      "duration_minutes": 15,
+      "qps_search": 54654,
+      "qps_rec": 33883,
+      "hot_docs": 2827166,
+      "skew_permille": 1741
+    },
+    {
+      "bucket_id": "b003",
+      "start_at": "2026-01-01T08:45:00+08:00",
+      "duration_minutes": 15,
+      "qps_search": 43100,
+      "qps_rec": 14310,
+      "hot_docs": 2458932,
+      "skew_permille": 1746
+    },
+    {
+      "bucket_id": "b013",
+      "start_at": "2026-01-01T11:15:00+08:00",
+      "duration_minutes": 10,
+      "qps_search": 54861,
+      "qps_rec": 34949,
+      "hot_docs": 464385,
+      "skew_permille": 1347
+    },
+    {
+      "bucket_id": "b001",
+      "start_at": "2026-01-01T00:15:00Z",
+      "duration_minutes": 10,
+      "qps_search": 32701,
+      "qps_rec": 15746,
+      "hot_docs": 3173430,
+      "skew_permille": 1530
+    },
+    {
+      "bucket_id": "b004",
+      "start_at": "2026-01-01T01:00:00Z",
+      "duration_minutes": 15,
+      "qps_search": 49722,
+      "qps_rec": 1399,
+      "hot_docs": 2145294,
+      "skew_permille": 1305
+    },
+    {
+      "bucket_id": "b009",
+      "start_at": "2026-01-01T02:15:00Z",
+      "duration_minutes": 5,
+      "qps_search": 33311,
+      "qps_rec": 20990,
+      "hot_docs": 2933276,
+      "skew_permille": 1310
+    },
+    {
+      "bucket_id": "b022",
+      "start_at": "2026-01-01T05:30:00Z",
+      "duration_minutes": 15,
+      "qps_search": 49817,
+      "qps_rec": 13978,
+      "hot_docs": 1412740,
+      "skew_permille": 1270
+    },
+    {
+      "bucket_id": "b023",
+      "start_at": "2026-01-01T13:45:00+08:00",
+      "duration_minutes": 30,
+      "qps_search": 35467,
+      "qps_rec": 23624,
+      "hot_docs": 1689177,
+      "skew_permille": 1037
+    },
+    {
+      "bucket_id": "b012",
+      "start_at": "2026-01-01T03:00:00Z",
+      "duration_minutes": 5,
+      "qps_search": 30023,
+      "qps_rec": 24530,
+      "hot_docs": 2795523,
+      "skew_permille": 1435
+    },
+    {
+      "bucket_id": "b019",
+      "start_at": "2026-01-01T04:45:00Z",
+      "duration_minutes": 10,
+      "qps_search": 58384,
+      "qps_rec": 38201,
+      "hot_docs": 650656,
+      "skew_permille": 1723
+    },
+    {
+      "bucket_id": "b008",
+      "start_at": "2026-01-01T10:00:00+08:00",
+      "duration_minutes": 5,
+      "qps_search": 21692,
+      "qps_rec": 36247,
+      "hot_docs": 2515326,
+      "skew_permille": 1373
+    },
+    {
+      "bucket_id": "b010",
+      "start_at": "2026-01-01T02:30:00Z",
+      "duration_minutes": 10,
+      "qps_search": 58364,
+      "qps_rec": 5746,
+      "hot_docs": 870938,
+      "skew_permille": 1104
+    },
+    {
+      "bucket_id": "b007",
+      "start_at": "2026-01-01T01:45:00Z",
+      "duration_minutes": 10,
+      "qps_search": 21979,
+      "qps_rec": 2380,
+      "hot_docs": 2829633,
+      "skew_permille": 1545
+    },
+    {
+      "bucket_id": "b015",
+      "start_at": "2026-01-01T03:45:00Z",
+      "duration_minutes": 10,
+      "qps_search": 36383,
+      "qps_rec": 24386,
+      "hot_docs": 3527209,
+      "skew_permille": 1741
+    },
+    {
+      "bucket_id": "b020",
+      "start_at": "2026-01-01T05:00:00Z",
+      "duration_minutes": 5,
+      "qps_search": 23315,
+      "qps_rec": 15898,
+      "hot_docs": 92720,
+      "skew_permille": 1175
+    },
+    {
+      "bucket_id": "b006",
+      "start_at": "2026-01-01T01:30:00Z",
+      "duration_minutes": 10,
+      "qps_search": 8819,
+      "qps_rec": 6375,
+      "hot_docs": 2550227,
+      "skew_permille": 1299
+    },
+    {
+      "bucket_id": "b005",
+      "start_at": "2026-01-01T01:15:00Z",
+      "duration_minutes": 5,
+      "qps_search": 43060,
+      "qps_rec": 19155,
+      "hot_docs": 3603792,
+      "skew_permille": 1343
+    },
+    {
+      "bucket_id": "b021",
+      "start_at": "2026-01-01T05:15:00Z",
+      "duration_minutes": 15,
+      "qps_search": 56072,
+      "qps_rec": 11245,
+      "hot_docs": 17569,
+      "skew_permille": 1556
+    },
+    {
+      "bucket_id": "b002",
+      "start_at": "2026-01-01T00:30:00Z",
+      "duration_minutes": 10,
+      "qps_search": 8476,
+      "qps_rec": 13902,
+      "hot_docs": 3105278,
+      "skew_permille": 1233
+    },
+    {
+      "bucket_id": "b016",
+      "start_at": "2026-01-01T04:00:00Z",
+      "duration_minutes": 5,
+      "qps_search": 33829,
+      "qps_rec": 31669,
+      "hot_docs": 304022,
+      "skew_permille": 1476
+    },
+    {
+      "bucket_id": "b014",
+      "start_at": "2026-01-01T03:30:00Z",
+      "duration_minutes": 30,
+      "qps_search": 37985,
+      "qps_rec": 17960,
+      "hot_docs": 372332,
+      "skew_permille": 1228
+    }
+  ]
+}

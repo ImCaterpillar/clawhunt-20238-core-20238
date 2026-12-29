@@ -1,81 +1,30 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+=== ClawHunt #17088 clean rootfs Harbor-equivalent verification ===
+started_utc=2026-12-29T05:04:30Z platform=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39 host_python=3.12.3
+Runtime: Linux user+mount namespace tmpfs rootfs, chroot with authentic /task, /solution, /tests, /logs/verifier paths.
+--- [1] NOP: unmodified starter at /task/main.py, bash /tests/test.sh ---
+reward=0
+NOP reward=0
+--- [2] ORACLE: sh /solution/solve.sh deploys reference -> bash /tests/test.sh ---
+oracle capacity solution deployed to /task/main.py
+reward=1
+ORACLE reward=1
+--- [3] Copying verifier receipts and running milestone & audit checks on package mount ---
+FINAL ORACLE GRADE SUMMARY: {'passed': True, 'reward': 1.0, 'n_cases_passed': 11}
+MUTATION SUMMARY: {'mutant_count': 20, 'rejected_count': 20, 'clean_exit0_rejected': 20, 'all_rejected': True}
+ROOTFS CLEAN VERIFICATION PASSED: nop reward=0, oracle reward=1 (11/11 cases), mutations 20/20 killed.
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+$ unshare -Urm bash /tmp/ch17088_nogf4ihk/runner.sh  (exit=0, duration=11.019s)
+--- [1] NOP: unmodified starter at /task/main.py, bash /tests/test.sh ---
+reward=0
+NOP reward=0
+--- [2] ORACLE: sh /solution/solve.sh deploys reference -> bash /tests/test.sh ---
+oracle capacity solution deployed to /task/main.py
+reward=1
+ORACLE reward=1
+--- [3] Copying verifier receipts and running milestone & audit checks on package mount ---
+FINAL ORACLE GRADE SUMMARY: {'passed': True, 'reward': 1.0, 'n_cases_passed': 11}
+MUTATION SUMMARY: {'mutant_count': 20, 'rejected_count': 20, 'clean_exit0_rejected': 20, 'all_rejected': True}
+ROOTFS CLEAN VERIFICATION PASSED: nop reward=0, oracle reward=1 (11/11 cases), mutations 20/20 killed.
 
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
-
-EXIT CODE: 0
+finished_utc=2026-12-29T05:04:43Z exit_code=0

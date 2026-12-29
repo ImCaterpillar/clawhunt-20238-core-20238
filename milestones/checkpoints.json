@@ -1,0 +1,41 @@
+{
+  "schema": "17088-checkpoints/v1",
+  "runner_note": "Commands run from package root via tools/run_checkpoints.py which records real UTC start/end timestamps, duration_ms and exit_code into milestones/metrics.json.",
+  "checkpoints": [
+    {
+      "id": "C1",
+      "node": "M1",
+      "command": "python3 -B tools/checkpoint_checks.py --checkpoint C1",
+      "expected": "exit 0; UTC instant ordering handles Z, +08:00 and naive strings; smallest ef meeting recall is picked; recall_cap respected and unmet recall flagged False",
+      "timeout_sec": 60
+    },
+    {
+      "id": "C2",
+      "node": "M2",
+      "command": "python3 -B tools/checkpoint_checks.py --checkpoint C2",
+      "expected": "exit 0; hot_mb divides by 1024, cache_nodes capped by max_cache_nodes, hit_permille capped by cache_max_hit_permille, cache offload reduces backend_qps",
+      "timeout_sec": 60
+    },
+    {
+      "id": "C3",
+      "node": "M3",
+      "command": "python3 -B tools/checkpoint_checks.py --checkpoint C3",
+      "expected": "exit 0; skew_permille and ef/ef_ref weighting apply with integer ceil_div; max_util_permille and shard+replica floor respected; raw_target>max_nodes sets capacity_exceeded",
+      "timeout_sec": 60
+    },
+    {
+      "id": "C4",
+      "node": "M4",
+      "command": "python3 -B tools/checkpoint_checks.py --checkpoint C4",
+      "expected": "exit 0; scale out/in deltas bounded per bucket and prev_active chained; queue_us quadratic in util_permille; cost_cents multiplies duration_minutes; slo_pass is bool",
+      "timeout_sec": 60
+    },
+    {
+      "id": "C5",
+      "node": "M5",
+      "command": "python3 -B tools/checkpoint_checks.py --checkpoint C5",
+      "expected": "exit 0; summary totals conserved; input_sha256 equals raw file sha256; SQLite bucket_metrics and single-row capacity_runs idempotent across UTC and Asia/Shanghai reruns",
+      "timeout_sec": 60
+    }
+  ]
+}

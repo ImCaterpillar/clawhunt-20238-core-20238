@@ -1,0 +1,79 @@
+{
+  "schema": "17088-dag/v1",
+  "nodes": [
+    {
+      "id": "M1",
+      "name": "trace_and_ann_recall_model",
+      "inputs": [
+        "buckets",
+        "ann",
+        "slo"
+      ],
+      "check": "UTC instant sort and minimum qualifying ef with recall_cap"
+    },
+    {
+      "id": "M2",
+      "name": "cache_working_set_and_offload",
+      "inputs": [
+        "M1",
+        "cache",
+        "index"
+      ],
+      "check": "hot_mb unit conversion, cache node cap, hit cap and backend offload QPS"
+    },
+    {
+      "id": "M3",
+      "name": "skew_weighted_capacity_and_shards",
+      "inputs": [
+        "M1",
+        "M2",
+        "node",
+        "slo"
+      ],
+      "check": "skew_permille, ef weighting, max_util and shard/replica floor, max_nodes cap"
+    },
+    {
+      "id": "M4",
+      "name": "rate_limited_autoscaling_and_queue_slo",
+      "inputs": [
+        "M2",
+        "M3"
+      ],
+      "check": "scale-out/in rate limits, prev_active chaining, quadratic queue p99 and cost"
+    },
+    {
+      "id": "M5",
+      "name": "summary_persistence_and_idempotency",
+      "inputs": [
+        "M4"
+      ],
+      "check": "summary conservation, input_sha256, bucket_metrics & capacity_runs idempotent across UTC and Asia/Shanghai"
+    }
+  ],
+  "edges": [
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "M1",
+      "M3"
+    ],
+    [
+      "M2",
+      "M3"
+    ],
+    [
+      "M2",
+      "M4"
+    ],
+    [
+      "M3",
+      "M4"
+    ],
+    [
+      "M4",
+      "M5"
+    ]
+  ]
+}

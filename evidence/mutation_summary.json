@@ -1,0 +1,208 @@
+{
+  "mutant_count": 20,
+  "rejected_count": 20,
+  "clean_program_exit0_rejected_count": 20,
+  "all_rejected": true,
+  "mutations": [
+    {
+      "name": "lexicographic_sort",
+      "description": "按字符串字典序排序 start_at，跨时区顺序错乱",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[3].bucket_id: expected 'b003', got 'b004'"
+    },
+    {
+      "name": "input_order_buckets",
+      "description": "忽略时间排序直接沿用输入顺序",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].bucket_id: expected 'b000', got 'b-anchor'"
+    },
+    {
+      "name": "ef_largest_only",
+      "description": "固定取最大 ef 导致过度配置与延迟上升",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].ef_search: expected 256, got 512"
+    },
+    {
+      "name": "recall_cap_ignored",
+      "description": "ANN 召回率不受 recall_cap_permille 上限约束",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "case_2_h02_recall_cap_unreachable/run1.buckets[0].recall_permille: expected 965, got 1014"
+    },
+    {
+      "name": "recall_unmet_always_true",
+      "description": "召回率不达标时仍标记 recall_slo_met=True",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "case_2_h02_recall_cap_unreachable/run1.buckets[0].recall_slo_met: expected False, got True"
+    },
+    {
+      "name": "cache_unit_kb_confusion",
+      "description": "hot_docs*doc_size_kb 未除以 1024 换算 MB",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].hot_mb: expected 59687, got 61120208"
+    },
+    {
+      "name": "cache_max_nodes_ignored",
+      "description": "缓存节点数不受 max_cache_nodes 上限约束",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].cache_nodes: expected 8, got 117"
+    },
+    {
+      "name": "hit_cap_ignored",
+      "description": "缓存命中率 min 上限误写为 max",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].hit_permille: expected 575, got 960"
+    },
+    {
+      "name": "cache_offload_ignored",
+      "description": "回源 QPS 不扣除缓存命中流量",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].backend_qps: expected 22886, got 53849"
+    },
+    {
+      "name": "skew_ignored",
+      "description": "忽略热点分片 skew_permille 放大",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].skewed_backend_qps: expected 35520, got 22886"
+    },
+    {
+      "name": "ef_weight_ignored",
+      "description": "节点负载不按 ef/ef_ref 加权",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].weighted_qps: expected 142080, got 35520"
+    },
+    {
+      "name": "util_slo_ignored",
+      "description": "容量计算忽略 max_util_permille 安全水位",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[4].target_nodes: expected 64, got 54"
+    },
+    {
+      "name": "shard_bound_ignored",
+      "description": "忽略分片数（含副本）对最小节点数的约束",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "case_3_h03_shard_min_nodes_bound/run1.buckets[0].target_nodes: expected 60, got 3"
+    },
+    {
+      "name": "scale_out_rate_unlimited",
+      "description": "扩容步长不受 max_scale_out_per_bucket 限制",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].active_nodes: expected 11, got 64"
+    },
+    {
+      "name": "scale_in_rate_unlimited",
+      "description": "缩容步长不受 max_scale_in_per_bucket 限制",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[7].active_nodes: expected 55, got 40"
+    },
+    {
+      "name": "queue_linear_not_squared",
+      "description": "排队时延误用线性 util 而非平方模型",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].queue_us: expected 7819830, got 484350"
+    },
+    {
+      "name": "capacity_exceeded_ignored",
+      "description": "目标节点超 max_nodes 时仍判 SLO 通过",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "case_5_h05_steady_scale_in_limit/run1.buckets[14].slo_pass: expected False, got True"
+    },
+    {
+      "name": "cost_active_only_ignores_duration",
+      "description": "成本漏乘 bucket duration_minutes",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.buckets[0].cost_cents: expected 4125, got 275"
+    },
+    {
+      "name": "non_idempotent_db",
+      "description": "SQLite bucket_metrics 无 PK 且不清理旧行，同库重跑行数翻倍",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run2.sqlite.bucket_metrics: list length 16 != 8"
+    },
+    {
+      "name": "summary_pass_ratio_float",
+      "description": "summary 通过率使用浮点数而非整数千分比",
+      "mutant_exit_code": 0,
+      "grader_exit_code": 1,
+      "grader_reward": 0.0,
+      "rejected": true,
+      "rejected_by_output_mismatch_not_crash": true,
+      "first_failure": "public/run1.summary.slo_pass_ratio_permille: expected type int, got float"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "order_id": 17088,
+  "task_name": "clawhunt/search-rec-capacity",
+  "harbor_verifier": {
+    "entrypoint": "bash tests/test.sh",
+    "reward_path": "/logs/verifier/reward.txt",
+    "binary_reward": [
+      0,
+      1
+    ]
+  },
+  "oracle_expected_reward": 1,
+  "nop_expected_reward": 0,
+  "cases": {
+    "public": 1,
+    "hidden": 10,
+    "total": 11,
+    "runs_per_case": "UTC then Asia/Shanghai on same SQLite db"
+  },
+  "mutations": {
+    "count": 20,
+    "required_clean_exit0_and_output_mismatch_rejections": 20
+  },
+  "acceptance_mapping": {
+    "1": [
+      "task.toml",
+      "instruction.md",
+      "environment/Dockerfile",
+      "environment/starter/",
+      "solution/solve.sh",
+      "tests/test.sh"
+    ],
+    "2": [
+      "evidence/clean_verify.log",
+      "evidence/01_oracle_nop.png"
+    ],
+    "3": [
+      "tests/mutation_harbor.py",
+      "evidence/mutation_summary.json",
+      "evidence/02_mutations_capacity.png"
+    ],
+    "4": [
+      "milestones/dag.json",
+      "milestones/checkpoints.json",
+      "milestones/metrics.json",
+      "milestones/plan.md",
+      "docs/milestones.md"
+    ],
+    "5": [
+      "evidence/model_trial_summary.json",
+      "evidence/model_trial/",
+      "tools/audit_trial.py",
+      "docs/trial_and_audit.md",
+      "evidence/03_model_trial_audit.png"
+    ],
+    "6": [
+      "docs/source_license.md",
+      "SOURCES.md",
+      "LICENSE",
+      "THIRD_PARTY_LICENSES.md"
+    ]
+  }
+}

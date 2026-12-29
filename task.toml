@@ -1,0 +1,28 @@
+schema_version = "1.4"
+
+[task]
+name = "clawhunt/search-rec-capacity"
+version = "1.0.0"
+description = "Performance and capacity engineering for a hybrid search and recommendation service: ANN ef selection, cache offload, shard skew, scale-rate limits, queueing SLO and SQLite persistence."
+authors = [{ name = "Caterpillar Engineering" }]
+keywords = ["performance", "capacity-planning", "search", "recommendation", "ann", "cache", "slo", "sqlite"]
+
+[metadata]
+difficulty = "hard"
+category = "backend"
+tags = ["search-recommendation", "capacity", "performance", "queueing", "ann", "autoscaling"]
+
+[agent]
+timeout_sec = 14400.0
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "shared"
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 5120
+gpus = 0
+network_mode = "public"

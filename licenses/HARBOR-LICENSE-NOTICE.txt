@@ -1,0 +1,6 @@
+Harbor benchmark/evaluation runner
+Upstream license: Apache License, Version 2.0
+Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+Harbor is an external runtime dependency provided by the evaluation environment.
+Its source code is not redistributed inside this task package.
