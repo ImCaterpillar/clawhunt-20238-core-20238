@@ -1,0 +1,704 @@
+[
+  {
+    "id": "B001",
+    "name": "陈女士",
+    "phoneMasked": "138****2408",
+    "purpose": "学区置业",
+    "budgetMinWan": 380,
+    "budgetMaxWan": 505,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 148,
+    "wantedTags": [
+      "学区房",
+      "南北通透",
+      "急售笋盘"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "老客户转介绍",
+    "followNote": "关注学区置业，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 5
+  },
+  {
+    "id": "B002",
+    "name": "周女士",
+    "phoneMasked": "138****8882",
+    "purpose": "养老宜居",
+    "budgetMinWan": 265,
+    "budgetMaxWan": 350,
+    "preferredDistricts": [
+      "东站枢纽",
+      "高新南区"
+    ],
+    "minRooms": 2,
+    "areaMin": 72,
+    "areaMax": 107,
+    "wantedTags": [
+      "南北通透",
+      "近地铁",
+      "江景房"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "门店自然到访",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向东站枢纽。",
+    "lastActiveDaysAgo": 0
+  },
+  {
+    "id": "B003",
+    "name": "吴女士",
+    "phoneMasked": "138****9587",
+    "purpose": "养老宜居",
+    "budgetMinWan": 350,
+    "budgetMaxWan": 465,
+    "preferredDistricts": [
+      "东站枢纽",
+      "云谷科学城"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 170,
+    "wantedTags": [
+      "VR看房",
+      "电梯洋房",
+      "满五唯一"
+    ],
+    "urgency": "高",
+    "stage": "复看议价",
+    "source": "社区巡展",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向东站枢纽。",
+    "lastActiveDaysAgo": 5
+  },
+  {
+    "id": "B004",
+    "name": "郑女士",
+    "phoneMasked": "138****9590",
+    "purpose": "资产配置",
+    "budgetMinWan": 330,
+    "budgetMaxWan": 430,
+    "preferredDistricts": [
+      "高新南区",
+      "云谷科学城",
+      "东站枢纽"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 148,
+    "wantedTags": [
+      "VR看房",
+      "拎包入住",
+      "满五唯一"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "门店自然到访",
+    "followNote": "关注资产配置，希望 1 个月内确定房源，倾向高新南区。",
+    "lastActiveDaysAgo": 9
+  },
+  {
+    "id": "B005",
+    "name": "王女士",
+    "phoneMasked": "138****9942",
+    "purpose": "学区置业",
+    "budgetMinWan": 360,
+    "budgetMaxWan": 470,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 133,
+    "wantedTags": [
+      "南北通透",
+      "花园露台",
+      "满五唯一"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "线上平台",
+    "followNote": "关注学区置业，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 4
+  },
+  {
+    "id": "B006",
+    "name": "冯女士",
+    "phoneMasked": "138****7268",
+    "purpose": "刚需首置",
+    "budgetMinWan": 415,
+    "budgetMaxWan": 545,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 168,
+    "wantedTags": [
+      "学区房",
+      "近地铁",
+      "急售笋盘"
+    ],
+    "urgency": "中",
+    "stage": "复看议价",
+    "source": "老客户转介绍",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 4
+  },
+  {
+    "id": "B007",
+    "name": "褚女士",
+    "phoneMasked": "138****4141",
+    "purpose": "养老宜居",
+    "budgetMinWan": 370,
+    "budgetMaxWan": 490,
+    "preferredDistricts": [
+      "望麓湖板块",
+      "东站枢纽"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 170,
+    "wantedTags": [
+      "电梯洋房",
+      "VR看房",
+      "急售笋盘"
+    ],
+    "urgency": "中",
+    "stage": "实地带看",
+    "source": "门店自然到访",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向望麓湖板块。",
+    "lastActiveDaysAgo": 7
+  },
+  {
+    "id": "B008",
+    "name": "卫女士",
+    "phoneMasked": "138****7331",
+    "purpose": "学区置业",
+    "budgetMinWan": 280,
+    "budgetMaxWan": 365,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 2,
+    "areaMin": 72,
+    "areaMax": 107,
+    "wantedTags": [
+      "满五唯一",
+      "学区房",
+      "南北通透"
+    ],
+    "urgency": "中",
+    "stage": "复看议价",
+    "source": "线上平台",
+    "followNote": "关注学区置业，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 10
+  },
+  {
+    "id": "B009",
+    "name": "蒋先生",
+    "phoneMasked": "138****2228",
+    "purpose": "养老宜居",
+    "budgetMinWan": 415,
+    "budgetMaxWan": 545,
+    "preferredDistricts": [
+      "老城核心",
+      "望麓湖板块"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 185,
+    "wantedTags": [
+      "带车位",
+      "满五唯一",
+      "VR看房"
+    ],
+    "urgency": "高",
+    "stage": "按揭审批",
+    "source": "社区巡展",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 3
+  },
+  {
+    "id": "B010",
+    "name": "沈先生",
+    "phoneMasked": "138****9635",
+    "purpose": "养老宜居",
+    "budgetMinWan": 400,
+    "budgetMaxWan": 525,
+    "preferredDistricts": [
+      "望麓湖板块",
+      "滨江新区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 148,
+    "wantedTags": [
+      "近地铁",
+      "业主置换",
+      "江景房"
+    ],
+    "urgency": "低",
+    "stage": "实地带看",
+    "source": "老客户转介绍",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向望麓湖板块。",
+    "lastActiveDaysAgo": 6
+  },
+  {
+    "id": "B011",
+    "name": "韩女士",
+    "phoneMasked": "138****5448",
+    "purpose": "养老宜居",
+    "budgetMinWan": 230,
+    "budgetMaxWan": 305,
+    "preferredDistricts": [
+      "老城核心",
+      "望麓湖板块"
+    ],
+    "minRooms": 2,
+    "areaMin": 72,
+    "areaMax": 107,
+    "wantedTags": [
+      "近地铁",
+      "带车位",
+      "满五唯一"
+    ],
+    "urgency": "高",
+    "stage": "实地带看",
+    "source": "线上平台",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 2
+  },
+  {
+    "id": "B012",
+    "name": "杨女士",
+    "phoneMasked": "138****1416",
+    "purpose": "刚需首置",
+    "budgetMinWan": 395,
+    "budgetMaxWan": 520,
+    "preferredDistricts": [
+      "高新南区",
+      "东站枢纽"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 168,
+    "wantedTags": [
+      "拎包入住",
+      "业主置换",
+      "近地铁"
+    ],
+    "urgency": "低",
+    "stage": "实地带看",
+    "source": "门店自然到访",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向高新南区。",
+    "lastActiveDaysAgo": 9
+  },
+  {
+    "id": "B013",
+    "name": "朱女士",
+    "phoneMasked": "138****5017",
+    "purpose": "改善置换",
+    "budgetMinWan": 430,
+    "budgetMaxWan": 565,
+    "preferredDistricts": [
+      "滨江新区",
+      "望麓湖板块"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 168,
+    "wantedTags": [
+      "学区房",
+      "拎包入住",
+      "满五唯一"
+    ],
+    "urgency": "低",
+    "stage": "初步咨询",
+    "source": "门店自然到访",
+    "followNote": "关注改善置换，希望 1 个月内确定房源，倾向滨江新区。",
+    "lastActiveDaysAgo": 1
+  },
+  {
+    "id": "B014",
+    "name": "秦女士",
+    "phoneMasked": "138****1029",
+    "purpose": "刚需首置",
+    "budgetMinWan": 600,
+    "budgetMaxWan": 790,
+    "preferredDistricts": [
+      "高新南区",
+      "滨江新区"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 185,
+    "wantedTags": [
+      "带车位",
+      "VR看房",
+      "拎包入住"
+    ],
+    "urgency": "低",
+    "stage": "初步咨询",
+    "source": "直播看房",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向高新南区。",
+    "lastActiveDaysAgo": 9
+  },
+  {
+    "id": "B015",
+    "name": "许女士",
+    "phoneMasked": "138****3042",
+    "purpose": "养老宜居",
+    "budgetMinWan": 265,
+    "budgetMaxWan": 350,
+    "preferredDistricts": [
+      "高新南区",
+      "云谷科学城"
+    ],
+    "minRooms": 2,
+    "areaMin": 72,
+    "areaMax": 122,
+    "wantedTags": [
+      "电梯洋房",
+      "南北通透",
+      "带车位"
+    ],
+    "urgency": "高",
+    "stage": "初步咨询",
+    "source": "社区巡展",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向高新南区。",
+    "lastActiveDaysAgo": 5
+  },
+  {
+    "id": "B016",
+    "name": "何女士",
+    "phoneMasked": "138****5094",
+    "purpose": "刚需首置",
+    "budgetMinWan": 280,
+    "budgetMaxWan": 370,
+    "preferredDistricts": [
+      "东站枢纽",
+      "望麓湖板块"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 133,
+    "wantedTags": [
+      "近地铁",
+      "满五唯一",
+      "业主置换"
+    ],
+    "urgency": "中",
+    "stage": "实地带看",
+    "source": "社区巡展",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向东站枢纽。",
+    "lastActiveDaysAgo": 0
+  },
+  {
+    "id": "B017",
+    "name": "吕先生",
+    "phoneMasked": "138****2452",
+    "purpose": "养老宜居",
+    "budgetMinWan": 140,
+    "budgetMaxWan": 180,
+    "preferredDistricts": [
+      "云谷科学城",
+      "望麓湖板块"
+    ],
+    "minRooms": 1,
+    "areaMin": 45,
+    "areaMax": 80,
+    "wantedTags": [
+      "业主置换",
+      "急售笋盘",
+      "近地铁"
+    ],
+    "urgency": "低",
+    "stage": "初步咨询",
+    "source": "门店自然到访",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向云谷科学城。",
+    "lastActiveDaysAgo": 14
+  },
+  {
+    "id": "B018",
+    "name": "施先生",
+    "phoneMasked": "138****8149",
+    "purpose": "改善置换",
+    "budgetMinWan": 515,
+    "budgetMaxWan": 680,
+    "preferredDistricts": [
+      "滨江新区",
+      "望麓湖板块"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 185,
+    "wantedTags": [
+      "近地铁",
+      "江景房",
+      "学区房"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "线上平台",
+    "followNote": "关注改善置换，希望 1 个月内确定房源，倾向滨江新区。",
+    "lastActiveDaysAgo": 13
+  },
+  {
+    "id": "B019",
+    "name": "孔先生",
+    "phoneMasked": "138****4314",
+    "purpose": "养老宜居",
+    "budgetMinWan": 415,
+    "budgetMaxWan": 545,
+    "preferredDistricts": [
+      "东站枢纽",
+      "望麓湖板块"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 205,
+    "wantedTags": [
+      "花园露台",
+      "满五唯一",
+      "江景房"
+    ],
+    "urgency": "高",
+    "stage": "初步咨询",
+    "source": "老客户转介绍",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向东站枢纽。",
+    "lastActiveDaysAgo": 14
+  },
+  {
+    "id": "B020",
+    "name": "曹先生",
+    "phoneMasked": "138****7782",
+    "purpose": "学区置业",
+    "budgetMinWan": 215,
+    "budgetMaxWan": 285,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 1,
+    "areaMin": 45,
+    "areaMax": 95,
+    "wantedTags": [
+      "近地铁",
+      "拎包入住",
+      "带车位"
+    ],
+    "urgency": "高",
+    "stage": "初步咨询",
+    "source": "老客户转介绍",
+    "followNote": "关注学区置业，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 12
+  },
+  {
+    "id": "B021",
+    "name": "严先生",
+    "phoneMasked": "138****6467",
+    "purpose": "刚需首置",
+    "budgetMinWan": 345,
+    "budgetMaxWan": 455,
+    "preferredDistricts": [
+      "滨江新区",
+      "望麓湖板块"
+    ],
+    "minRooms": 2,
+    "areaMin": 72,
+    "areaMax": 142,
+    "wantedTags": [
+      "学区房",
+      "近地铁",
+      "江景房"
+    ],
+    "urgency": "低",
+    "stage": "实地带看",
+    "source": "门店自然到访",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向滨江新区。",
+    "lastActiveDaysAgo": 12
+  },
+  {
+    "id": "B022",
+    "name": "华先生",
+    "phoneMasked": "138****1650",
+    "purpose": "改善置换",
+    "budgetMinWan": 260,
+    "budgetMaxWan": 340,
+    "preferredDistricts": [
+      "滨江新区",
+      "望麓湖板块"
+    ],
+    "minRooms": 1,
+    "areaMin": 45,
+    "areaMax": 115,
+    "wantedTags": [
+      "学区房",
+      "急售笋盘",
+      "电梯洋房"
+    ],
+    "urgency": "低",
+    "stage": "初步咨询",
+    "source": "社区巡展",
+    "followNote": "关注改善置换，希望 1 个月内确定房源，倾向滨江新区。",
+    "lastActiveDaysAgo": 6
+  },
+  {
+    "id": "B023",
+    "name": "金先生",
+    "phoneMasked": "138****8352",
+    "purpose": "资产配置",
+    "budgetMinWan": 355,
+    "budgetMaxWan": 465,
+    "preferredDistricts": [
+      "高新南区",
+      "云谷科学城",
+      "东站枢纽"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 168,
+    "wantedTags": [
+      "带车位",
+      "花园露台",
+      "学区房"
+    ],
+    "urgency": "中",
+    "stage": "实地带看",
+    "source": "直播看房",
+    "followNote": "关注资产配置，希望 1 个月内确定房源，倾向高新南区。",
+    "lastActiveDaysAgo": 13
+  },
+  {
+    "id": "B024",
+    "name": "魏女士",
+    "phoneMasked": "138****7344",
+    "purpose": "刚需首置",
+    "budgetMinWan": 330,
+    "budgetMaxWan": 435,
+    "preferredDistricts": [
+      "望麓湖板块",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 133,
+    "wantedTags": [
+      "花园露台",
+      "业主置换",
+      "近地铁"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "社区巡展",
+    "followNote": "关注刚需首置，希望 1 个月内确定房源，倾向望麓湖板块。",
+    "lastActiveDaysAgo": 6
+  },
+  {
+    "id": "B025",
+    "name": "陈女士",
+    "phoneMasked": "138****4588",
+    "purpose": "养老宜居",
+    "budgetMinWan": 330,
+    "budgetMaxWan": 435,
+    "preferredDistricts": [
+      "望麓湖板块",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 133,
+    "wantedTags": [
+      "南北通透",
+      "VR看房",
+      "满五唯一"
+    ],
+    "urgency": "中",
+    "stage": "初步咨询",
+    "source": "社区巡展",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向望麓湖板块。",
+    "lastActiveDaysAgo": 6
+  },
+  {
+    "id": "B026",
+    "name": "周先生",
+    "phoneMasked": "138****8211",
+    "purpose": "学区置业",
+    "budgetMinWan": 415,
+    "budgetMaxWan": 545,
+    "preferredDistricts": [
+      "老城核心",
+      "高新南区"
+    ],
+    "minRooms": 3,
+    "areaMin": 98,
+    "areaMax": 168,
+    "wantedTags": [
+      "电梯洋房",
+      "近地铁",
+      "学区房"
+    ],
+    "urgency": "中",
+    "stage": "复看议价",
+    "source": "线上平台",
+    "followNote": "关注学区置业，希望 1 个月内确定房源，倾向老城核心。",
+    "lastActiveDaysAgo": 0
+  },
+  {
+    "id": "B027",
+    "name": "吴先生",
+    "phoneMasked": "138****6845",
+    "purpose": "养老宜居",
+    "budgetMinWan": 190,
+    "budgetMaxWan": 250,
+    "preferredDistricts": [
+      "云谷科学城",
+      "高新南区"
+    ],
+    "minRooms": 1,
+    "areaMin": 45,
+    "areaMax": 95,
+    "wantedTags": [
+      "电梯洋房",
+      "学区房",
+      "花园露台"
+    ],
+    "urgency": "中",
+    "stage": "意向签约",
+    "source": "社区巡展",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向云谷科学城。",
+    "lastActiveDaysAgo": 7
+  },
+  {
+    "id": "B028",
+    "name": "郑先生",
+    "phoneMasked": "138****7834",
+    "purpose": "养老宜居",
+    "budgetMinWan": 415,
+    "budgetMaxWan": 545,
+    "preferredDistricts": [
+      "望麓湖板块",
+      "老城核心"
+    ],
+    "minRooms": 4,
+    "areaMin": 135,
+    "areaMax": 185,
+    "wantedTags": [
+      "业主置换",
+      "花园露台",
+      "学区房"
+    ],
+    "urgency": "中",
+    "stage": "实地带看",
+    "source": "门店自然到访",
+    "followNote": "关注养老宜居，希望 1 个月内确定房源，倾向望麓湖板块。",
+    "lastActiveDaysAgo": 3
+  }
+]

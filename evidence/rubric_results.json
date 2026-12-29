@@ -1,0 +1,245 @@
+{
+  "allTrue": true,
+  "passed": 34,
+  "total": 34,
+  "results": [
+    {
+      "id": "V01",
+      "category": "visual",
+      "passed": true,
+      "detail": "bg=rgb(246, 244, 238)",
+      "text": "视觉：采用深墨绿 #123C33 品牌色、暖米白 #F6F4EE 底色与黄铜金 #C28E3B 强调色的专业不动产视觉体系（CSS 源码与浏览器计算样式双重验证）"
+    },
+    {
+      "id": "V02",
+      "category": "visual",
+      "passed": true,
+      "detail": "['32 / 54 套总量', '1.34 亿元', '33,685 元/㎡', '160.0 万元']",
+      "text": "视觉：经营驾驶舱首屏展示 4 张 KPI 指标卡（在售房源、挂牌总市值、平均单价、预期总佣金），卡片可见且数值非空"
+    },
+    {
+      "id": "V03",
+      "category": "visual",
+      "passed": true,
+      "detail": "1280",
+      "text": "视觉：1280×800 视口下页面无横向溢出（documentElement.scrollWidth <= 1280）"
+    },
+    {
+      "id": "V04",
+      "category": "visual",
+      "passed": true,
+      "detail": "nav=4",
+      "text": "视觉：左侧深绿固定导航栏含品牌标识「栖岸房产 ESTATE ATLAS」及至少 4 个主导航项，当前激活项高亮"
+    },
+    {
+      "id": "V05",
+      "category": "visual",
+      "passed": true,
+      "detail": "bars=12, arcs=4",
+      "text": "视觉：首页板块均价对比条形图（>=6 条柱）与交易状态结构环形图（>=4 个扇环 circle）均以非空原生 SVG 渲染"
+    },
+    {
+      "id": "V06",
+      "category": "visual",
+      "passed": true,
+      "detail": "",
+      "text": "视觉：默认房源网格展示 >=40 张精致房源卡片，每张含插画封面、状态徽标、价格、单价与标签元素"
+    },
+    {
+      "id": "V07",
+      "category": "visual",
+      "passed": true,
+      "detail": "calc visuals ok",
+      "text": "视觉：佣金与按揭沙盘展示佣金流向面板、深色经纪人速算卡以及带非空曲线路径的原生 SVG 剩余本金曲线"
+    },
+    {
+      "id": "V08",
+      "category": "visual",
+      "passed": true,
+      "detail": "© 2026 栖岸房产 EstateAtlas · 本系统所有房源、小区、客源及价格均为程序合成仿真数据，仅供产品与算法",
+      "text": "视觉：页脚明确展示合成仿真数据合规声明与 MIT License 授权说明"
+    },
+    {
+      "id": "F01",
+      "category": "functional",
+      "passed": true,
+      "detail": "count=54",
+      "text": "功能：点击「房源库管理」导航进入房源列表，默认展示全部 54 套房源且 #result-count 显示 54"
+    },
+    {
+      "id": "F02",
+      "category": "functional",
+      "passed": true,
+      "detail": "focused=global-search, count=9 vs py=9",
+      "text": "功能：非输入态按键盘 `/` 自动聚焦顶部全局搜索框；输入「滨江」后卡片列表精确缩减且全部命中关键词"
+    },
+    {
+      "id": "F03",
+      "category": "functional",
+      "passed": true,
+      "detail": "n=9",
+      "text": "功能：板块下拉选择「滨江新区」（binjiang）后列表全部为滨江新区房源，数量与 Python 对种子库筛选结果一致"
+    },
+    {
+      "id": "F04",
+      "category": "functional",
+      "passed": true,
+      "detail": "n=12",
+      "text": "功能：交易状态下拉选择「已成交」后列表全部为已成交状态徽标，数量与 Python 重算一致"
+    },
+    {
+      "id": "F05",
+      "category": "functional",
+      "passed": true,
+      "detail": "n=20",
+      "text": "功能：总价预算选择「300–450万」后返回的每套房源总价均在 [300, 450) 区间内且数量与 Python 重算一致"
+    },
+    {
+      "id": "F06",
+      "category": "functional",
+      "passed": true,
+      "detail": "n=6, combo_ok=True",
+      "text": "功能：组合设置最小 3 室、标签「近地铁」并按「总价从低到高」排序，结果全部满足条件且总价序列单调非降"
+    },
+    {
+      "id": "F07",
+      "category": "functional",
+      "passed": true,
+      "detail": "empty shown & reset works",
+      "text": "功能：搜索无匹配关键词时显示专业空状态组件，点击「清空筛选条件」后恢复完整 54 套列表"
+    },
+    {
+      "id": "F08",
+      "category": "functional",
+      "passed": true,
+      "detail": "rows=54, cards=54",
+      "text": "功能：视图切换支持「表格」与「卡片」互切，表格模式行数与筛选结果数一致"
+    },
+    {
+      "id": "F09",
+      "category": "functional",
+      "passed": true,
+      "detail": "fav=L0010, shown=['L0010']",
+      "text": "功能：点击星标收藏后写入 localStorage，刷新页面收藏状态保留，开启「只看我的收藏」精确筛出该房源"
+    },
+    {
+      "id": "F10",
+      "category": "functional",
+      "passed": true,
+      "detail": "svg=True, specs=True, esc=True",
+      "text": "功能：点击房源标题打开右侧详情抽屉（含完整参数表与近 6 个月 SVG 价格轨迹图），按 Esc 键关闭抽屉"
+    },
+    {
+      "id": "F11",
+      "category": "functional",
+      "passed": true,
+      "detail": "badge=已预定, afterReload=已预定",
+      "text": "功能：详情抽屉内点击状态推进使房源从「在售」流转为「已预定」、写入操作日志，刷新后流转状态持久保留"
+    },
+    {
+      "id": "F12",
+      "category": "functional",
+      "passed": true,
+      "detail": "buyers=28, top3=84",
+      "text": "功能：客源匹配视图展示全部 28 位客户卡片，每位客户卡片均给出 3 条 Top 3 推荐房源（共 84 条推荐行）"
+    },
+    {
+      "id": "F13",
+      "category": "functional",
+      "passed": true,
+      "detail": "filtered=4, moved=B003->意向签约",
+      "text": "功能：客源阶段筛选（如「复看议价」）仅展示对应阶段客户，点击「推进阶段」后客户阶段正确后移并写入 localStorage"
+    },
+    {
+      "id": "F14",
+      "category": "functional",
+      "passed": true,
+      "detail": "bmt=8",
+      "text": "功能：点击客户「匹配明细」打开 Top 8 匹配抽屉（8 张含五维得分拆解的卡片），按 Esc 可关闭"
+    },
+    {
+      "id": "F15",
+      "category": "functional",
+      "passed": true,
+      "detail": "deal=714.4 vs py=714.40, gross=21.43",
+      "text": "功能：佣金沙盘中调节议价折扣至 6%、总佣金率至 3.0% 后，页面实时重算折后成交价、总佣金与经纪人提成"
+    },
+    {
+      "id": "F16",
+      "category": "functional",
+      "passed": true,
+      "detail": "before=¥22,735.9, after=¥28,893.51",
+      "text": "功能：按揭方式由「等额本息」切换为「等额本金」后首月月供数值变化、出现末月月供提示且曲线图仍正常渲染"
+    },
+    {
+      "id": "F17",
+      "category": "functional",
+      "passed": true,
+      "detail": "csv_rows=54, headers_ok=True",
+      "text": "功能：点击「导出 CSV」与「导出 JSON」真实触发浏览器下载，CSV 含完整表头与对应行数，JSON 解析为合法房源数组"
+    },
+    {
+      "id": "F18",
+      "category": "functional",
+      "passed": true,
+      "detail": "errToast=1, badLen=54, goodLen=1, reset=54",
+      "text": "功能：JSON 导入对非法数据给出页面内红色 Toast 错误提示且不覆盖原数据、不触发原生 alert；合法导入持久化保存且「恢复出厂种子数据」可还原 54 套"
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "mismatched=[]",
+      "text": "定量：28 位客户各自的 Top 3 匹配房源 ID 序列及得分与独立 Python 按 brief 五维公式（30+25+15+15+15）重算结果完全一致"
+    },
+    {
+      "id": "Q02",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "py=['L0010', 'L0014'], dom=['L0010', 'L0014']",
+      "text": "定量：高新南区 + 住宅 + 在售 + 300-450万 四维组合筛选出的非空房源 ID 集合与独立 Python 对原始 JSON 过滤结果完全一致"
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "deal=714.4 py=714.4, gross=21.43 py=21.432",
+      "text": "定量：佣金三级拆账公式（折后价=P×(1-discount)、总佣金=P_deal×rate、平台15%、经纪人分成=净佣金×split）与独立 Python 重算相对误差 < 1e-6"
+    },
+    {
+      "id": "Q04",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "js=16549.09 py=16549.09",
+      "text": "定量：等额本息月供 M=L·i·(1+i)ⁿ/((1+i)ⁿ−1) 与总利息 M×n−L 同 Python 计算值误差 < 0.01 元，且与页面显示值一致"
+    },
+    {
+      "id": "Q05",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "first=21031.11 py=21031.11",
+      "text": "定量：等额本金首月月供 L/n+L·i 与总利息 L·i·(n+1)/2 同 Python 计算值误差 < 0.01 元，且与页面显示值一致"
+    },
+    {
+      "id": "Q06",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "points=37, last=0.00",
+      "text": "定量：按揭剩余本金曲线采样点不少于 24 个、剩余本金序列单调不增且末期趋近于 0"
+    },
+    {
+      "id": "Q07",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "coreLOC=1684, modules=6, clean=True",
+      "text": "工程质量：核心 HTML/CSS/JS（剔除 seed 数据包）非空行数 >= 900、非 seed ES 模块 >= 5 个、零外部 CDN 资源引用、零 alert/confirm/prompt 原生弹窗调用"
+    },
+    {
+      "id": "Q08",
+      "category": "quantitative",
+      "passed": true,
+      "detail": "listings=54, districts=6",
+      "text": "定量：种子数据 >=50 套房源、>=25 位客源、覆盖 6 大板块与全部 4 种状态，所有房源单价与总价/面积换算误差 <=2 元/㎡且价格轨迹末点等于挂牌总价"
+    }
+  ]
+}

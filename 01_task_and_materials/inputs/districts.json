@@ -1,0 +1,38 @@
+[
+  {
+    "id": "binjiang",
+    "name": "滨江新区",
+    "avgUnit": 48500,
+    "hot": "江景改善"
+  },
+  {
+    "id": "gaoxin",
+    "name": "高新南区",
+    "avgUnit": 39800,
+    "hot": "科技置业"
+  },
+  {
+    "id": "laocheng",
+    "name": "老城核心",
+    "avgUnit": 33200,
+    "hot": "学区刚需"
+  },
+  {
+    "id": "wanglu",
+    "name": "望麓湖板块",
+    "avgUnit": 27600,
+    "hot": "生态低密"
+  },
+  {
+    "id": "dongzhan",
+    "name": "东站枢纽",
+    "avgUnit": 29800,
+    "hot": "通勤首置"
+  },
+  {
+    "id": "yungu",
+    "name": "云谷科学城",
+    "avgUnit": 24500,
+    "hot": "产业新盘"
+  }
+]

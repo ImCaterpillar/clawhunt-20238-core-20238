@@ -1,0 +1,24 @@
+{
+  "problem_id": 8627,
+  "scenario_id": "#00345",
+  "scenario_key": "real-estate-brokerage-estateatlas-00345",
+  "scenario_name": "房产中介 · 房源操盘、客源智能匹配与佣金按揭测算",
+  "task_type": "B1 Visual Coding 网站开发",
+  "difficulty": "hard",
+  "product_name": "栖岸房产 EstateAtlas 门店数字化操盘工作台",
+  "unique_features": {
+    "theme": "深墨绿 (#123C33) + 暖米白 (#F6F4EE) + 黄铜金 (#C28E3B) 不动产高端经纪品牌视觉",
+    "layout_signature": "左侧固定墨绿导航栏（经营驾驶舱/房源库/客源匹配/交易测算沙盘）+ 顶部全局搜索(/快捷键)与JSON/CSV导入导出；首屏4张核心KPI+板块均价条形图与状态环形图+6维筛选条+3列房源卡片网格；右侧滑出详情抽屉（含SVG价格轨迹、状态流转、佣金预估与Top匹配客源）",
+    "exclusive_domain_mechanics": [
+      "五维加权客源-房源匹配模型（预算30 + 板块25 + 户型15 + 面积15 + 标签15 = 100分），仅对在售房源计分",
+      "佣金三级拆账：P_deal=P*(1-discount) -> C=P_deal*rate -> D=C*0.85（扣15%平台管理费） -> 经纪人=D*split，门店=D*(1-split)",
+      "等额本息 M=L*i*(1+i)^n/((1+i)^n-1) 与等额本金总利息 L*i*(n+1)/2 双模式按揭沙盘及SVG逐月剩余本金曲线",
+      "房源状态机流转（在售->已预定->已成交/下架）与localStorage持久化、收藏星标持久化"
+    ],
+    "synthetic_seed": 202600345,
+    "district_set": ["滨江新区", "高新南区", "老城核心", "望麓湖板块", "东站枢纽", "云谷科学城"],
+    "listing_count": 54,
+    "buyer_count": 28
+  },
+  "declaration": "本作品为订单 #8627（客户场景 #00345 房产中介·Visual Coding 网站开发·困难）专属原创设计与实现，品牌命名、数据种子、匹配与拆账算法、色彩体系与布局均为本题独立定制，不与其它订单复用。"
+}

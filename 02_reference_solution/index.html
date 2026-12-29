@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栖岸房产 EstateAtlas · 门店数字化操盘工作台</title>
+  <meta name="description" content="房产中介门店房源管理、客源五维智能匹配、佣金三级拆账与商业按揭测算工作台（纯离线原生 ES Module）">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">栖</div>
+        <div class="brand-text"><strong>栖岸房产</strong><span>ESTATE ATLAS</span></div>
+      </div>
+      <div class="sidebar-section-label">门店作业台</div>
+      <nav id="nav-items" class="nav-list" aria-label="主导航"></nav>
+      <div class="sidebar-foot">
+        <div class="compliance-card">
+          <strong>合规经纪 · 真实房源</strong>
+          <p>全部 54 套房源与 28 位客源均为固定种子合成数据，无个人隐私与生产凭证。</p>
+        </div>
+        <div class="kbd-tips"><span><kbd>/</kbd> 全局搜索</span><span><kbd>Esc</kbd> 关闭弹层</span></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="crumb">栖岸置业 · 华东区域 / <strong id="breadcrumb-current">经营驾驶舱</strong></div>
+        <div class="topbar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+          <input type="search" id="global-search" placeholder="搜索小区、房源标题、编号或维护人…" autocomplete="off">
+          <kbd>/</kbd>
+        </div>
+        <div class="topbar-actions">
+          <span class="fav-badge" title="已收藏房源数">★ 收藏 <b id="fav-badge-count">0</b></span>
+          <button class="btn btn-outline btn-sm" id="btn-export-json" title="导出完整 JSON 数据">导出 JSON</button>
+          <button class="btn btn-outline btn-sm" id="btn-export-csv" title="导出 UTF-8 CSV 报表">导出 CSV</button>
+          <button class="btn btn-primary btn-sm" id="btn-open-import">导入数据</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="content" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <span>© 2026 栖岸房产 EstateAtlas · 本系统所有房源、小区、客源及价格均为程序合成仿真数据，仅供产品与算法评测使用。</span>
+        <span>原生 HTML5 / CSS3 / ES Modules / SVG · MIT License 授权（允许训练与改写）</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
