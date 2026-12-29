@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helios Orbital Lab · 行星轨道与深空转移仿真工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>HELIOS ORBITAL LAB</h1>
+          <p>行星轨道与深空转移物理仿真工作台 · JPL J2000 开普勒根数</p>
+        </div>
+      </div>
+      <div class="clock-block">
+        <div class="clock-main" id="sim-date">2000-01-01</div>
+        <div class="clock-sub">历元偏移 <span id="sim-day-count">+0.00</span> 天 · <span id="sim-status" class="badge running">运行中</span></div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">暂停仿真</button>
+        <button id="btn-today" class="btn" type="button">回到今日</button>
+        <button id="btn-reset" class="btn" type="button">重置 J2000</button>
+        <button id="btn-open-table" class="btn btn-ghost" type="button">轨道根数总表</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- LEFT PANEL -->
+      <aside class="panel left-panel" aria-label="仿真控制与天体导航">
+        <section class="card">
+          <div class="card-head"><h2>时间推进控制</h2><span class="tag">TIME FLOW</span></div>
+          <div class="speed-presets" role="group" aria-label="时间倍率预设">
+            <button type="button" class="btn speed-preset" data-days="1">1 天/秒</button>
+            <button type="button" class="btn speed-preset active" data-days="10">10 天/秒</button>
+            <button type="button" class="btn speed-preset" data-days="30">30 天/秒</button>
+            <button type="button" class="btn speed-preset" data-days="365.25">1 年/秒</button>
+          </div>
+          <label class="field-label" for="speed-range">连续倍率调节：<strong id="speed-label">10 天/秒</strong></label>
+          <input id="speed-range" type="range" min="-2" max="2.6" step="0.01" value="1">
+          <div class="inline-form">
+            <input id="date-jump" type="date" value="2024-04-08" aria-label="跳转日期">
+            <button id="btn-jump-date" class="btn btn-small" type="button">跳转</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>视图与图层</h2><span class="tag">LAYERS</span></div>
+          <div class="seg-group" role="group" aria-label="比例模式">
+            <button id="scale-visual" type="button" class="seg active" data-scale="visual">视觉压缩比例</button>
+            <button id="scale-linear" type="button" class="seg" data-scale="linear">线性 AU 比例</button>
+          </div>
+          <div class="check-grid">
+            <label><input id="chk-orbits" type="checkbox" checked> 轨道轨迹</label>
+            <label><input id="chk-labels" type="checkbox" checked> 天体标签</label>
+            <label><input id="chk-belt" type="checkbox" checked> 主小行星带</label>
+            <label><input id="chk-grid" type="checkbox" checked> 黄道参考网格</label>
+          </div>
+          <label class="field-label" for="tilt-range">轨道倾角视角：<strong id="tilt-label">24°</strong></label>
+          <input id="tilt-range" type="range" min="0" max="75" step="1" value="24">
+        </section>
+
+        <section class="card grow">
+          <div class="card-head"><h2>行星导航</h2><span class="tag">8 BODIES</span></div>
+          <div class="filter-bar" role="group" aria-label="行星分类筛选">
+            <button type="button" class="filter-chip active" data-filter="all">全部</button>
+            <button type="button" class="filter-chip" data-filter="inner">内圈</button>
+            <button type="button" class="filter-chip" data-filter="outer">外圈</button>
+            <button type="button" class="filter-chip" data-filter="terrestrial">类地</button>
+          </div>
+          <ul id="planet-list" class="planet-list"></ul>
+        </section>
+      </aside>
+
+      <!-- CENTER STAGE -->
+      <section class="stage-column">
+        <div class="stage-wrap" id="stage-wrap">
+          <canvas id="orbit-canvas" aria-label="太阳系行星轨道实时仿真画布"></canvas>
+          <div class="stage-hud hud-top-left">
+            <span class="hud-dot"></span> 日心黄道坐标系 · 俯视正交投影
+            <span class="hud-sep">|</span> 比例：<span id="hud-scale">视觉压缩</span>
+          </div>
+          <div class="stage-hud hud-bottom-left" id="stage-legend">单击行星或左侧列表选中天体 · 上下拖动画面调整轨道视角倾角</div>
+          <div class="stage-badge" id="stage-epoch-badge">EPOCH 2000.0</div>
+        </div>
+
+        <div class="bottom-strip">
+          <div class="metric-box">
+            <span class="metric-name">半长轴 a</span>
+            <strong id="tel-a">1.000003 AU</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-name">偏心率 e</span>
+            <strong id="tel-e">0.016711</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-name">轨道倾角 i</span>
+            <strong id="tel-i">0.0000°</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-name">恒星公转周期</span>
+            <strong id="tel-period">365.26 天</strong>
+          </div>
+          <div class="metric-box solver-box">
+            <span class="metric-name">开普勒方程求解（M = E − e·sinE）</span>
+            <strong>牛顿迭代 <span id="kepler-iters">3</span> 次 · 残差 <span id="kepler-residual">2.1e-14</span> rad</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <aside class="panel right-panel" aria-label="遥测与轨道转移规划">
+        <section class="card telemetry-card">
+          <div class="card-head">
+            <h2><span class="dot" id="sel-dot"></span><span id="sel-name">地球 · Earth</span></h2>
+            <span class="tag" id="sel-type">类地行星</span>
+          </div>
+          <div class="tel-grid">
+            <div class="tel-cell"><span>当前日心距 r</span><strong id="tel-r">0.983 AU</strong><small id="tel-r-km">147.1M km</small></div>
+            <div class="tel-cell"><span>瞬时轨道速度 v</span><strong id="tel-v">30.29 km/s</strong><small>Vis-Viva 粘滞速度</small></div>
+            <div class="tel-cell"><span>真近点角 ν</span><strong id="tel-nu">356.2°</strong><small>距近日点角距</small></div>
+            <div class="tel-cell"><span>平近点角 M</span><strong id="tel-m">—</strong><small>时间均匀相位</small></div>
+          </div>
+        </section>
+
+        <section class="card transfer-card">
+          <div class="card-head"><h2>霍曼转移规划器</h2><span class="tag">HOHMANN</span></div>
+          <div class="transfer-selects">
+            <label>出发星<select id="sel-from" aria-label="出发行星"></select></label>
+            <div class="arrow">→</div>
+            <label>目标星<select id="sel-to" aria-label="目标行星"></select></label>
+          </div>
+          <div class="dv-banner">
+            <div><span>总速度增量 Δv</span><strong id="dv-total">5.594</strong><small>km/s</small></div>
+            <div><span>飞行时间 TOF</span><strong id="tof">258.9</strong><small>天</small></div>
+          </div>
+          <div class="mini-rows">
+            <div><span>第一次点火 Δv₁（加速脱离）</span><b id="dv1">2.945 km/s</b></div>
+            <div><span>第二次点火 Δv₂（圆化捕获）</span><b id="dv2">2.649 km/s</b></div>
+            <div><span>转移椭圆半长轴 a<sub>t</sub></span><b id="a-trans">1.262 AU</b></div>
+            <div><span>行星会合周期 T<sub>syn</sub></span><b id="synodic">779.9 天</b></div>
+          </div>
+          <label class="field-label" for="transfer-progress">探测器转移轨道进程：<strong id="transfer-pct">0%</strong></label>
+          <input id="transfer-progress" type="range" min="0" max="1000" step="5" value="0">
+          <div class="btn-row">
+            <button id="btn-play-transfer" type="button" class="btn btn-small">演示转移轨迹</button>
+            <button id="btn-calc-transfer" type="button" class="btn btn-small btn-primary">重算转移参数</button>
+          </div>
+        </section>
+
+        <section class="card window-card">
+          <div class="card-head"><h2>发射窗口相位解算</h2><span class="tag">WINDOW</span></div>
+          <div class="mini-rows">
+            <div><span>当前相位角 θ<sub>target</sub>−θ<sub>craft</sub></span><b id="phase-now">—</b></div>
+            <div><span>理论最佳出发相位角 φ*</span><b id="phase-ideal">44.34°</b></div>
+            <div><span>当前相位偏差</span><b id="phase-err">—</b></div>
+          </div>
+          <div class="window-result" id="window-result">
+            下一最佳窗口：<strong id="window-date">尚未解算</strong>
+            <div class="window-sub">倒计时 <span id="window-countdown">—</span> 天 · 到达时相位残差 <span id="window-err">—</span></div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-find-window" type="button" class="btn btn-small btn-accent">寻找下一窗口</button>
+            <button id="btn-jump-window" type="button" class="btn btn-small" disabled>跳至窗口时刻</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="elements-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">八大行星 J2000 开普勒轨道根数表</h2>
+          <p>数据来源：NASA JPL Solar System Dynamics（Standish 近似位置表，适用 1800–2050 AD）；平近点角与平运动随仿真日期实时推进。</p>
+        </div>
+        <button id="btn-close-table" type="button" class="btn" aria-label="关闭根数表">关闭 ✕</button>
+      </div>
+      <div class="table-wrap">
+        <table class="elements-table">
+          <thead>
+            <tr><th>行星</th><th>半长轴 a (AU)</th><th>偏心率 e</th><th>倾角 i (°)</th><th>升交点 Ω (°)</th><th>近心点幅角 ω (°)</th><th>日均运动 n (°/d)</th><th>实时平近点角 M (°)</th><th>实时日心距 (AU)</th></tr>
+          </thead>
+          <tbody id="elements-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

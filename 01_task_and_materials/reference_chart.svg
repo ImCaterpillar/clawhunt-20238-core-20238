@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <radialGradient id="bg" cx="40%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#12233f"/>
+      <stop offset="100%" stop-color="#070d1a"/>
+    </radialGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6cc"/>
+      <stop offset="60%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <text x="36" y="48" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">行星轨道仿真工作台 · 参考视觉构图（需求稿 R0）</text>
+  <text x="36" y="76" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">中心太阳辐射光晕 · 黄道面椭圆轨道倾角投影 · 左侧任务参数面板 · 右侧遥测与霍曼转移规划</text>
+  <!-- concentric schematic ellipses on the left 640x480 stage -->
+  <g transform="translate(360,320)" fill="none">
+    <ellipse rx="52" ry="48" stroke="#94a3b8" stroke-width="1" opacity="0.65"/>
+    <ellipse rx="78" ry="70" stroke="#f2c879" stroke-width="1.2" opacity="0.7"/>
+    <ellipse rx="110" ry="98" stroke="#4ea8de" stroke-width="1.4"/>
+    <ellipse rx="152" ry="136" stroke="#e76f51" stroke-width="1.2" opacity="0.8"/>
+    <ellipse rx="218" ry="186" stroke="#d8a47f" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.7"/>
+    <circle r="42" fill="url(#sun)" stroke="none"/>
+  </g>
+  <circle cx="360" cy="222" r="6" fill="#4ea8de"/>
+  <path d="M 360 222 Q 470 120 520 185" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <circle cx="520" cy="185" r="5" fill="#e76f51"/>
+  <!-- right panel wireframe -->
+  <rect x="670" y="110" width="254" height="430" rx="14" fill="#0f1b30" stroke="#1e3a5f"/>
+  <text x="690" y="146" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="15" font-weight="600">轨道遥测 · TELEMETRY</text>
+  <rect x="690" y="166" width="214" height="60" rx="8" fill="#132642"/>
+  <text x="704" y="202" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="13">日心距 r / 轨道速度 v / 真近点角 ν</text>
+  <rect x="690" y="244" width="214" height="120" rx="8" fill="#132642"/>
+  <text x="704" y="276" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="13">霍曼转移：起点 → 目标行星</text>
+  <text x="704" y="302" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Δv1 + Δv2 总量 · 转移时间 · 相位角</text>
+  <rect x="690" y="386" width="100" height="36" rx="8" fill="#0284c7"/>
+  <text x="710" y="409" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12">计算窗口</text>
+</svg>

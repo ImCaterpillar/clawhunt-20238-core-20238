@@ -1,81 +1,129 @@
-=== initial workspace verifier (expected FAIL, exit=1) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\run_all.js
-WORKSPACE_DIR=D:\clawhunt-work\build_20238\repo\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-FAIL setdata_coalesced_refresh -- setData calls during refresh=4 (require <=2)
-PASS switch_tab_updates_active_immediately
-FAIL stale_response_ignored_race -- orders ids=A1,A2,A3,A4
-FAIL stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-FAIL overlapping_requests_no_regression -- ids=OLD
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=10 failed=4
-VERIFIER RESULT: FAIL (reward=0)
+==============================================================================
+CLAWHUNT #13707 — HELIOS ORBITAL LAB BROWSER & RUBRIC CLEAN VERIFICATION
+Start time (UTC): 2026-12-29T05:41:00.762814+00:00
+Python: 3.12.3 | Platform: win32
+Browser mode: Playwright Chromium headless=True (no GUI windows spawned)
+==============================================================================
+Local HTTP server listening at http://127.0.0.1:4809 (serving 02_reference_solution/)
+[PASS] V01  -> True | body background = rgb(5, 11, 22)
+[PASS] V02  -> True | left/center/right panel geometry verified
+[PASS] V03  -> True | canvas=642x658, bright sample points=2346
+[PASS] V04  -> True | planet-specific accent colors and glow styles active
+[PASS] V05  -> True | label checkbox toggles label state
+[PASS] V06  -> True | tilt label = 55°
+[PASS] V07  -> True | bottom metric boxes = 5
+[PASS] V08  -> True | modal open and close works
+Saved screenshot: 01_overview_dashboard.png (361888 bytes)
+[PASS] F01  -> True | paused delta=0.00e+00, playing delta=4.667 d
+[PASS] F02  -> True | speedDaysPerSec=30
+[PASS] F03  -> True | sim-date after jump = 2024-04-08
+[PASS] F04  -> True | today offset=9858.7, reset date=2000-01-01
+[PASS] F05  -> True | terrestrial filter visible planets = 4
+[PASS] F06  -> True | selected telemetry header = 火星 · Mars
+Saved screenshot: 02_planet_selected_tilt.png (375906 bytes)
+[PASS] F07  -> True | linear mode state=linear, hud=线性 AU
+[PASS] F08  -> True | orbit/belt/grid layer checkboxes toggle cleanly
+[PASS] F09  -> True | UI Earth->Mars dv=5.594 km/s, tof=258.9 d
+[PASS] F10  -> True | slider progress=0.46, demo reset near 0 (0.007) then animated to 0.121
+Saved screenshot: 03_hohmann_transfer_ellipse.png (376358 bytes)
+[PASS] F11  -> True | next launch window date=2001-03-08, jump enabled=True
+Saved screenshot: 04_launch_window_solution.png (375998 bytes)
+[PASS] F12  -> True | phase error after jumping to window = 0.0000 deg
+Saved screenshot: 05_elements_reference_table.png (176596 bytes)
+[PASS] F13  -> True | elements modal table rows = 8
+[PASS] F14  -> True | console.error=0, pageerror=0, external requests=0
+[PASS] Q01  -> True | max residual=2.21e-12, max iterations=3
+[PASS] Q02  -> True | ellipse bounds ok=True, Mercury vp/va=1.5177
+[PASS] Q03  -> True | vis-viva speed at 1 AU = 29.785 km/s
+[PASS] Q04  -> True | at=1.261856 AU, tof=258.87 d
+[PASS] Q05  -> True | dv1=2.9448, dv2=2.6490, total=5.5938
+[PASS] Q06  -> True | phi*EM=44.34 deg, tofEV=146.08 d
+[PASS] Q07  -> True | JPL J2000 constants consistent between JSON material and browser module
+[PASS] Q08  -> True | UI dv=5.594, physics dv=5.5938; UI tof=258.9, physics tof=258.87
+Collected browser console errors (0): []
+Collected page errors (0): []
+External network requests (0): []
+All 30 rubric IDs covered exactly: True (count=30)
+Evidence PNG sizes (bytes): {'01_overview_dashboard.png': 361888, '02_planet_selected_tilt.png': 375906, '03_hohmann_transfer_ellipse.png': 376358, '04_launch_window_solution.png': 375998, '05_elements_reference_table.png': 176596} -> all > 15KB: True
 
-EXIT CODE: 1
-=== reference patch clean apply + verifier ===
-git apply reference.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_5qxrhhl4\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+--- score_rubric.py run from repository ROOT (complete stdout/stderr) ---
+[PASS] V01  -> True  (visual) — browser: body background = rgb(5, 11, 22)
+[PASS] V02  -> True  (visual) — browser: left/center/right panel geometry verified
+[PASS] V03  -> True  (visual) — browser: canvas=642x658, bright sample points=2346
+[PASS] V04  -> True  (visual) — browser: planet-specific accent colors and glow styles active
+[PASS] V05  -> True  (visual) — browser: label checkbox toggles label state
+[PASS] V06  -> True  (visual) — browser: tilt label = 55°
+[PASS] V07  -> True  (visual) — browser: bottom metric boxes = 5
+[PASS] V08  -> True  (visual) — browser: modal open and close works
+[PASS] F01  -> True  (functional) — browser: paused delta=0.00e+00, playing delta=4.667 d
+[PASS] F02  -> True  (functional) — browser: speedDaysPerSec=30
+[PASS] F03  -> True  (functional) — browser: sim-date after jump = 2024-04-08
+[PASS] F04  -> True  (functional) — browser: today offset=9858.7, reset date=2000-01-01
+[PASS] F05  -> True  (functional) — browser: terrestrial filter visible planets = 4
+[PASS] F06  -> True  (functional) — browser: selected telemetry header = 火星 · Mars
+[PASS] F07  -> True  (functional) — browser: linear mode state=linear, hud=线性 AU
+[PASS] F08  -> True  (functional) — browser: orbit/belt/grid layer checkboxes toggle cleanly
+[PASS] F09  -> True  (functional) — browser: UI Earth->Mars dv=5.594 km/s, tof=258.9 d
+[PASS] F10  -> True  (functional) — browser: slider progress=0.46, demo reset near 0 (0.007) then animated to 0.121
+[PASS] F11  -> True  (functional) — browser: next launch window date=2001-03-08, jump enabled=True
+[PASS] F12  -> True  (functional) — browser: phase error after jumping to window = 0.0000 deg
+[PASS] F13  -> True  (functional) — browser: elements modal table rows = 8
+[PASS] F14  -> True  (functional) — browser: console.error=0, pageerror=0, external requests=0
+[PASS] Q01  -> True  (quantitative) — browser: max residual=2.21e-12, max iterations=3
+[PASS] Q02  -> True  (quantitative) — browser: ellipse bounds ok=True, Mercury vp/va=1.5177
+[PASS] Q03  -> True  (quantitative) — browser: vis-viva speed at 1 AU = 29.785 km/s
+[PASS] Q04  -> True  (quantitative) — browser: at=1.261856 AU, tof=258.87 d
+[PASS] Q05  -> True  (quantitative) — browser: dv1=2.9448, dv2=2.6490, total=5.5938
+[PASS] Q06  -> True  (quantitative) — browser: phi*EM=44.34 deg, tofEV=146.08 d
+[PASS] Q07  -> True  (quantitative) — browser: JPL J2000 constants consistent between JSON material and browser module
+[PASS] Q08  -> True  (quantitative) — browser: UI dv=5.594, physics dv=5.5938; UI tof=258.9, physics tof=258.87
+Package auxiliary checks: {"four_required_directories": true, "scenario_identity_matches_13707": true, "license_declares_MIT_and_AI_training_modification": true, "evidence_at_least_4_large_pngs": true}
+RUBRIC SCORE: 30/30 (100.0%)
+ALL RUBRIC CHECKS PASSED -> True
+Exit code (root cwd): 0
 
-EXIT CODE: 0
-=== alternative patch clean apply + verifier ===
-git apply alternative.patch exit=0 
-WORKSPACE_DIR=D:\Temp\Cache\clean20238_xmm6e0lh\workspace
-PASS loading_true_during_fetch
-PASS initial_orders_rendered -- count=4
-PASS initial_stats_correct -- {"count":4,"pendingCount":2,"totalAmount":2345}
-PASS formatted_status_text
-PASS loading_false_after_load
-PASS setdata_coalesced_refresh -- setData calls during refresh=2 (require <=2)
-PASS switch_tab_updates_active_immediately
-PASS stale_response_ignored_race -- orders ids=A1,A3
-PASS stats_match_visible_tab_after_race
-PASS switch_tab_to_done_active
-PASS overlapping_requests_no_regression -- ids=A2,A4
-PASS redundant_tab_switch_noop
-PASS loading_cleared_after_done_load
-PASS empty_stats_contract
-SUMMARY: total=14 passed=14 failed=0
-VERIFIER RESULT: PASS (reward=1)
+--- score_rubric.py run from 03_acceptance_rubric DIRECTORY (complete stdout/stderr) ---
+[PASS] V01  -> True  (visual) — browser: body background = rgb(5, 11, 22)
+[PASS] V02  -> True  (visual) — browser: left/center/right panel geometry verified
+[PASS] V03  -> True  (visual) — browser: canvas=642x658, bright sample points=2346
+[PASS] V04  -> True  (visual) — browser: planet-specific accent colors and glow styles active
+[PASS] V05  -> True  (visual) — browser: label checkbox toggles label state
+[PASS] V06  -> True  (visual) — browser: tilt label = 55°
+[PASS] V07  -> True  (visual) — browser: bottom metric boxes = 5
+[PASS] V08  -> True  (visual) — browser: modal open and close works
+[PASS] F01  -> True  (functional) — browser: paused delta=0.00e+00, playing delta=4.667 d
+[PASS] F02  -> True  (functional) — browser: speedDaysPerSec=30
+[PASS] F03  -> True  (functional) — browser: sim-date after jump = 2024-04-08
+[PASS] F04  -> True  (functional) — browser: today offset=9858.7, reset date=2000-01-01
+[PASS] F05  -> True  (functional) — browser: terrestrial filter visible planets = 4
+[PASS] F06  -> True  (functional) — browser: selected telemetry header = 火星 · Mars
+[PASS] F07  -> True  (functional) — browser: linear mode state=linear, hud=线性 AU
+[PASS] F08  -> True  (functional) — browser: orbit/belt/grid layer checkboxes toggle cleanly
+[PASS] F09  -> True  (functional) — browser: UI Earth->Mars dv=5.594 km/s, tof=258.9 d
+[PASS] F10  -> True  (functional) — browser: slider progress=0.46, demo reset near 0 (0.007) then animated to 0.121
+[PASS] F11  -> True  (functional) — browser: next launch window date=2001-03-08, jump enabled=True
+[PASS] F12  -> True  (functional) — browser: phase error after jumping to window = 0.0000 deg
+[PASS] F13  -> True  (functional) — browser: elements modal table rows = 8
+[PASS] F14  -> True  (functional) — browser: console.error=0, pageerror=0, external requests=0
+[PASS] Q01  -> True  (quantitative) — browser: max residual=2.21e-12, max iterations=3
+[PASS] Q02  -> True  (quantitative) — browser: ellipse bounds ok=True, Mercury vp/va=1.5177
+[PASS] Q03  -> True  (quantitative) — browser: vis-viva speed at 1 AU = 29.785 km/s
+[PASS] Q04  -> True  (quantitative) — browser: at=1.261856 AU, tof=258.87 d
+[PASS] Q05  -> True  (quantitative) — browser: dv1=2.9448, dv2=2.6490, total=5.5938
+[PASS] Q06  -> True  (quantitative) — browser: phi*EM=44.34 deg, tofEV=146.08 d
+[PASS] Q07  -> True  (quantitative) — browser: JPL J2000 constants consistent between JSON material and browser module
+[PASS] Q08  -> True  (quantitative) — browser: UI dv=5.594, physics dv=5.5938; UI tof=258.9, physics tof=258.87
+Package auxiliary checks: {"four_required_directories": true, "scenario_identity_matches_13707": true, "license_declares_MIT_and_AI_training_modification": true, "evidence_at_least_4_large_pngs": true}
+RUBRIC SCORE: 30/30 (100.0%)
+ALL RUBRIC CHECKS PASSED -> True
+Exit code (rubric cwd): 0
 
-EXIT CODE: 0
-=== mutation suite (>=12 mutants must all be rejected) ===
-$ node D:\clawhunt-work\build_20238\repo\verifier\mutants.js
-REJECTED m01_remove_seq_guard (exit=1)
-REJECTED m02_hardcode_empty_orders (exit=2)
-REJECTED m03_always_overwrite_stats (exit=1)
-REJECTED m04_never_clear_loading (exit=1)
-REJECTED m05_split_setdata_calls (exit=1)
-REJECTED m06_allow_redundant_switch (exit=1)
-REJECTED m07_wrong_status_label (exit=1)
-REJECTED m08_ignores_onload_tab_query (exit=1)
-REJECTED m09_force_loading_every_request (exit=1)
-REJECTED m10_swallow_rejection_leave_loading (exit=1)
-REJECTED m11_guard_inverted_only_latest_dropped (exit=2)
-REJECTED m12_delete_switch_tab_handler (exit=2)
-REJECTED m13_corrupt_compute_stats_selector (exit=1)
-MUTATION SUMMARY: 13/13 mutants rejected
+--- verify_uniqueness.py output ---
+UNIQUENESS PASS: Helios Orbital Lab — 行星轨道 · 物理与工程仿真 (order #13707)
 
-EXIT CODE: 0
+==============================================================================
+FINAL SUMMARY: browser_rubric=30/30 True, console_errors=0 (actual 0), pageerrors=0 (actual 0), external_requests=0 (actual 0), scorer_exit_root=0, scorer_exit_rubric_dir=0
+ALL RUBRIC CHECKS PASSED -> True (30/30)
+ALL CHECKS PASSED
+Finished (UTC): 2026-12-29T05:41:14.380863+00:00
+==============================================================================

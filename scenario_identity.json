@@ -1,0 +1,18 @@
+{
+  "problem_id": 13707,
+  "order_id": 13707,
+  "internal_code": "#04696",
+  "unique_tag": "clawhunt-13707-helios-orbital-lab-04696",
+  "scene_name": "行星轨道 · 物理与工程仿真",
+  "category": "B1 Visual Coding",
+  "difficulty": "medium",
+  "product_name": "Helios Orbital Lab",
+  "theme_colors": ["#050b16", "#38bdf8", "#fbbf24", "#0b1628"],
+  "layout_signature": "深色三栏指挥中心布局：左侧时间/图层/行星筛选导航 + 中央 Canvas 黄道倾角投影与霍曼椭圆动画舞台 + 右侧遥测/霍曼/相位窗口解算面板",
+  "distinctive_features": [
+    "JPL J2000 轨道根数与牛顿迭代开普勒方程实时解算（显示迭代次数与收敛残差）",
+    "视觉压缩比例与线性 AU 比例切换 + 主小行星带程序化粒子",
+    "地球到任意行星的双点火霍曼 Δv 计算、探测器转移进程演示与相位角下一发射窗口解算"
+  ],
+  "authoring": "单题专属原创题包，不与其他 ClawHunt 订单共用或复用场景实现"
+}
